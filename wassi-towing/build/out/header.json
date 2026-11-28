@@ -4,14 +4,14 @@
  "type": "header",
  "content": [
   {
-   "id": "a845992",
+   "id": "efb390e",
    "elType": "container",
    "isInner": false,
    "settings": {
     "content_width": "boxed",
     "boxed_width": {
      "unit": "px",
-     "size": 1152,
+     "size": 1440,
      "sizes": []
     },
     "flex_direction": "row",
@@ -50,11 +50,12 @@
      "bottom": "8",
      "left": "16",
      "isLinked": false
-    }
+    },
+    "css_classes": "e-no-lazyload"
    },
    "elements": [
     {
-     "id": "3663c4c",
+     "id": "5f98e70",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -92,7 +93,7 @@
      },
      "elements": [
       {
-       "id": "0221556",
+       "id": "bda7320",
        "elType": "widget",
        "widgetType": "icon",
        "settings": {
@@ -111,16 +112,17 @@
          "size": 18,
          "sizes": []
         },
-        "_element_width": "auto"
+        "_element_width": "auto",
+        "align": "start"
        },
        "elements": []
       },
       {
-       "id": "7f2680a",
+       "id": "315f954",
        "elType": "widget",
        "widgetType": "heading",
        "settings": {
-        "title": "Stuck right now? A real person answers: <a href=\"tel:+10000000000\"><strong>[PHONE]</strong></a>",
+        "title": "Stuck right now? A real person answers: <a href=\"tel:+14035550199\"><strong>(403) 555-0199</strong></a>",
         "header_size": "span",
         "title_color": "#101D32",
         "typography_typography": "custom",
@@ -137,17 +139,18 @@
          "sizes": []
         },
         "typography_line_height": {
-         "unit": "em",
-         "size": 1.35,
+         "unit": "custom",
+         "size": "normal",
          "sizes": []
-        }
+        },
+        "typography_font_style": "normal"
        },
        "elements": []
       }
      ]
     },
     {
-     "id": "b36799f",
+     "id": "cbf152c",
      "elType": "widget",
      "widgetType": "button",
      "settings": {
@@ -189,6 +192,7 @@
        "size": 17,
        "sizes": []
       },
+      "typography_font_style": "normal",
       "background_background": "classic",
       "background_color": "#101D32",
       "button_background_hover_background": "classic",
@@ -200,14 +204,14 @@
    ]
   },
   {
-   "id": "5027745",
+   "id": "8eb2135",
    "elType": "container",
    "isInner": false,
    "settings": {
     "content_width": "boxed",
     "boxed_width": {
      "unit": "px",
-     "size": 1152,
+     "size": 1440,
      "sizes": []
     },
     "flex_direction": "row",
@@ -247,11 +251,12 @@
      "mobile"
     ],
     "sticky_effects_offset": 0,
-    "z_index": 100
+    "z_index": 100,
+    "css_classes": "e-no-lazyload"
    },
    "elements": [
     {
-     "id": "23cfb16",
+     "id": "ce02bc2",
      "elType": "widget",
      "widgetType": "image",
      "settings": {
@@ -263,11 +268,7 @@
       "image_size": "full",
       "width": {
        "unit": "px",
-       "size": {
-        "unit": "px",
-        "size": 194,
-        "sizes": []
-       },
+       "size": 194,
        "sizes": []
       },
       "link_to": "custom",
@@ -281,12 +282,13 @@
        "unit": "px",
        "size": 160,
        "sizes": []
-      }
+      },
+      "align": "start"
      },
      "elements": []
     },
     {
-     "id": "7550040",
+     "id": "132ee87",
      "elType": "widget",
      "widgetType": "nav-menu",
      "settings": {
@@ -313,6 +315,7 @@
        "size": 1.2,
        "sizes": []
       },
+      "menu_typography_font_style": "normal",
       "color_menu_item": "#C5CEDB",
       "color_menu_item_hover": "#FFFFFF",
       "color_menu_item_active": "#FFFFFF",
@@ -357,6 +360,7 @@
        "size": 1.2,
        "sizes": []
       },
+      "dropdown_typography_font_style": "normal",
       "padding_horizontal_dropdown_item": {
        "unit": "px",
        "size": 20,
@@ -394,7 +398,7 @@
      "elements": []
     },
     {
-     "id": "44613d6",
+     "id": "901d81a",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -425,7 +429,7 @@
      },
      "elements": [
       {
-       "id": "b69f373",
+       "id": "43b58a9",
        "elType": "widget",
        "widgetType": "button",
        "settings": {
@@ -448,9 +452,9 @@
         },
         "text_padding": {
          "unit": "px",
-         "top": "13.5",
+         "top": "15.0",
          "right": "22",
-         "bottom": "13.5",
+         "bottom": "15.0",
          "left": "22",
          "isLinked": false
         },
@@ -467,6 +471,7 @@
          "size": 18,
          "sizes": []
         },
+        "typography_font_style": "normal",
         "background_background": "classic",
         "background_color": "rgba(0,0,0,0)",
         "button_background_hover_background": "classic",
@@ -486,13 +491,13 @@
        "elements": []
       },
       {
-       "id": "7121d23",
+       "id": "1b62ae7",
        "elType": "widget",
        "widgetType": "button",
        "settings": {
-        "text": "Call [PHONE]",
+        "text": "Call (403) 555-0199",
         "link": {
-         "url": "tel:+10000000000",
+         "url": "tel:+14035550199",
          "is_external": "",
          "nofollow": "",
          "custom_attributes": ""
@@ -528,6 +533,7 @@
          "size": 18,
          "sizes": []
         },
+        "typography_font_style": "normal",
         "background_background": "classic",
         "background_color": "#FF6B00",
         "button_background_hover_background": "classic",

@@ -11,6 +11,14 @@ import base64, json, os, sys, time, urllib.error, urllib.request, mimetypes, imp
 HERE = os.path.dirname(os.path.abspath(__file__))
 BASE = os.environ['WP_URL'].rstrip('/')
 AUTH = 'Basic ' + base64.b64encode(f"{os.environ['WP_USER']}:{os.environ['WP_APP_PASSWORD']}".encode()).decode()
+# Cookie-session auth (used when the host strips the Authorization header):
+#   WP_COOKIE_JAR = curl/Netscape cookie jar from a wp-login.php session, WP_NONCE = REST nonce
+import http.cookiejar
+JAR = None
+if os.environ.get('WP_COOKIE_JAR'):
+    JAR = http.cookiejar.MozillaCookieJar(os.environ['WP_COOKIE_JAR'])
+    JAR.load(ignore_discard=True, ignore_expires=True)
+OPENER = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(JAR)) if JAR is not None else urllib.request.build_opener()
 HANDOFF = os.path.join(HERE, '..', 'handoff', 'Wassi_Towing_Website_Handoff')
 STATE_F = os.path.join(HERE, 'state.json')
 STATE = json.load(open(STATE_F)) if os.path.exists(STATE_F) else {}
@@ -20,7 +28,11 @@ def save_state():
 
 def req(method, path, data=None, raw=None, headers=None, tries=5):
     url = path if path.startswith('http') else f'{BASE}/wp-json/{path.lstrip("/")}'
-    h = {'Authorization': AUTH, 'Accept': 'application/json'}
+    h = {'Accept': 'application/json'}
+    if JAR is not None:
+        h['X-WP-Nonce'] = os.environ['WP_NONCE']
+    else:
+        h['Authorization'] = AUTH
     body = None
     if raw is not None:
         body = raw
@@ -29,16 +41,25 @@ def req(method, path, data=None, raw=None, headers=None, tries=5):
         h['Content-Type'] = 'application/json'
     h.update(headers or {})
     for i in range(tries):
+        time.sleep(1.5)
         r = urllib.request.Request(url, data=body, method=method, headers=h)
         try:
-            with urllib.request.urlopen(r, timeout=120) as resp:
+            with OPENER.open(r, timeout=120) as resp:
                 txt = resp.read().decode()
-        except urllib.error.HTTPError as e:
+        except (ConnectionError, TimeoutError) as e:
+            print('  (connection reset, retrying)', flush=True); time.sleep(20 + 20 * i); continue
+        except urllib.error.URLError as e:
+            if not isinstance(e, urllib.error.HTTPError):
+                print('  (connection reset, retrying)', flush=True); time.sleep(20 + 20 * i); continue
             txt = e.read().decode()
+            if 'Imunify360' in txt:
+                print('  (bot-protection pause)', flush=True); time.sleep(30 + 30 * i); continue
             if txt.lstrip().startswith('{') or txt.lstrip().startswith('['):
                 raise RuntimeError(f'{method} {path} -> {e.code}: {txt[:600]}')
-        if txt.lstrip()[:1] in '{[':
+        try:
             return json.loads(txt)
+        except ValueError:
+            pass
         time.sleep(6 + 4 * i)   # host bot-check page; wait and retry
     raise RuntimeError(f'{method} {path}: non-JSON response after retries')
 
@@ -107,7 +128,7 @@ def kit():
                                T('text', 'Body', 'Inter', 400, size=16),
                                T('accent', 'Accent', 'Inter', 600)]
     ps.update({
-        'container_width': {'unit': 'px', 'size': 1200, 'sizes': []},
+        'container_width': {'unit': 'px', 'size': 1440, 'sizes': []},
         'container_padding': {'unit': 'px', 'top': '0', 'right': '0', 'bottom': '0', 'left': '0', 'isLinked': True},
         'space_between_widgets': {'unit': 'px', 'row': '0', 'column': '0', 'size': 0, 'isLinked': True},
         'body_color': '#5A6577', 'body_typography_typography': 'custom', 'body_typography_font_family': 'Inter',
@@ -155,10 +176,11 @@ def deploy_all():
     b = load_build()
     kit()
     ensure_menu()
-    cb = upsert_template('callband', 'Wassi Call Band', 'container', b.callband())
-    upsert_template('header', 'Wassi Header', 'header', b.header(), ['include/general'])
-    upsert_template('footer', 'Wassi Footer', 'footer', b.footer(), ['include/general'])
-    home = json.loads(json.dumps(b.home()).replace('{{CALLBAND_ID}}', str(cb)))
+    S = b.apply_samples
+    cb = upsert_template('callband', 'Wassi Call Band', 'container', S(b.callband()))
+    upsert_template('header', 'Wassi Header', 'header', S(b.header()), ['include/general'])
+    upsert_template('footer', 'Wassi Footer', 'footer', S(b.footer()), ['include/general'])
+    home = S(json.loads(json.dumps(b.home()).replace('{{CALLBAND_ID}}', str(cb))))
     hid = STATE.get('home') or 19
     req('POST', f'wp/v2/pages/{hid}', {
         'title': 'Home', 'status': 'publish', 'template': 'elementor_header_footer',
@@ -170,6 +192,25 @@ def deploy_all():
                                    'title': 'Wassi Towing Ltd.',
                                    'description': 'Towing & Roadside Assistance in Calgary'})
     print('home page', hid)
+    clear_cache()
+
+def clear_cache():
+    for i in range(5):
+        time.sleep(2)
+        r = urllib.request.Request(f'{BASE}/wp-json/elementor/v1/cache', method='DELETE',
+                                   headers={'X-WP-Nonce': os.environ.get('WP_NONCE', ''), 'Authorization': AUTH} if JAR is None
+                                   else {'X-WP-Nonce': os.environ['WP_NONCE']})
+        try:
+            with OPENER.open(r, timeout=60) as resp:
+                body = resp.read().decode()
+                if 'One moment' not in body:
+                    print('elementor cache cleared'); return
+        except urllib.error.HTTPError as e:
+            if 'Imunify' not in e.read().decode():
+                raise
+        except (urllib.error.URLError, ConnectionError, TimeoutError):
+            pass
+        time.sleep(15)
 
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'check'

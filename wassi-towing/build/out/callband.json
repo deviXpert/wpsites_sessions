@@ -4,7 +4,7 @@
  "type": "container",
  "content": [
   {
-   "id": "9d6d502",
+   "id": "73fd0e3",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -26,11 +26,12 @@
      "isLinked": true
     },
     "background_background": "classic",
-    "background_color": "#FF6B00"
+    "background_color": "#FF6B00",
+    "css_classes": "e-no-lazyload"
    },
    "elements": [
     {
-     "id": "ced7ea9",
+     "id": "41b8a7b",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -61,7 +62,7 @@
      "elements": []
     },
     {
-     "id": "76fc6df",
+     "id": "0f9e954",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -84,7 +85,7 @@
       },
       "boxed_width": {
        "unit": "px",
-       "size": 1152,
+       "size": 1440,
        "sizes": []
       },
       "padding_mobile": {
@@ -101,7 +102,7 @@
      },
      "elements": [
       {
-       "id": "4cf257d",
+       "id": "1f6eaea",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -133,7 +134,7 @@
        },
        "elements": [
         {
-         "id": "59e3cb0",
+         "id": "10a5f3d",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -163,7 +164,7 @@
          "elements": []
         },
         {
-         "id": "8ce2ffb",
+         "id": "c651191",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -182,14 +183,15 @@
            "unit": "em",
            "size": 1.5,
            "sizes": []
-          }
+          },
+          "typography_font_style": "normal"
          },
          "elements": []
         }
        ]
       },
       {
-       "id": "c3b2662",
+       "id": "6fc4f4f",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -219,13 +221,13 @@
        },
        "elements": [
         {
-         "id": "0adbea3",
+         "id": "e7f712a",
          "elType": "widget",
          "widgetType": "button",
          "settings": {
-          "text": "[PHONE]",
+          "text": "(403) 555-0199",
           "link": {
-           "url": "tel:+10000000000",
+           "url": "tel:+14035550199",
            "is_external": "",
            "nofollow": "",
            "custom_attributes": ""
@@ -261,6 +263,7 @@
            "size": 1,
            "sizes": []
           },
+          "typography_font_style": "italic",
           "background_background": "classic",
           "background_color": "rgba(0,0,0,0)",
           "button_background_hover_background": "classic",
@@ -279,19 +282,18 @@
            "size": 14,
            "sizes": []
           },
-          "_css_classes": "wt-bigphone",
-          "typography_font_style": "italic"
+          "_css_classes": "wt-bigphone"
          },
          "elements": []
         },
         {
-         "id": "5a8f5a2",
+         "id": "9c5c8ff",
          "elType": "widget",
          "widgetType": "button",
          "settings": {
           "text": "Or text us your location",
           "link": {
-           "url": "sms:+10000000000",
+           "url": "sms:+14035550199",
            "is_external": "",
            "nofollow": "",
            "custom_attributes": "data-wt-sms-location|"
@@ -327,6 +329,7 @@
            "size": 19,
            "sizes": []
           },
+          "typography_font_style": "normal",
           "background_background": "classic",
           "background_color": "#101D32",
           "button_background_hover_background": "classic",
@@ -354,7 +357,7 @@
      ]
     },
     {
-     "id": "84eded9",
+     "id": "43d04d8",
      "elType": "container",
      "isInner": true,
      "settings": {

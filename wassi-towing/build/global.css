@@ -21,7 +21,7 @@
 .wt-dots{background-image:radial-gradient(#F6C9A3 1.2px,transparent 1.2px);background-size:22px 22px}
 .wt-nowrap .elementor-heading-title{white-space:nowrap}
 .wt-deco{pointer-events:none;user-select:none}
-.wt-quote-col{max-width:470px}
+.elementor.elementor .e-con>.elementor-widget.wt-quote-col,.elementor.elementor .e-con>.e-con-inner>.elementor-widget.wt-quote-col{max-width:470px}
 .wt-links a{font-weight:600;text-decoration:underline;text-underline-offset:2px}
 .wt-nav .elementor-item-active{font-weight:700}
 .wt-drow:focus-visible,.wt-check:focus-visible{outline:2px solid #FF6B00;outline-offset:2px}
@@ -34,6 +34,12 @@
 .wt-i28 .elementor-button-icon svg{width:28px;height:28px}
 .wt-i30 .elementor-button-icon svg{width:30px;height:30px}
 .elementor-button .elementor-button-icon{display:inline-flex;align-items:center}
+/* Heading widgets used as <span>: render as a block so they don't inherit the theme's 26px line box */
+.elementor-widget-heading .elementor-heading-title{display:block}
+/* Icon widgets: remove inline line-box gap so boxes are exactly icon-size + padding */
+.elementor-widget-icon .elementor-icon-wrapper{line-height:0;display:flex}
+.elementor-widget-icon .elementor-icon{line-height:0}
+.elementor-widget-image img{display:block}
 /* Footer columns keep the design's 180px minimum */
 .wt-fcol{min-width:180px}
 
@@ -53,3 +59,39 @@ body.wt-no-scroll{overflow:hidden}
   .wt-nav .elementor-nav-menu--dropdown{border-top:1px solid #22324D}
   .wt-nav .elementor-nav-menu--dropdown a{border-bottom:1px solid #1A2B47}
 }
+
+/* ---- Motion (design add-on). Disabled for visitors who prefer reduced motion ---- */
+@media (prefers-reduced-motion: no-preference){
+  /* How it works: road dashes scroll so the truck "drives" */
+  .wt-road-dash{animation:wt-road 1.1s linear infinite}
+  @keyframes wt-road{from{background-position:0 0}to{background-position:-110px 0}}
+  .wt-road-dash{animation-play-state:paused}
+  .wt-road.is-moving .wt-road-dash{animation-play-state:running}
+  .wt-truck .elementor-widget-icon{animation:wt-bob .35s ease-in-out infinite;animation-play-state:paused}
+  .wt-road.is-moving .wt-truck .elementor-widget-icon{animation-play-state:running}
+  @keyframes wt-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+  /* Service area map */
+  .wt-map .wt-ping{transform-box:fill-box;transform-origin:center;animation:wt-ping 2.4s ease-out infinite}
+  @keyframes wt-ping{0%{transform:scale(.55);opacity:1}80%,100%{transform:scale(1.5);opacity:0}}
+  .wt-map .wt-dot{transform-box:fill-box;transform-origin:center;animation:wt-beat 2.4s ease-in-out infinite}
+  @keyframes wt-beat{0%,100%{transform:scale(1)}10%{transform:scale(1.15)}20%{transform:scale(1)}}
+  .wt-map .wt-ring{animation:wt-flow 3s linear infinite}
+  @keyframes wt-flow{to{stroke-dashoffset:-56}}
+  .wt-map .wt-lane{animation:wt-flow-lane 1.6s linear infinite}
+  @keyframes wt-flow-lane{to{stroke-dashoffset:-52}}
+  .wt-map .wt-deerfoot{stroke-dasharray:1;stroke-dashoffset:1}
+  .wt-map.animated .wt-deerfoot,.elementor-editor-active .wt-map .wt-deerfoot{animation:wt-draw 1.6s .3s cubic-bezier(.6,0,.2,1) forwards}
+  @keyframes wt-draw{to{stroke-dashoffset:0}}
+}
+
+/* ---- How it works: truck drives with scroll, signs light up as it passes ---- */
+.wt-truck{will-change:transform;transition:transform .12s linear;box-shadow:0 10px 24px -8px rgba(255,107,0,.65)}
+.wt-step{transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.wt-pole{transition:background .45s}
+.wt-stepcol.is-reached .wt-step{transform:translateY(-8px);box-shadow:0 26px 44px -18px rgba(255,107,0,.55)!important}
+.wt-stepcol.is-reached .wt-pole{background:linear-gradient(90deg,#C25200,#FF8A33,#C25200)}
+@media (prefers-reduced-motion: reduce){.wt-truck,.wt-step,.wt-pole{transition:none}}
+
+/* Astra scroll-to-top button in brand colours */
+#ast-scroll-top{background-color:#101D32!important;color:#FF6B00!important;border-radius:12px}
+#ast-scroll-top:hover{background-color:#FF6B00!important;color:#101D32!important}

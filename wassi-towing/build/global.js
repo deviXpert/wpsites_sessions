@@ -8,7 +8,7 @@
    - "Text my exact location" link: give it attribute data-wt-sms-location.
    Enqueue in the footer (child theme functions.php or a code-snippets plugin). */
 (function(){
-  var SMS = "+10000000000"; // [SMS NUMBER]
+  var SMS = "+14035550199"; // sample: replace with the real [SMS NUMBER]
   var css = ".wt-stranded{position:fixed;inset:0;z-index:99999;overflow:auto;background:#0B1424;display:none}" +
             ".wt-stranded.is-open{display:block}body.wt-no-scroll{overflow:hidden}" +
             ".wt-check[aria-pressed=true]{color:#8FA0B8}.wt-check[aria-pressed=true] .wt-box{background:#FF6B00;border-color:#FF6B00}";
@@ -37,4 +37,38 @@
     var c=e.target.closest&&e.target.closest(".wt-check");
     if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();c.click();}
   });
+})();
+
+/* How it works: the truck drives along the road as the visitor scrolls; step signs light up as it passes */
+(function(){
+  function init(){
+    var road=document.querySelector(".wt-road"), truck=road&&road.querySelector(".wt-truck");
+    if(!road||!truck) return;
+    var cols=[].slice.call(document.querySelectorAll(".wt-stepcol"));
+    var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var t=null, ticking=false;
+    function update(){
+      ticking=false;
+      var r=road.getBoundingClientRect(), vh=window.innerHeight;
+      var p=(vh-r.top)/(vh+r.height);                 /* 0 = road enters from the bottom, 1 = leaves at the top */
+      var q=Math.max(0,Math.min(1,(p-0.12)/0.48));
+      var start=truck.offsetLeft, max=road.clientWidth-truck.offsetWidth-start*2;
+      truck.style.transform="translateX("+Math.round(q*Math.max(0,max))+"px)";
+      var tb=truck.getBoundingClientRect(), cx=tb.left+tb.width/2;
+      var sameRow=cols.length>1&&Math.abs(cols[0].getBoundingClientRect().top-cols[cols.length-1].getBoundingClientRect().top)<10;
+      cols.forEach(function(c,i){
+        var b=c.getBoundingClientRect();
+        var reached=sameRow ? cx>=b.left+b.width/2-tb.width/2 : q>=(i+0.5)/cols.length;
+        c.classList.toggle("is-reached",reached);
+      });
+    }
+    function onScroll(){
+      if(!reduce){ road.classList.add("is-moving"); clearTimeout(t); t=setTimeout(function(){road.classList.remove("is-moving");},160); }
+      if(!ticking){ ticking=true; requestAnimationFrame(update); }
+    }
+    window.addEventListener("scroll",onScroll,{passive:true});
+    window.addEventListener("resize",update);
+    update();
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
 })();

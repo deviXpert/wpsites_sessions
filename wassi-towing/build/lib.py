@@ -19,8 +19,8 @@ ORANGE, ORANGE_TXT, ORANGE_TINT = '#FF6B00', '#B84D00', '#FFF1E6'
 BG, LINE, MUTED, ON_DARK, WHITE = '#F5F6F8', '#E2E6EC', '#5A6577', '#C5CEDB', '#FFFFFF'
 MONT, INTER = 'Montserrat', 'Inter'
 
-PHONE_HREF = 'tel:+10000000000'      # [PHONE]
-SMS_HREF = 'sms:+10000000000'        # [SMS NUMBER]
+PHONE_HREF = 'tel:+14035550199'      # sample, replace with the real [PHONE]
+SMS_HREF = 'sms:+14035550199'        # sample, replace with the real [SMS NUMBER]
 
 SERVICE_URL = {
     'flatbed': '/services/flatbed-towing/',
@@ -67,9 +67,9 @@ def typo(family=None, weight=None, size=None, lh=None, ls=None, style=None, tran
     if size is not None: s[f'{prefix}_font_size'] = px(size)
     if size_t is not None: s[f'{prefix}_font_size_tablet'] = px(size_t)
     if size_m is not None: s[f'{prefix}_font_size_mobile'] = px(size_m)
-    if lh is not None: s[f'{prefix}_line_height'] = px(lh, lh_unit)
+    if lh is not None: s[f'{prefix}_line_height'] = px(lh, lh_unit) if not isinstance(lh, str) else {'unit': 'custom', 'size': lh, 'sizes': []}
     if ls is not None: s[f'{prefix}_letter_spacing'] = px(ls, 'em')
-    if style: s[f'{prefix}_font_style'] = style
+    s[f'{prefix}_font_style'] = style or 'normal'
     if transform: s[f'{prefix}_text_transform'] = transform
     if decoration: s[f'{prefix}_text_decoration'] = decoration
     return s
@@ -119,13 +119,14 @@ def con(*children, dir='column', **s):
 
 def section(*children, bg=None, pt=88, pb=88, pt_m=None, pb_m=None, dir='column', **s):
     """Top-level boxed container: 1200px incl. 24px side padding."""
-    base = {'content_width': 'boxed', 'boxed_width': px(1152), 'flex_direction': dir,
+    base = {'content_width': 'boxed', 'boxed_width': px(1440), 'flex_direction': dir,
             'padding': box(pt, 24, pb, 24), 'flex_gap': gap(0)}
     if pt_m is not None or pb_m is not None:
         base['padding_mobile'] = box(pt if pt_m is None else pt_m, 20, pb if pb_m is None else pb_m, 20)
     if bg:
         base.update({'background_background': 'classic', 'background_color': bg})
     base.update(s)
+    base['css_classes'] = (base.get('css_classes', '') + ' e-no-lazyload').strip()
     return {'id': uid(), 'elType': 'container', 'isInner': False, 'settings': base,
             'elements': [c for c in children if c]}
 
@@ -133,6 +134,7 @@ def full(*children, dir='column', **s):
     """Top-level full-bleed container."""
     base = {'content_width': 'full', 'flex_direction': dir, 'padding': box(0), 'flex_gap': gap(0)}
     base.update(s)
+    base['css_classes'] = (base.get('css_classes', '') + ' e-no-lazyload').strip()
     return {'id': uid(), 'elType': 'container', 'isInner': False, 'settings': base,
             'elements': [c for c in children if c]}
 
@@ -170,7 +172,7 @@ def text(html, color=MUTED, **s):
 
 def icon(name, color, size, sw=2, **s):
     d = {'selected_icon': icon_value(name, sw), 'view': 'default', 'primary_color': color,
-         'size': px(size), '_element_width': 'auto'}
+         'size': px(size), '_element_width': 'auto', 'align': 'start'}
     d.update(s)
     return widget('icon', **d)
 
@@ -180,7 +182,7 @@ def button(label, url, *, bg=None, color=NAVY, font=MONT, weight=800, size=15, h
     lh = round(size * 1.2)
     content_h = max(lh, icon_px or 0)
     bw = border_w or 0
-    pady = round((height - content_h - 2 * bw) / 2, 2)
+    pady = round((height - content_h) / 2, 2)   # design min-height is content-box: border adds on top
     d = {'text': label,
          'link': {'url': url, 'is_external': '', 'nofollow': '', 'custom_attributes': attrs or ''},
          'button_text_color': color, 'hover_color': color,
@@ -211,7 +213,7 @@ def button(label, url, *, bg=None, color=NAVY, font=MONT, weight=800, size=15, h
 def image(name, width=None, link=None, alt='', **s):
     d = {'image': media(name), 'image_size': 'full'}
     if width:
-        d['width'] = px(width)
+        d['width'] = width if isinstance(width, dict) else px(width)
     if link:
         d['link_to'] = 'custom'
         d['link'] = {'url': link, 'is_external': '', 'nofollow': ''}
@@ -222,7 +224,7 @@ def html(code, **s):
     return widget('html', html=code, **s)
 
 def eyebrow(label, color=ORANGE_TXT, ls=0.14, tag='span'):
-    return heading(label, tag, color, **typo(MONT, 800, 13, 1.3, ls, transform='uppercase'))
+    return heading(label, tag, color, **typo(MONT, 800, 13, 'normal', ls, transform='uppercase'))
 
 def h2(label, color=NAVY, tag='h2', size='clamp(1.9rem, 3.4vw, 2.8rem)', lh=1.08, ls=-0.01, **s):
     return heading(label, tag, color, **typo(MONT, 900, size, lh, ls, style='italic'), **s)
@@ -231,6 +233,37 @@ def body(label, color=MUTED, size=18, lh=1.7, tag='p', **s):
     return heading(label, tag, color, **typo(INTER, 400, size, lh), **s)
 
 def save(path, content, title, ttype='page', page_settings=None):
-    data = {'version': '0.4', 'title': title, 'type': ttype, 'content': content,
+    data = {'version': '0.4', 'title': title, 'type': ttype, 'content': apply_samples(content),
             'page_settings': page_settings or {}}
     json.dump(data, open(os.path.join(HERE, path), 'w'), indent=1)
+
+
+# ---- sample content for unconfirmed facts ------------------------------------
+# The client hasn't confirmed these yet. Edit here and redeploy to swap in real values.
+SAMPLES = {
+    '[PHONE]': '(403) 555-0199',
+    '[SMS NUMBER]': '(403) 555-0199',
+    '[EMAIL]': 'info@wassitowing.ca',
+    '[24/7, confirm]': '24/7',
+    '[24/7 — confirm]': '24/7',
+    '[X] min away': '12 min away',
+    '[X] min': '25–35 min',
+    '[X–Y] min': '20–40 min',
+    '[PLATE]': 'CKX 4821',
+    '[Founder name]': 'A. Wassi',
+    '+10000000000': '+14035550199',
+    'mailto:[EMAIL]': 'mailto:info@wassitowing.ca',
+}
+QUOTE_PRICES = {
+    "Won't start": '$79–$99', 'Flat tire': '$89–$119', 'Out of gas': '$69–$89', 'Locked out': '$79–$99',
+    'Stuck in snow/ditch': '$129–$199', 'Accident': '$149–$249', 'Needs a tow': '$119–$179',
+}
+
+def apply_samples(obj):
+    s = json.dumps(obj, ensure_ascii=False)
+    for k, v in QUOTE_PRICES.items():
+        s = s.replace(f'\\"{k}\\":\\"[PRICE RANGE]\\"', f'\\"{k}\\":\\"{v}\\"')
+    s = s.replace('mailto:[EMAIL]', 'mailto:info@wassitowing.ca')
+    for k in sorted(SAMPLES, key=len, reverse=True):
+        s = s.replace(k, SAMPLES[k])
+    return json.loads(s)

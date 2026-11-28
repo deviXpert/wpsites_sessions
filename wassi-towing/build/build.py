@@ -16,8 +16,9 @@ def pill(*children, bg, pad=(8, 14), gap_=8, radius=999, **s):
                padding=box(pad[0], pad[1]), border_radius=box(radius), width=px('auto'),
                width_mobile=px('auto'), background_background='classic', background_color=bg, **s)
 
-def span(label, color, size, weight=400, family=INTER, lh=1.4, **s):
-    return heading(label, 'span', color, **typo(family, weight, size, lh), **s)
+def span(label, color, size, weight=400, family=INTER, lh='normal', **s):
+    d = typo(family, weight, size, lh); d.update(s)
+    return heading(label, 'span', color, **d)
 
 # =============================================================================
 # HEADER (Theme Builder > Header)
@@ -27,7 +28,7 @@ def header():
         con(
             icon('alert', NAVY, 18, 2.2),
             heading(f'Stuck right now? A real person answers: <a href="{PHONE_HREF}"><strong>[PHONE]</strong></a>',
-                    'span', NAVY, **typo(INTER, 600, 14, 1.35, size_m=13)),
+                    'span', NAVY, **typo(INTER, 600, 14, 'normal', size_m=13)),
             dir='row', flex_align_items='center', flex_gap=gap(8), width=px('auto'), width_mobile=px('auto'),
             _flex_size='custom', _flex_grow=0, _flex_shrink=1),
         button("I'm stuck right now", '#', bg=NAVY, color=WHITE, font=INTER, weight=700, size=14,
@@ -66,7 +67,7 @@ def header():
 
     bar = section(
         image('WassiTowing_horizontal_reversed.svg', width=px(194), link='/', alt='Wassi Towing Ltd. home',
-              _element_width='auto', width_mobile=px(160)),
+              _element_width='auto', width_mobile=px(160), align='start'),
         nav, actions,
         bg=NAVY, pt=16, pb=16, dir='row', flex_wrap='wrap', flex_justify_content='space-between',
         flex_align_items='center', flex_gap=gap(16, 28), flex_wrap_mobile='nowrap',
@@ -94,7 +95,7 @@ def callband():
             button('Or text us your location', SMS_HREF, bg=NAVY, color=WHITE, weight=800, size=16, height=52,
                    padx=22, icon_name='pin', icon_sw=2.4, icon_px=20, attrs='data-wt-sms-location|'),
             flex_align_items='flex-start', flex_gap=gap(12), width=px('auto')),
-        content_width='boxed', boxed_width=px(1152), padding=box(56, 24), padding_mobile=box(48, 20),
+        content_width='boxed', boxed_width=px(1440), padding=box(56, 24), padding_mobile=box(48, 20),
         flex_direction='row', flex_wrap='wrap', flex_justify_content='space-between',
         flex_align_items='center', flex_gap=gap(28))
     return [full(hazard(), inner, hazard(), background_background='classic', background_color=ORANGE)]
@@ -107,17 +108,17 @@ def stranded():
         return button(label, url, bg=bg, color=color, weight=weight, size=size, height=height, padx=24,
                       radius=20, icon_name=ic, icon_sw=2.6 if ic == 'phone' else 2.4, icon_px=isz,
                       icon_gap=14, attrs=attrs, border_w=bw, border_c=bc, full_width=True,
-                      content_align='center')
+                      content_align='center', typography_font_size_mobile=px(round(size * 0.82)))
     checks = []
     for t in ['Hazard lights on', 'Off the road or as far right as you can',
               'Everyone out on the side away from traffic, if safe',
               'Engine off if the exhaust may be blocked by snow']:
         checks.append(con(
-            con(css_classes='wt-box', width=px(30), width_mobile=px(30), min_height=px(30),
+            con(css_classes='wt-box', width=px(34), width_mobile=px(34), min_height=px(34),
                 border_border='solid', border_width=box(2), border_color='#5A6B88', border_radius=box(9),
                 _flex_size='none'),
             span(t, WHITE, 17, 400, lh=1.4),
-            dir='row', flex_align_items='center', flex_gap=gap(14), min_height=px(56),
+            dir='row', flex_align_items='center', flex_gap=gap(14), min_height=px(56), flex_wrap_mobile='nowrap',
             padding=box(6, 4), border_border='solid', border_width=box(0, 0, 1, 0), border_color='#22324D',
             css_classes='wt-check', _attributes='role|button\ntabindex|0\naria-pressed|false'))
     inner = con(
@@ -159,13 +160,13 @@ def footer():
                 d['link'] = {'url': url, 'is_external': '', 'nofollow': ''}
             lst.append(d)
         return con(
-            heading(title, 'span', ORANGE, **typo(MONT, 800, 13, 1.3, 0.12, transform='uppercase')),
+            heading(title, 'span', ORANGE, **typo(MONT, 800, 13, 'normal', 0.12, transform='uppercase')),
             widget('icon-list', icon_list=lst, space_between=px(10), text_color=ON_DARK,
-                   text_color_hover=WHITE, text_indent=px(0), **typo(INTER, 400, 14, 1.45, prefix='icon_typography')),
+                   text_color_hover=WHITE, text_indent=px(0), **typo(INTER, 400, 14, 'normal', prefix='icon_typography')),
             flex_gap=gap(10), width=px('auto'), css_classes='wt-fcol')
     S = SERVICE_URL
     top = con(
-        con(image('WassiTowing_horizontal_reversed.svg', width=px(194), link='/', _element_width='auto'),
+        con(image('WassiTowing_horizontal_reversed.svg', width=px(194), link='/', _element_width='auto', align='start'),
             body('Towing, roadside and recovery across every quadrant of Calgary.', ON_DARK, 15, 1.6),
             button('Call [PHONE]', PHONE_HREF, bg=ORANGE, color=NAVY, weight=800, size=15, height=48, padx=20,
                    icon_name='phone', icon_sw=2.4, icon_px=20),
@@ -223,7 +224,7 @@ def home(inline_band=False):
                 dir='row', flex_wrap='wrap', flex_gap=gap(10, 22))
     hero_left = con(
         pill(icon('map', ORANGE, 16, 2.2),
-             heading('Towing &amp; Roadside Assistance in Calgary', 'h1', WHITE, **typo(INTER, 700, 14, 1.3, 0.02)),
+             heading('Towing &amp; Roadside Assistance in Calgary', 'h1', WHITE, **typo(INTER, 700, 14, 'normal', 0.02)),
              bg=NAVY2),
         heading("Stuck? Breathe.<br><span style=\"color:#FF6B00\">We're already on our way.</span>", 'p', WHITE,
                 **typo(MONT, 900, 'clamp(2.6rem, 5.6vw, 4.6rem)', 0.98, -0.015, style='italic')),
@@ -238,7 +239,8 @@ def home(inline_band=False):
                    attrs='data-wt-stranded|open'),
             dir='row', flex_wrap='wrap', flex_gap=gap(12)),
         trust,
-        flex_gap=gap(24), width=px(480), _flex_size='custom', _flex_grow=1, _flex_shrink=1)
+        flex_gap=gap(24), width=px(480), _flex_size='custom', _flex_grow=1, _flex_shrink=1,
+        animation='fadeInUp', animation_duration='normal')
     hero = section(
         image('hero-road.svg', width=px(640), opacity=px(0.16), _position='absolute',
               _offset_orientation_h='end', _offset_x_end=px(-40), _offset_orientation_v='end',
@@ -246,36 +248,37 @@ def home(inline_band=False):
               _css_classes='wt-deco'),
         hero_left,
         html(quote_widget(), _element_id='', _css_classes='wt-quote-col',
-             **flex_item(380, 1, 1)),
+             _animation='fadeInUp', _animation_delay=200, **flex_item(380, 1, 1)),
         bg=NAVY, pt=72, pb=80, pt_m=40, pb_m=56, dir='row', flex_wrap='wrap', flex_align_items='center',
         flex_gap=gap(48), flex_gap_mobile=gap(36), overflow='hidden')
 
     # ---------------- 2. DISPATCH BOARD ----------------
     rows = []
-    for ic, problem, svc, key in [
-            ('battery', "My car won't start", 'Battery Boost', 'battery'),
-            ('tire', "I've got a flat", 'Tire Rescue', 'tire'),
-            ('fuel', 'I ran out of gas', 'Fuel Drop', 'fuel'),
-            ('key', "I'm locked out", 'Roadside Rescue', 'roadside'),
-            ('winch', "I'm stuck in snow, mud or a ditch", 'Ditch &amp; Snow Recovery', 'winch'),
-            ('truck', 'My car needs to go to a shop', 'Flatbed &amp; Wheel-Lift Towing', 'flatbed'),
-            ('bike', 'I need to move a bike', 'Motorcycle Transport', 'moto'),
-            ('prestige', 'My car is low, rare or valuable', 'Prestige &amp; Low-Clearance Towing', 'exotic'),
-            ('trailer', 'I need to move a trailer or equipment', 'Trailer &amp; Equipment Hauling', 'hauling')]:
+    for ic, problem, svc, key, eta in [
+            ('battery', "My car won't start", 'Battery Boost', 'battery', '20–30 min'),
+            ('tire', "I've got a flat", 'Tire Rescue', 'tire', '25–35 min'),
+            ('fuel', 'I ran out of gas', 'Fuel Drop', 'fuel', '20–30 min'),
+            ('key', "I'm locked out", 'Roadside Rescue', 'roadside', '20–30 min'),
+            ('winch', "I'm stuck in snow, mud or a ditch", 'Ditch &amp; Snow Recovery', 'winch', '30–45 min'),
+            ('truck', 'My car needs to go to a shop', 'Flatbed &amp; Wheel-Lift Towing', 'flatbed', '30–45 min'),
+            ('bike', 'I need to move a bike', 'Motorcycle Transport', 'moto', '35–50 min'),
+            ('prestige', 'My car is low, rare or valuable', 'Prestige &amp; Low-Clearance Towing', 'exotic', '40–60 min'),
+            ('trailer', 'I need to move a trailer or equipment', 'Trailer &amp; Equipment Hauling', 'hauling', '45–60 min')]:
         rows.append(con(
-            con(icon(ic, ORANGE, 24, 2), span(problem, WHITE, 18, 700, lh=1.35, typography_font_size_mobile=px(17)),
-                dir='row', flex_align_items='center', flex_gap=gap(14), width=px(280),
+            con(icon(ic, ORANGE, 24, 2), span(problem, WHITE, 18, 700, typography_font_size_mobile=px(17)),
+                dir='row', flex_align_items='center', flex_gap=gap(14), width=px(280), flex_wrap_mobile='nowrap',
                 _flex_size='custom', _flex_grow=2, _flex_shrink=1),
-            span(svc, ORANGE, 16, 800, MONT, 1.3, **flex_item(240, 2, 1)),
-            span('[X] min', '#9FB0C8', 14, 600, **flex_item(120, 1, 1)),
+            span(svc, ORANGE, 16, 800, MONT, **flex_item(240, 2, 1)),
+            span(eta, '#9FB0C8', 14, 600, **flex_item(120, 1, 1)),
             icon('arrow', NAVY, 18, 2.6, view='stacked', shape='circle', primary_color=ORANGE,
                  secondary_color=NAVY, icon_padding=px(11), _flex_size='none'),
             dir='row', flex_wrap='wrap', flex_align_items='center', flex_gap=gap(14, 20),
             padding=box(18, 6), border_border='dashed', border_width=box(0, 0, 1, 0), border_color='#2A3A57',
             html_tag='a', link={'url': S[key], 'is_external': '', 'nofollow': ''},
             background_hover_background='classic', background_hover_color='rgba(255,255,255,0.03)',
-            css_classes='wt-drow'))
-    th = lambda t, b, g: span(t, '#7F92AE', 12, 700, lh=1.4, typography_letter_spacing=px(0.12, 'em'),
+            css_classes='wt-drow', animation='fadeInUp', animation_duration='fast',
+            animation_delay=60 * len(rows)))
+    th = lambda t, b, g: span(t, '#7F92AE', 12, 700, typography_letter_spacing=px(0.12, 'em'),
                               **flex_item(b, g, 1))
     board = con(
         con(con(eyebrow('WHAT HAPPENED?', ORANGE),
@@ -287,8 +290,7 @@ def home(inline_band=False):
             dir='row', flex_wrap='wrap', flex_justify_content='space-between', flex_align_items='flex-end',
             flex_gap=gap(16), padding=box(0, 0, 22, 0)),
         con(th('YOUR PROBLEM', 280, 2), th('WE SEND', 240, 2), th('TYPICAL ARRIVAL', 120, 1),
-            con(width=px(40), _flex_size='none'),
-            dir='row', flex_wrap='wrap', flex_gap=gap(14, 20), padding=box(10, 6),
+            dir='row', flex_wrap='wrap', flex_gap=gap(14, 20), padding=box(10, 66, 10, 6),
             border_border='solid', border_width=box(2, 0, 1, 0), border_color='#2A3A57',
             css_classes='wt-thead', hide_mobile='hidden-mobile'),
         *rows,
@@ -306,7 +308,7 @@ def home(inline_band=False):
     p3 = (f'<p>Our services include {L["flatbed towing"]}, accident towing, {L["roadside assistance and car lockouts"]}, '
           f'{L["flat tire changes"]}, {L["fuel delivery"]}, {L["battery boosts"]}, {L["winch-out recovery"]}, '
           f'{L["local hauling"]}, {L["motorcycle towing"]} and {L["exotic car towing"]}.</p>')
-    badge = lambda t: heading(t, 'span', WHITE, **typo(MONT, 800, 14, 1.3), _padding=box(6, 12),
+    badge = lambda t: heading(t, 'span', WHITE, **typo(MONT, 800, 14, 'normal'), _padding=box(6, 12),
                               _background_background='classic', _background_color=NAVY, _border_radius=box(8),
                               _element_width='auto')
     intro = section(
@@ -346,13 +348,14 @@ def home(inline_band=False):
             con(con(span(n, ORANGE, 34, 900, MONT, 1, typography_font_style='italic'),
                     icon(ic, NAVY, 28, 2.2),
                     dir='row', flex_justify_content='space-between', flex_align_items='center'),
-                heading(t, 'h3', NAVY, **typo(MONT, 800, 19, 1.25)),
+                heading(t, 'h3', NAVY, **typo(MONT, 800, 19, 'normal')),
                 body(d, MUTED, 15, 1.55),
                 background_background='classic', background_color=WHITE, border_radius=box(18),
                 border_border='solid', border_width=box(8, 0, 0, 0), border_color=ORANGE,
-                padding=box(22), flex_gap=gap(10), **shadow(0, 20, 40, -24, 'rgba(0,0,0,0.6)')),
+                padding=box(22), flex_gap=gap(10), css_classes='wt-step',
+                **shadow(0, 20, 40, -24, 'rgba(0,0,0,0.6)')),
             con(width=px(8), width_mobile=px(8), min_height=px(56), css_classes='wt-pole'),
-            flex_align_items='center'))
+            flex_align_items='center', css_classes='wt-stepcol'))
     grid = con(*steps, container_type='grid',
                grid_columns_grid={'unit': 'custom', 'size': 'repeat(auto-fit, minmax(230px, 1fr))', 'sizes': []},
                grid_columns_grid_tablet={'unit': 'custom', 'size': 'repeat(auto-fit, minmax(230px, 1fr))', 'sizes': []},
@@ -366,7 +369,7 @@ def home(inline_band=False):
                 h2('From “uh-oh” to “all good” in four steps', WHITE),
                 flex_gap=gap(12), width=px(720), _flex_size='custom', _flex_grow=0, _flex_shrink=1),
             grid,
-            content_width='boxed', boxed_width=px(1152), padding=box(88, 24, 0, 24),
+            content_width='boxed', boxed_width=px(1440), padding=box(88, 24, 0, 24),
             padding_mobile=box(56, 20, 0, 20), flex_gap=gap(40)),
         con(con(width=px(100, '%'), width_mobile=px(100, '%'), min_height=px(8), css_classes='wt-road-dash',
                 position='absolute', _offset_orientation_h='start', _offset_x=px(0),
@@ -377,11 +380,12 @@ def home(inline_band=False):
                 flex_align_items='center', position='absolute', _offset_orientation_h='start',
                 _offset_x=px(6, '%'), _offset_orientation_v='start', _offset_y=px(18), css_classes='wt-truck'),
             min_height=px(120), background_background='classic', background_color='#1B2433',
-            border_border='solid', border_width=box(4, 0, 0, 0), border_color='#2C3A52'),
+            border_border='solid', border_width=box(4, 0, 0, 0), border_color='#2C3A52', css_classes='wt-road'),
         background_background='classic', background_color=NAVY)
 
     # ---------------- 5. WHY WASSI BENTO ----------------
-    tile = dict(border_radius=box(24), padding=box(30), padding_mobile=box(24), flex_gap=gap(12))
+    tile = dict(border_radius=box(24), padding=box(30), padding_mobile=box(24), flex_gap=gap(12),
+                animation='fadeInUp', animation_duration='normal')
     bento = con(
         con(con(icon('tag', NAVY, 40, 2.2),
                 eyebrow('UPFRONT PRICES', NAVY),
@@ -397,7 +401,7 @@ def home(inline_band=False):
             min_height_mobile=px(0), flex_justify_content='space-between',
             background_background='classic', background_color=ORANGE, **tile),
         con(con(eyebrow('LIVE ARRIVAL TRACKING', ORANGE),
-                heading("Watch your driver, don't wonder", 'h3', WHITE, **typo(MONT, 800, 22, 1.25)),
+                heading("Watch your driver, don't wonder", 'h3', WHITE, **typo(MONT, 800, 22, 'normal')),
                 flex_gap=gap(12)),
             con(con(span('Your driver', WHITE, 14, 600), span('[X] min away', ORANGE, 14, 600),
                     dir='row', flex_justify_content='space-between'),
@@ -413,16 +417,16 @@ def home(inline_band=False):
             min_height_mobile=px(0), flex_justify_content='space-between',
             background_background='classic', background_color=NAVY, **tile),
         con(icon('shield', ORANGE_TXT, 36, 2),
-            heading('Damage-free gear', 'h3', NAVY, **typo(MONT, 800, 21, 1.25)),
+            heading('Damage-free gear', 'h3', NAVY, **typo(MONT, 800, 21, 'normal')),
             body('Flatbeds, soft straps and wheel-lifts matched to your vehicle. Photos at every pickup.', MUTED, 16, 1.55),
             width=px(280), _flex_size='custom', _flex_grow=1, _flex_shrink=1,
             background_background='classic', background_color=BG, **tile),
         con(con(icon('user', ORANGE_TXT, 34, 2),
-                heading('Real people answer', 'h3', NAVY, **typo(MONT, 800, 21, 1.25)),
+                heading('Real people answer', 'h3', NAVY, **typo(MONT, 800, 21, 'normal')),
                 body('A dispatcher, not a phone menu, [24/7, confirm].', MUTED, 16, 1.55),
                 flex_gap=gap(8), width=px(420), _flex_size='custom', _flex_grow=0, _flex_shrink=1),
             heading('[PHONE]', 'span', NAVY, link=PHONE_HREF,
-                    **typo(MONT, 900, 30, 1.2, style='italic')),
+                    **typo(MONT, 900, 30, 'normal', style='italic')),
             dir='row', flex_wrap='wrap', flex_justify_content='space-between', flex_align_items='center',
             width=px(480), _flex_size='custom', _flex_grow=2, _flex_shrink=1,
             background_background='classic', background_color=WHITE,
@@ -447,18 +451,19 @@ def home(inline_band=False):
             con(*[chip(t) for t in ['NW Calgary', 'NE Calgary', 'SW Calgary', 'SE Calgary', 'Downtown &amp; Beltline']],
                 dir='row', flex_wrap='wrap', flex_gap=gap(10)),
             flex_gap=gap(18), width=px(420), _flex_size='custom', _flex_grow=1, _flex_shrink=1),
-        con(html(open(os.path.join(HERE, 'calgary-map.svg')).read().replace('<svg ', '<svg style="max-width:520px;display:block;margin:0 auto" ', 1)),
+        con(html(open(os.path.join(HERE, 'calgary-map.svg')).read().replace('<svg ', '<svg style="max-width:520px;display:block;margin:0 auto" ', 1),
+                 _css_classes='wt-map', _animation='fadeIn', animation_duration='normal'),
             width=px(420), _flex_size='custom', _flex_grow=1, _flex_shrink=1, flex_justify_content='center'),
         bg=BG, pt_m=56, pb_m=56, dir='row', flex_wrap='wrap', flex_align_items='center', flex_gap=gap(48),
         flex_gap_mobile=gap(32))
 
     # ---------------- 7. LAUNCH PLEDGE ----------------
     pledge_rows = [con(
-        con(icon('check', ORANGE_TXT, 18, 3), width=px(28), width_mobile=px(28), min_height=px(28),
+        con(icon('check', ORANGE_TXT, 18, 3), width=px(32), width_mobile=px(32), min_height=px(32),
             border_border='solid', border_width=box(2), border_color=NAVY, border_radius=box(6),
             flex_justify_content='center', flex_align_items='center', _flex_size='none'),
         span(t, NAVY, 17, 400, lh=1.5, typography_font_size_mobile=px(16)),
-        dir='row', flex_align_items='flex-start', flex_gap=gap(14), padding=box(14, 0),
+        dir='row', flex_align_items='flex-start', flex_gap=gap(14), padding=box(14, 0), flex_wrap_mobile='nowrap',
         border_border='solid', border_width=box(0, 0, 1, 0), border_color=LINE)
         for t in ['The price you approve is the price you pay',
                   "A live tracking link and your driver's name before arrival",
@@ -467,7 +472,7 @@ def home(inline_band=False):
     card = con(
         con(heading('NEW IN<br>CALGARY<br>2026', 'div', ORANGE_TXT, align='center',
                     **typo(MONT, 900, 13, 1.2, 0.06)),
-            width=px(118), width_mobile=px(96), min_height=px(118), min_height_mobile=px(96),
+            width=px(124), width_mobile=px(100), min_height=px(124), min_height_mobile=px(100),
             border_radius=box(999), border_border='solid', border_width=box(3), border_color=ORANGE,
             background_background='classic', background_color=WHITE, flex_justify_content='center',
             flex_align_items='center', position='absolute', _offset_orientation_h='end', _offset_x_end=px(-18),
@@ -476,13 +481,11 @@ def home(inline_band=False):
             css_classes='wt-stamp'),
         eyebrow('OUR LAUNCH PLEDGE', ls=0.16),
         h2('New on Calgary roads. Built the right way from day one.', size='clamp(1.8rem, 3.4vw, 2.5rem)',
-           lh=1.08, ls=0, _margin=box(10, 0, 8, 0), _element_width='initial',
-           _element_custom_width=px('calc(100% - 90px)'), _element_width_mobile='initial',
-           _element_custom_width_mobile=px('calc(100% - 70px)')),
+           lh=1.08, ls=0, _margin=box(10, 0, 8, 0), _margin_mobile=box(10, 64, 8, 0)),
         body("We haven't earned your review yet. Here's what we promise every customer while we do.",
              MUTED, 17, 1.6, _margin=box(0, 0, 8, 0), typography_font_size_mobile=px(16)),
         con(*pledge_rows),
-        con(con(heading('[Founder name]', 'span', NAVY, **typo(MONT, 700, 26, 1.3, style='italic'),
+        con(con(heading('[Founder name]', 'span', NAVY, **typo(MONT, 700, 26, 'normal', style='italic'),
                         _padding=box(0, 30, 4, 0), _border_border='solid', _border_width=box(0, 0, 2, 0),
                         _border_color=NAVY, _element_width='auto'),
                 span('Founder, Wassi Towing Ltd.', MUTED, 13),
@@ -491,11 +494,12 @@ def home(inline_band=False):
             dir='row', flex_wrap='wrap', flex_justify_content='space-between', flex_align_items='flex-end',
             flex_gap=gap(16), margin=box(28, 0, 0, 0)),
         width=px(760), background_background='classic', background_color=WHITE, border_radius=box(10),
+        animation='fadeInUp', animation_duration='slow',
         padding=box(48, 44, 40, 44), padding_mobile=box(40, 22, 32, 22),
         _transform_rotate_popover='transform', _transform_rotateZ_effect=px(-1, 'deg'),
         **shadow(0, 30, 60, -28, 'rgba(16,29,50,0.45)'))
     pledge = section(card, bg='#FFF3E8', pt=96, pb=96, pt_m=64, pb_m=64, dir='row',
-                     flex_justify_content='center', css_classes='wt-dots')
+                     flex_justify_content='center', css_classes='wt-dots', overflow='hidden')
 
     # ---------------- 8. CALL BAND (global template) ----------------
     if inline_band:
