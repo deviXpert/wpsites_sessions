@@ -109,5 +109,52 @@
    "id": 5999,
    "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/client-logo-future-cricket-stars-foundation.webp"
   }
+ ],
+ "portfolio": [
+  {
+   "key": "quality-waterproofing",
+   "name": "Quality Waterproofing Inc.",
+   "cat": "Construction \u00b7 Toronto & North Bay, Canada",
+   "desc": "Lead-focused website for a basement waterproofing and foundation repair company, with a built-in free-estimate form.",
+   "site": "https://qualitywaterproofinginc.ca/",
+   "id": 6006,
+   "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/portfolio-quality-waterproofing.webp"
+  },
+  {
+   "key": "opal-md-clinic",
+   "name": "Opal Medical Clinic & Aesthetics",
+   "cat": "Healthcare \u00b7 Calgary, Canada",
+   "desc": "Website for a family medical clinic and aesthetics practice \u2013 services, doctors and easy appointment booking.",
+   "site": "https://opalmdclinic.com/",
+   "id": 6007,
+   "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/portfolio-opal-md-clinic.webp"
+  },
+  {
+   "key": "xa-interactive",
+   "name": "XA Interactive Inc.",
+   "cat": "Technology \u00b7 AI & digital advertising",
+   "desc": "Futuristic website for an AI-driven digital advertising and technology company.",
+   "site": "https://xainteractive.com/",
+   "id": 6008,
+   "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/portfolio-xa-interactive.webp"
+  },
+  {
+   "key": "mesmerized-lv",
+   "name": "Mesmerized LV",
+   "cat": "Beauty & skin care",
+   "desc": "Elegant website for a skin treatment studio offering neurotoxins, lip fillers and more.",
+   "site": "https://mesmerizedlv.com/",
+   "id": 6009,
+   "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/portfolio-mesmerized-lv.webp"
+  },
+  {
+   "key": "future-cricket-stars-foundation",
+   "name": "Future Cricket Stars Foundation",
+   "cat": "Non-profit \u00b7 Canada",
+   "desc": "Community website for a cricket foundation \u2013 initiatives, achievements and ways to get involved.",
+   "site": "https://fscfoundation.ca/",
+   "id": 6010,
+   "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/portfolio-future-cricket-stars-foundation.webp"
+  }
  ]
 }

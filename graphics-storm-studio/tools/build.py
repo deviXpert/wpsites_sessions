@@ -327,19 +327,28 @@ def services_hub(ids=None):
 
 def work(ids=None):
     el.seed('work')
-    cats = [('Website Development', 'fas fa-laptop-code'), ('Brand Identity', 'fas fa-bezier-curve'), ('Social Media Marketing', 'fas fa-hashtag'),
-            ('SEO', 'fas fa-search-dollar'), ('Graphic Design', 'fas fa-pen-nib'), ('Website Development', 'fas fa-laptop-code')]
-    cards = [GLASS(f'Project {i}', [IMG(f'project-{i}.webp', '1200×900 (4:3) screenshot / mockup', f'[Project {i} name] – {c} project by Graphics Storm Studio', radius=14),
-                                    EYEBROW(c, name='Category'), H(f'[Project {i} name]', 'h2', 'gsh3', name='Project Title'),
-                                    P('[One-line result, e.g. “New website + SEO: 3× more enquiries in 6 months”]', 'gssmall', name='Project Result')],
-                   hover=True, pad=(16, 16, 14), flex_gap=gap(12)) for i, (c, _) in enumerate(cats, 1)]
+    projects = _created().get('portfolio', [])
+    cards = [GLASS(f'Project – {p["name"]}', [
+                 W('image', f'Screenshot – {p["name"]}', image={'id': p['id'], 'url': p['url'], 'alt': f'{p["name"]} website homepage', 'source': 'library'},
+                   image_size='full', width=px(100, '%'), image_border_radius=dims(14), link_to='custom', link=link(p['site'], True)),
+                 EYEBROW(p['cat'], name='Category'), H(p['name'], 'h2', 'gsh3', name='Project Title'),
+                 P(p['desc'], 'gssmall', name='Project Summary'),
+                 BTN('Visit live site', p['site'], 'link', 'fas fa-external-link-alt', name='Visit Link', size='sm', ext=True,
+                     background_color='rgba(0,0,0,0)', button_background_hover_color='rgba(0,0,0,0)', text_padding=dims(0),
+                     g=dict(button_text_color=col('accent'), hover_color=col('gswhite')))],
+                   hover=True, pad=(16, 16, 18), flex_gap=gap(12)) for p in projects]
+    cards.append(GLASS('Project – Yours Next', [
+        W('icon', 'Rocket', selected_icon=ico('fas fa-rocket'), size=px(40), align='left', g=dict(primary_color=col('accent'))),
+        EYEBROW('Your business', name='Category'), H('Your Project <span>Could Be Next</span>', 'h2', 'gsh3', name='Project Title'),
+        P('Websites, SEO, social media and branding for businesses ready to grow. Get a free, no-obligation proposal.', 'gssmall', name='Project Summary'),
+        BTN('Start Your Project', K.URL['contact'], size='sm')], strong=True, hover=True, pad=(32, 28, 24), flex_gap=gap(14),
+        flex_justify_content='center'))
     return [page_hero('Our work', 'Websites, Brands & Campaigns That <span>Get Results</span>',
-                      'A selection of recent website development, branding, social media and SEO projects for growing businesses.',
+                      'Real projects for growing businesses in construction, healthcare, technology, beauty and non-profit – across Canada and the USA.',
                       info=('gss-our-work.svg', 'Our Work')),
-            SECTION('Portfolio', [ICONLIST([c for c in ['Websites', 'Branding', 'Social Media', 'SEO', 'Graphic Design']], inline=True, icon='fas fa-circle',
-                                           t='gsnav', name='Categories (add anchors or Loop Grid filter later)', icon_size=px(6)),
-                                  GRID('Projects Grid', cards, 3, 2, 1)], bg='b', gap_=32,
-                    hide_desktop='hidden-desktop', hide_tablet='hidden-tablet', hide_mobile='hidden-mobile'),  # hidden until real projects are added
+            SECTION('Portfolio', [section_head('Recent projects', 'Live Websites We Have <span>Launched</span>',
+                                               'Click any project to visit the live site.'),
+                                  GRID('Projects Grid', cards, 3, 2, 1)], bg='b', gap_=40),
             SECTION('Testimonials', [section_head('Client reviews', 'Trusted by <span>Growing Brands</span>'), testimonials()], bg='c'),
             cta(ids)]
 

@@ -8,7 +8,7 @@
  },
  "content": [
   {
-   "id": "35921f2",
+   "id": "d7d9c8f",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -78,7 +78,7 @@
    },
    "elements": [
     {
-     "id": "8cf8bf2",
+     "id": "7f04e55",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -111,7 +111,7 @@
      },
      "elements": [
       {
-       "id": "63a26c9",
+       "id": "7659316",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -139,7 +139,7 @@
        },
        "elements": [
         {
-         "id": "b11077a",
+         "id": "35921f2",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -181,7 +181,7 @@
          },
          "elements": [
           {
-           "id": "b007417",
+           "id": "b11077a",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -196,7 +196,7 @@
            "elements": []
           },
           {
-           "id": "2b4e37f",
+           "id": "4decb5d",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -212,11 +212,11 @@
            "elements": []
           },
           {
-           "id": "e022b98",
+           "id": "0c084f6",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
-            "editor": "<p>A selection of recent website development, branding, social media and SEO projects for growing businesses.</p>",
+            "editor": "<p>Real projects for growing businesses in construction, healthcare, technology, beauty and non-profit – across Canada and the USA.</p>",
             "__globals__": {
              "typography_typography": "globals/typography?id=gslead",
              "text_color": "globals/colors?id=text"
@@ -226,7 +226,7 @@
            "elements": []
           },
           {
-           "id": "d23bf0a",
+           "id": "8cf8bf2",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -255,7 +255,7 @@
            },
            "elements": [
             {
-             "id": "3b6ab74",
+             "id": "34af914",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -284,7 +284,7 @@
              "elements": []
             },
             {
-             "id": "b8e4579",
+             "id": "63a26c9",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -341,7 +341,7 @@
          ]
         },
         {
-         "id": "34af914",
+         "id": "418a109",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -381,7 +381,7 @@
          },
          "elements": [
           {
-           "id": "0c084f6",
+           "id": "3b13b7b",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -453,7 +453,7 @@
            },
            "elements": [
             {
-             "id": "4decb5d",
+             "id": "64dc22d",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -494,7 +494,7 @@
    ]
   },
   {
-   "id": "d388122",
+   "id": "d8a1f83",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -560,25 +560,22 @@
      "size": 1,
      "sizes": []
     },
-    "hide_desktop": "hidden-desktop",
-    "hide_tablet": "hidden-tablet",
-    "hide_mobile": "hidden-mobile",
     "_title": "Portfolio"
    },
    "elements": [
     {
-     "id": "524b60a",
+     "id": "3375ad4",
      "elType": "container",
      "isInner": true,
      "settings": {
       "content_width": "boxed",
       "flex_direction": "column",
       "flex_gap": {
-       "column": "32",
-       "row": "32",
+       "column": "40",
+       "row": "40",
        "isLinked": true,
        "unit": "px",
-       "size": 32
+       "size": 40
       },
       "padding": {
        "unit": "px",
@@ -600,80 +597,94 @@
      },
      "elements": [
       {
-       "id": "d7d9c8f",
-       "elType": "widget",
-       "widgetType": "icon-list",
+       "id": "44f62a7",
+       "elType": "container",
+       "isInner": true,
        "settings": {
-        "icon_list": [
-         {
-          "_id": "64dc22d",
-          "text": "Websites",
-          "selected_icon": {
-           "value": "fas fa-circle",
-           "library": "fa-solid"
-          }
-         },
-         {
-          "_id": "3b13b7b",
-          "text": "Branding",
-          "selected_icon": {
-           "value": "fas fa-circle",
-           "library": "fa-solid"
-          }
-         },
-         {
-          "_id": "418a109",
-          "text": "Social Media",
-          "selected_icon": {
-           "value": "fas fa-circle",
-           "library": "fa-solid"
-          }
-         },
-         {
-          "_id": "7659316",
-          "text": "SEO",
-          "selected_icon": {
-           "value": "fas fa-circle",
-           "library": "fa-solid"
-          }
-         },
-         {
-          "_id": "7f04e55",
-          "text": "Graphic Design",
-          "selected_icon": {
-           "value": "fas fa-circle",
-           "library": "fa-solid"
-          }
-         }
-        ],
-        "view": "inline",
-        "icon_size": {
+        "flex_direction": "column",
+        "flex_gap": {
+         "column": "14",
+         "row": "14",
+         "isLinked": true,
          "unit": "px",
-         "size": 6,
-         "sizes": []
+         "size": 14
         },
-        "text_indent": {
+        "flex_align_items": "center",
+        "_title": "Section Head",
+        "content_width": "full",
+        "padding": {
          "unit": "px",
-         "size": 10,
-         "sizes": []
-        },
-        "space_between": {
-         "unit": "px",
-         "size": 28,
-         "sizes": []
-        },
-        "__globals__": {
-         "icon_color": "globals/colors?id=accent",
-         "text_color": "globals/colors?id=text",
-         "icon_typography_typography": "globals/typography?id=gsnav",
-         "text_color_hover": "globals/colors?id=gswhite"
-        },
-        "_title": "Categories (add anchors or Loop Grid filter later)"
+         "top": "0",
+         "right": "0",
+         "bottom": "0",
+         "left": "0",
+         "isLinked": true
+        }
        },
-       "elements": []
+       "elements": [
+        {
+         "id": "22a8e47",
+         "elType": "widget",
+         "widgetType": "heading",
+         "settings": {
+          "title": "Recent projects",
+          "header_size": "p",
+          "align": "center",
+          "__globals__": {
+           "typography_typography": "globals/typography?id=gseyebrow",
+           "title_color": "globals/colors?id=accent"
+          },
+          "_title": "Eyebrow – Recent projects"
+         },
+         "elements": []
+        },
+        {
+         "id": "524b60a",
+         "elType": "widget",
+         "widgetType": "heading",
+         "settings": {
+          "title": "Live Websites We Have <span>Launched</span>",
+          "header_size": "h2",
+          "align": "center",
+          "_css_classes": "gs-grad",
+          "__globals__": {
+           "typography_typography": "globals/typography?id=gsh2",
+           "title_color": "globals/colors?id=gswhite"
+          },
+          "_title": "Section Title"
+         },
+         "elements": []
+        },
+        {
+         "id": "d388122",
+         "elType": "widget",
+         "widgetType": "text-editor",
+         "settings": {
+          "editor": "<p>Click any project to visit the live site.</p>",
+          "align": "center",
+          "_element_width": "initial",
+          "_element_custom_width": {
+           "unit": "px",
+           "size": 720,
+           "sizes": []
+          },
+          "_element_custom_width_tablet": {
+           "unit": "%",
+           "size": 100,
+           "sizes": []
+          },
+          "__globals__": {
+           "typography_typography": "globals/typography?id=gslead",
+           "text_color": "globals/colors?id=text"
+          },
+          "_title": "Section Intro"
+         },
+         "elements": []
+        }
+       ]
       },
       {
-       "id": "22a8e47",
+       "id": "5adbdd2",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -719,7 +730,7 @@
        },
        "elements": [
         {
-         "id": "5c73bd7",
+         "id": "1da5b59",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -775,10 +786,10 @@
           },
           "padding_mobile": {
            "unit": "px",
-           "top": "14",
-           "right": "14",
-           "bottom": "14",
-           "left": "14",
+           "top": "18",
+           "right": "18",
+           "bottom": "18",
+           "left": "18",
            "isLinked": true
           },
           "css_classes": "gs-glass",
@@ -820,7 +831,7 @@
            "border_color": "globals/colors?id=gsline",
            "border_hover_color": "globals/colors?id=accent"
           },
-          "_title": "Project 1",
+          "_title": "Project – Quality Waterproofing Inc.",
           "content_width": "full"
          },
          "elements": [
@@ -830,12 +841,17 @@
            "widgetType": "image",
            "settings": {
             "image": {
-             "url": "/wp-content/plugins/elementor/assets/images/placeholder.png",
-             "id": "",
-             "alt": "[Project 1 name] – Website Development project by Graphics Storm Studio",
+             "id": 6006,
+             "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/portfolio-quality-waterproofing.webp",
+             "alt": "Quality Waterproofing Inc. website homepage",
              "source": "library"
             },
-            "image_size": "large",
+            "image_size": "full",
+            "width": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            },
             "image_border_radius": {
              "unit": "px",
              "top": "14",
@@ -844,8 +860,14 @@
              "left": "14",
              "isLinked": true
             },
-            "caption_source": "none",
-            "_title": "📷 PLACEHOLDER – project-1.webp (1200×900 (4:3) screenshot / mockup)"
+            "link_to": "custom",
+            "link": {
+             "url": "https://qualitywaterproofinginc.ca/",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": "rel|noopener noreferrer"
+            },
+            "_title": "Screenshot – Quality Waterproofing Inc."
            },
            "elements": []
           },
@@ -854,7 +876,7 @@
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
-            "title": "Website Development",
+            "title": "Construction · Toronto & North Bay, Canada",
             "header_size": "p",
             "__globals__": {
              "typography_typography": "globals/typography?id=gseyebrow",
@@ -869,7 +891,7 @@
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
-            "title": "[Project 1 name]",
+            "title": "Quality Waterproofing Inc.",
             "header_size": "h2",
             "__globals__": {
              "typography_typography": "globals/typography?id=gsh3",
@@ -884,19 +906,69 @@
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
-            "editor": "<p>[One-line result, e.g. “New website + SEO: 3× more enquiries in 6 months”]</p>",
+            "editor": "<p>Lead-focused website for a basement waterproofing and foundation repair company, with a built-in free-estimate form.</p>",
             "__globals__": {
              "typography_typography": "globals/typography?id=gssmall",
              "text_color": "globals/colors?id=text"
             },
-            "_title": "Project Result"
+            "_title": "Project Summary"
+           },
+           "elements": []
+          },
+          {
+           "id": "5c73bd7",
+           "elType": "widget",
+           "widgetType": "button",
+           "settings": {
+            "text": "Visit live site",
+            "link": {
+             "url": "https://qualitywaterproofinginc.ca/",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": "rel|noopener noreferrer"
+            },
+            "size": "sm",
+            "hover_animation": "float",
+            "selected_icon": {
+             "value": "fas fa-external-link-alt",
+             "library": "fa-solid"
+            },
+            "icon_align": "row-reverse",
+            "icon_indent": {
+             "unit": "px",
+             "size": 10,
+             "sizes": []
+            },
+            "button_box_shadow_box_shadow_type": "yes",
+            "button_box_shadow_box_shadow": {
+             "horizontal": 0,
+             "vertical": 0,
+             "blur": 0,
+             "spread": 0,
+             "color": "rgba(0,0,0,0)"
+            },
+            "background_color": "rgba(0,0,0,0)",
+            "button_background_hover_color": "rgba(0,0,0,0)",
+            "text_padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            },
+            "__globals__": {
+             "button_text_color": "globals/colors?id=accent",
+             "hover_color": "globals/colors?id=gswhite"
+            },
+            "_title": "Visit Link"
            },
            "elements": []
           }
          ]
         },
         {
-         "id": "231a2a9",
+         "id": "4d00727",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -952,10 +1024,10 @@
           },
           "padding_mobile": {
            "unit": "px",
-           "top": "14",
-           "right": "14",
-           "bottom": "14",
-           "left": "14",
+           "top": "18",
+           "right": "18",
+           "bottom": "18",
+           "left": "18",
            "isLinked": true
           },
           "css_classes": "gs-glass",
@@ -997,22 +1069,27 @@
            "border_color": "globals/colors?id=gsline",
            "border_hover_color": "globals/colors?id=accent"
           },
-          "_title": "Project 2",
+          "_title": "Project – Opal Medical Clinic & Aesthetics",
           "content_width": "full"
          },
          "elements": [
           {
-           "id": "1da5b59",
+           "id": "b968682",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
             "image": {
-             "url": "/wp-content/plugins/elementor/assets/images/placeholder.png",
-             "id": "",
-             "alt": "[Project 2 name] – Brand Identity project by Graphics Storm Studio",
+             "id": 6007,
+             "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/portfolio-opal-md-clinic.webp",
+             "alt": "Opal Medical Clinic & Aesthetics website homepage",
              "source": "library"
             },
-            "image_size": "large",
+            "image_size": "full",
+            "width": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            },
             "image_border_radius": {
              "unit": "px",
              "top": "14",
@@ -1021,23 +1098,14 @@
              "left": "14",
              "isLinked": true
             },
-            "caption_source": "none",
-            "_title": "📷 PLACEHOLDER – project-2.webp (1200×900 (4:3) screenshot / mockup)"
-           },
-           "elements": []
-          },
-          {
-           "id": "b968682",
-           "elType": "widget",
-           "widgetType": "heading",
-           "settings": {
-            "title": "Brand Identity",
-            "header_size": "p",
-            "__globals__": {
-             "typography_typography": "globals/typography?id=gseyebrow",
-             "title_color": "globals/colors?id=accent"
+            "link_to": "custom",
+            "link": {
+             "url": "https://opalmdclinic.com/",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": "rel|noopener noreferrer"
             },
-            "_title": "Category"
+            "_title": "Screenshot – Opal Medical Clinic & Aesthetics"
            },
            "elements": []
           },
@@ -1046,34 +1114,99 @@
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
-            "title": "[Project 2 name]",
-            "header_size": "h2",
+            "title": "Healthcare · Calgary, Canada",
+            "header_size": "p",
             "__globals__": {
-             "typography_typography": "globals/typography?id=gsh3",
-             "title_color": "globals/colors?id=gswhite"
+             "typography_typography": "globals/typography?id=gseyebrow",
+             "title_color": "globals/colors?id=accent"
             },
-            "_title": "Project Title"
+            "_title": "Category"
            },
            "elements": []
           },
           {
            "id": "7ffc864",
            "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Opal Medical Clinic & Aesthetics",
+            "header_size": "h2",
+            "__globals__": {
+             "typography_typography": "globals/typography?id=gsh3",
+             "title_color": "globals/colors?id=gswhite"
+            },
+            "_title": "Project Title"
+           },
+           "elements": []
+          },
+          {
+           "id": "231a2a9",
+           "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
-            "editor": "<p>[One-line result, e.g. “New website + SEO: 3× more enquiries in 6 months”]</p>",
+            "editor": "<p>Website for a family medical clinic and aesthetics practice – services, doctors and easy appointment booking.</p>",
             "__globals__": {
              "typography_typography": "globals/typography?id=gssmall",
              "text_color": "globals/colors?id=text"
             },
-            "_title": "Project Result"
+            "_title": "Project Summary"
+           },
+           "elements": []
+          },
+          {
+           "id": "c3eb4f2",
+           "elType": "widget",
+           "widgetType": "button",
+           "settings": {
+            "text": "Visit live site",
+            "link": {
+             "url": "https://opalmdclinic.com/",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": "rel|noopener noreferrer"
+            },
+            "size": "sm",
+            "hover_animation": "float",
+            "selected_icon": {
+             "value": "fas fa-external-link-alt",
+             "library": "fa-solid"
+            },
+            "icon_align": "row-reverse",
+            "icon_indent": {
+             "unit": "px",
+             "size": 10,
+             "sizes": []
+            },
+            "button_box_shadow_box_shadow_type": "yes",
+            "button_box_shadow_box_shadow": {
+             "horizontal": 0,
+             "vertical": 0,
+             "blur": 0,
+             "spread": 0,
+             "color": "rgba(0,0,0,0)"
+            },
+            "background_color": "rgba(0,0,0,0)",
+            "button_background_hover_color": "rgba(0,0,0,0)",
+            "text_padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            },
+            "__globals__": {
+             "button_text_color": "globals/colors?id=accent",
+             "hover_color": "globals/colors?id=gswhite"
+            },
+            "_title": "Visit Link"
            },
            "elements": []
           }
          ]
         },
         {
-         "id": "d148571",
+         "id": "e6035e0",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1129,10 +1262,10 @@
           },
           "padding_mobile": {
            "unit": "px",
-           "top": "14",
-           "right": "14",
-           "bottom": "14",
-           "left": "14",
+           "top": "18",
+           "right": "18",
+           "bottom": "18",
+           "left": "18",
            "isLinked": true
           },
           "css_classes": "gs-glass",
@@ -1174,22 +1307,27 @@
            "border_color": "globals/colors?id=gsline",
            "border_hover_color": "globals/colors?id=accent"
           },
-          "_title": "Project 3",
+          "_title": "Project – XA Interactive Inc.",
           "content_width": "full"
          },
          "elements": [
           {
-           "id": "c3eb4f2",
+           "id": "730294c",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
             "image": {
-             "url": "/wp-content/plugins/elementor/assets/images/placeholder.png",
-             "id": "",
-             "alt": "[Project 3 name] – Social Media Marketing project by Graphics Storm Studio",
+             "id": 6008,
+             "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/portfolio-xa-interactive.webp",
+             "alt": "XA Interactive Inc. website homepage",
              "source": "library"
             },
-            "image_size": "large",
+            "image_size": "full",
+            "width": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            },
             "image_border_radius": {
              "unit": "px",
              "top": "14",
@@ -1198,236 +1336,115 @@
              "left": "14",
              "isLinked": true
             },
-            "caption_source": "none",
-            "_title": "📷 PLACEHOLDER – project-3.webp (1200×900 (4:3) screenshot / mockup)"
-           },
-           "elements": []
-          },
-          {
-           "id": "4d00727",
-           "elType": "widget",
-           "widgetType": "heading",
-           "settings": {
-            "title": "Social Media Marketing",
-            "header_size": "p",
-            "__globals__": {
-             "typography_typography": "globals/typography?id=gseyebrow",
-             "title_color": "globals/colors?id=accent"
+            "link_to": "custom",
+            "link": {
+             "url": "https://xainteractive.com/",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": "rel|noopener noreferrer"
             },
-            "_title": "Category"
-           },
-           "elements": []
-          },
-          {
-           "id": "730294c",
-           "elType": "widget",
-           "widgetType": "heading",
-           "settings": {
-            "title": "[Project 3 name]",
-            "header_size": "h2",
-            "__globals__": {
-             "typography_typography": "globals/typography?id=gsh3",
-             "title_color": "globals/colors?id=gswhite"
-            },
-            "_title": "Project Title"
+            "_title": "Screenshot – XA Interactive Inc."
            },
            "elements": []
           },
           {
            "id": "f4f14ec",
            "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Technology · AI & digital advertising",
+            "header_size": "p",
+            "__globals__": {
+             "typography_typography": "globals/typography?id=gseyebrow",
+             "title_color": "globals/colors?id=accent"
+            },
+            "_title": "Category"
+           },
+           "elements": []
+          },
+          {
+           "id": "d148571",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "XA Interactive Inc.",
+            "header_size": "h2",
+            "__globals__": {
+             "typography_typography": "globals/typography?id=gsh3",
+             "title_color": "globals/colors?id=gswhite"
+            },
+            "_title": "Project Title"
+           },
+           "elements": []
+          },
+          {
+           "id": "0dac114",
+           "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
-            "editor": "<p>[One-line result, e.g. “New website + SEO: 3× more enquiries in 6 months”]</p>",
+            "editor": "<p>Futuristic website for an AI-driven digital advertising and technology company.</p>",
             "__globals__": {
              "typography_typography": "globals/typography?id=gssmall",
              "text_color": "globals/colors?id=text"
             },
-            "_title": "Project Result"
-           },
-           "elements": []
-          }
-         ]
-        },
-        {
-         "id": "bc23ff0",
-         "elType": "container",
-         "isInner": true,
-         "settings": {
-          "flex_gap": {
-           "column": "12",
-           "row": "12",
-           "isLinked": true,
-           "unit": "px",
-           "size": 12
-          },
-          "flex_direction": "column",
-          "background_background": "classic",
-          "border_border": "solid",
-          "border_width": {
-           "unit": "px",
-           "top": "1",
-           "right": "1",
-           "bottom": "1",
-           "left": "1",
-           "isLinked": true
-          },
-          "border_radius": {
-           "unit": "px",
-           "top": "20",
-           "right": "20",
-           "bottom": "20",
-           "left": "20",
-           "isLinked": true
-          },
-          "box_shadow_box_shadow_type": "yes",
-          "box_shadow_box_shadow": {
-           "horizontal": 0,
-           "vertical": 20,
-           "blur": 50,
-           "spread": 0,
-           "color": "rgba(2,6,23,0.45)"
-          },
-          "padding": {
-           "unit": "px",
-           "top": "16",
-           "right": "16",
-           "bottom": "16",
-           "left": "16",
-           "isLinked": true
-          },
-          "padding_tablet": {
-           "unit": "px",
-           "top": "16",
-           "right": "16",
-           "bottom": "16",
-           "left": "16",
-           "isLinked": true
-          },
-          "padding_mobile": {
-           "unit": "px",
-           "top": "14",
-           "right": "14",
-           "bottom": "14",
-           "left": "14",
-           "isLinked": true
-          },
-          "css_classes": "gs-glass",
-          "_transform_translateY_popover_hover": "transform",
-          "_transform_translateY_effect_hover": {
-           "unit": "px",
-           "size": -6,
-           "sizes": []
-          },
-          "_transform_transition_hover": {
-           "unit": "ms",
-           "size": 300,
-           "sizes": []
-          },
-          "border_hover_border": "solid",
-          "border_hover_width": {
-           "unit": "px",
-           "top": "1",
-           "right": "1",
-           "bottom": "1",
-           "left": "1",
-           "isLinked": true
-          },
-          "border_hover_transition": {
-           "unit": "s",
-           "size": 0.3,
-           "sizes": []
-          },
-          "box_shadow_hover_box_shadow_type": "yes",
-          "box_shadow_hover_box_shadow": {
-           "horizontal": 0,
-           "vertical": 28,
-           "blur": 60,
-           "spread": 0,
-           "color": "rgba(6,132,196,0.28)"
-          },
-          "__globals__": {
-           "background_color": "globals/colors?id=gsglass",
-           "border_color": "globals/colors?id=gsline",
-           "border_hover_color": "globals/colors?id=accent"
-          },
-          "_title": "Project 4",
-          "content_width": "full"
-         },
-         "elements": [
-          {
-           "id": "0dac114",
-           "elType": "widget",
-           "widgetType": "image",
-           "settings": {
-            "image": {
-             "url": "/wp-content/plugins/elementor/assets/images/placeholder.png",
-             "id": "",
-             "alt": "[Project 4 name] – SEO project by Graphics Storm Studio",
-             "source": "library"
-            },
-            "image_size": "large",
-            "image_border_radius": {
-             "unit": "px",
-             "top": "14",
-             "right": "14",
-             "bottom": "14",
-             "left": "14",
-             "isLinked": true
-            },
-            "caption_source": "none",
-            "_title": "📷 PLACEHOLDER – project-4.webp (1200×900 (4:3) screenshot / mockup)"
+            "_title": "Project Summary"
            },
            "elements": []
           },
           {
            "id": "7b0e5bd",
            "elType": "widget",
-           "widgetType": "heading",
+           "widgetType": "button",
            "settings": {
-            "title": "SEO",
-            "header_size": "p",
-            "__globals__": {
-             "typography_typography": "globals/typography?id=gseyebrow",
-             "title_color": "globals/colors?id=accent"
+            "text": "Visit live site",
+            "link": {
+             "url": "https://xainteractive.com/",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": "rel|noopener noreferrer"
             },
-            "_title": "Category"
-           },
-           "elements": []
-          },
-          {
-           "id": "e6035e0",
-           "elType": "widget",
-           "widgetType": "heading",
-           "settings": {
-            "title": "[Project 4 name]",
-            "header_size": "h2",
-            "__globals__": {
-             "typography_typography": "globals/typography?id=gsh3",
-             "title_color": "globals/colors?id=gswhite"
+            "size": "sm",
+            "hover_animation": "float",
+            "selected_icon": {
+             "value": "fas fa-external-link-alt",
+             "library": "fa-solid"
             },
-            "_title": "Project Title"
-           },
-           "elements": []
-          },
-          {
-           "id": "c6d3c69",
-           "elType": "widget",
-           "widgetType": "text-editor",
-           "settings": {
-            "editor": "<p>[One-line result, e.g. “New website + SEO: 3× more enquiries in 6 months”]</p>",
-            "__globals__": {
-             "typography_typography": "globals/typography?id=gssmall",
-             "text_color": "globals/colors?id=text"
+            "icon_align": "row-reverse",
+            "icon_indent": {
+             "unit": "px",
+             "size": 10,
+             "sizes": []
             },
-            "_title": "Project Result"
+            "button_box_shadow_box_shadow_type": "yes",
+            "button_box_shadow_box_shadow": {
+             "horizontal": 0,
+             "vertical": 0,
+             "blur": 0,
+             "spread": 0,
+             "color": "rgba(0,0,0,0)"
+            },
+            "background_color": "rgba(0,0,0,0)",
+            "button_background_hover_color": "rgba(0,0,0,0)",
+            "text_padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            },
+            "__globals__": {
+             "button_text_color": "globals/colors?id=accent",
+             "hover_color": "globals/colors?id=gswhite"
+            },
+            "_title": "Visit Link"
            },
            "elements": []
           }
          ]
         },
         {
-         "id": "f2d7b33",
+         "id": "f8d3369",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1483,10 +1500,10 @@
           },
           "padding_mobile": {
            "unit": "px",
-           "top": "14",
-           "right": "14",
-           "bottom": "14",
-           "left": "14",
+           "top": "18",
+           "right": "18",
+           "bottom": "18",
+           "left": "18",
            "isLinked": true
           },
           "css_classes": "gs-glass",
@@ -1528,22 +1545,27 @@
            "border_color": "globals/colors?id=gsline",
            "border_hover_color": "globals/colors?id=accent"
           },
-          "_title": "Project 5",
+          "_title": "Project – Mesmerized LV",
           "content_width": "full"
          },
          "elements": [
           {
-           "id": "26e6c53",
+           "id": "c6d3c69",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
             "image": {
-             "url": "/wp-content/plugins/elementor/assets/images/placeholder.png",
-             "id": "",
-             "alt": "[Project 5 name] – Graphic Design project by Graphics Storm Studio",
+             "id": 6009,
+             "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/portfolio-mesmerized-lv.webp",
+             "alt": "Mesmerized LV website homepage",
              "source": "library"
             },
-            "image_size": "large",
+            "image_size": "full",
+            "width": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            },
             "image_border_radius": {
              "unit": "px",
              "top": "14",
@@ -1552,17 +1574,23 @@
              "left": "14",
              "isLinked": true
             },
-            "caption_source": "none",
-            "_title": "📷 PLACEHOLDER – project-5.webp (1200×900 (4:3) screenshot / mockup)"
+            "link_to": "custom",
+            "link": {
+             "url": "https://mesmerizedlv.com/",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": "rel|noopener noreferrer"
+            },
+            "_title": "Screenshot – Mesmerized LV"
            },
            "elements": []
           },
           {
-           "id": "13f0a6a",
+           "id": "bc23ff0",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
-            "title": "Graphic Design",
+            "title": "Beauty & skin care",
             "header_size": "p",
             "__globals__": {
              "typography_typography": "globals/typography?id=gseyebrow",
@@ -1573,11 +1601,11 @@
            "elements": []
           },
           {
-           "id": "9567783",
+           "id": "26e6c53",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
-            "title": "[Project 5 name]",
+            "title": "Mesmerized LV",
             "header_size": "h2",
             "__globals__": {
              "typography_typography": "globals/typography?id=gsh3",
@@ -1588,16 +1616,66 @@
            "elements": []
           },
           {
-           "id": "f8d3369",
+           "id": "13f0a6a",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
-            "editor": "<p>[One-line result, e.g. “New website + SEO: 3× more enquiries in 6 months”]</p>",
+            "editor": "<p>Elegant website for a skin treatment studio offering neurotoxins, lip fillers and more.</p>",
             "__globals__": {
              "typography_typography": "globals/typography?id=gssmall",
              "text_color": "globals/colors?id=text"
             },
-            "_title": "Project Result"
+            "_title": "Project Summary"
+           },
+           "elements": []
+          },
+          {
+           "id": "9567783",
+           "elType": "widget",
+           "widgetType": "button",
+           "settings": {
+            "text": "Visit live site",
+            "link": {
+             "url": "https://mesmerizedlv.com/",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": "rel|noopener noreferrer"
+            },
+            "size": "sm",
+            "hover_animation": "float",
+            "selected_icon": {
+             "value": "fas fa-external-link-alt",
+             "library": "fa-solid"
+            },
+            "icon_align": "row-reverse",
+            "icon_indent": {
+             "unit": "px",
+             "size": 10,
+             "sizes": []
+            },
+            "button_box_shadow_box_shadow_type": "yes",
+            "button_box_shadow_box_shadow": {
+             "horizontal": 0,
+             "vertical": 0,
+             "blur": 0,
+             "spread": 0,
+             "color": "rgba(0,0,0,0)"
+            },
+            "background_color": "rgba(0,0,0,0)",
+            "button_background_hover_color": "rgba(0,0,0,0)",
+            "text_padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            },
+            "__globals__": {
+             "button_text_color": "globals/colors?id=accent",
+             "hover_color": "globals/colors?id=gswhite"
+            },
+            "_title": "Visit Link"
            },
            "elements": []
           }
@@ -1660,10 +1738,10 @@
           },
           "padding_mobile": {
            "unit": "px",
-           "top": "14",
-           "right": "14",
-           "bottom": "14",
-           "left": "14",
+           "top": "18",
+           "right": "18",
+           "bottom": "18",
+           "left": "18",
            "isLinked": true
           },
           "css_classes": "gs-glass",
@@ -1705,22 +1783,27 @@
            "border_color": "globals/colors?id=gsline",
            "border_hover_color": "globals/colors?id=accent"
           },
-          "_title": "Project 6",
+          "_title": "Project – Future Cricket Stars Foundation",
           "content_width": "full"
          },
          "elements": [
           {
-           "id": "9212df8",
+           "id": "f2d7b33",
            "elType": "widget",
            "widgetType": "image",
            "settings": {
             "image": {
-             "url": "/wp-content/plugins/elementor/assets/images/placeholder.png",
-             "id": "",
-             "alt": "[Project 6 name] – Website Development project by Graphics Storm Studio",
+             "id": 6010,
+             "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/portfolio-future-cricket-stars-foundation.webp",
+             "alt": "Future Cricket Stars Foundation website homepage",
              "source": "library"
             },
-            "image_size": "large",
+            "image_size": "full",
+            "width": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            },
             "image_border_radius": {
              "unit": "px",
              "top": "14",
@@ -1729,17 +1812,23 @@
              "left": "14",
              "isLinked": true
             },
-            "caption_source": "none",
-            "_title": "📷 PLACEHOLDER – project-6.webp (1200×900 (4:3) screenshot / mockup)"
+            "link_to": "custom",
+            "link": {
+             "url": "https://fscfoundation.ca/",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": "rel|noopener noreferrer"
+            },
+            "_title": "Screenshot – Future Cricket Stars Foundation"
            },
            "elements": []
           },
           {
-           "id": "f8fc44c",
+           "id": "9212df8",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
-            "title": "Website Development",
+            "title": "Non-profit · Canada",
             "header_size": "p",
             "__globals__": {
              "typography_typography": "globals/typography?id=gseyebrow",
@@ -1750,11 +1839,11 @@
            "elements": []
           },
           {
-           "id": "1a5bb92",
+           "id": "f8fc44c",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
-            "title": "[Project 6 name]",
+            "title": "Future Cricket Stars Foundation",
             "header_size": "h2",
             "__globals__": {
              "typography_typography": "globals/typography?id=gsh3",
@@ -1765,16 +1854,270 @@
            "elements": []
           },
           {
-           "id": "4e7097c",
+           "id": "1a5bb92",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
-            "editor": "<p>[One-line result, e.g. “New website + SEO: 3× more enquiries in 6 months”]</p>",
+            "editor": "<p>Community website for a cricket foundation – initiatives, achievements and ways to get involved.</p>",
             "__globals__": {
              "typography_typography": "globals/typography?id=gssmall",
              "text_color": "globals/colors?id=text"
             },
-            "_title": "Project Result"
+            "_title": "Project Summary"
+           },
+           "elements": []
+          },
+          {
+           "id": "4e7097c",
+           "elType": "widget",
+           "widgetType": "button",
+           "settings": {
+            "text": "Visit live site",
+            "link": {
+             "url": "https://fscfoundation.ca/",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": "rel|noopener noreferrer"
+            },
+            "size": "sm",
+            "hover_animation": "float",
+            "selected_icon": {
+             "value": "fas fa-external-link-alt",
+             "library": "fa-solid"
+            },
+            "icon_align": "row-reverse",
+            "icon_indent": {
+             "unit": "px",
+             "size": 10,
+             "sizes": []
+            },
+            "button_box_shadow_box_shadow_type": "yes",
+            "button_box_shadow_box_shadow": {
+             "horizontal": 0,
+             "vertical": 0,
+             "blur": 0,
+             "spread": 0,
+             "color": "rgba(0,0,0,0)"
+            },
+            "background_color": "rgba(0,0,0,0)",
+            "button_background_hover_color": "rgba(0,0,0,0)",
+            "text_padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            },
+            "__globals__": {
+             "button_text_color": "globals/colors?id=accent",
+             "hover_color": "globals/colors?id=gswhite"
+            },
+            "_title": "Visit Link"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "d23bf0a",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_gap": {
+           "column": "14",
+           "row": "14",
+           "isLinked": true,
+           "unit": "px",
+           "size": 14
+          },
+          "flex_justify_content": "center",
+          "flex_direction": "column",
+          "background_background": "classic",
+          "border_border": "solid",
+          "border_width": {
+           "unit": "px",
+           "top": "1",
+           "right": "1",
+           "bottom": "1",
+           "left": "1",
+           "isLinked": true
+          },
+          "border_radius": {
+           "unit": "px",
+           "top": "20",
+           "right": "20",
+           "bottom": "20",
+           "left": "20",
+           "isLinked": true
+          },
+          "box_shadow_box_shadow_type": "yes",
+          "box_shadow_box_shadow": {
+           "horizontal": 0,
+           "vertical": 20,
+           "blur": 50,
+           "spread": 0,
+           "color": "rgba(2,6,23,0.45)"
+          },
+          "padding": {
+           "unit": "px",
+           "top": "32",
+           "right": "32",
+           "bottom": "32",
+           "left": "32",
+           "isLinked": true
+          },
+          "padding_tablet": {
+           "unit": "px",
+           "top": "28",
+           "right": "28",
+           "bottom": "28",
+           "left": "28",
+           "isLinked": true
+          },
+          "padding_mobile": {
+           "unit": "px",
+           "top": "24",
+           "right": "24",
+           "bottom": "24",
+           "left": "24",
+           "isLinked": true
+          },
+          "css_classes": "gs-glass--strong",
+          "_transform_translateY_popover_hover": "transform",
+          "_transform_translateY_effect_hover": {
+           "unit": "px",
+           "size": -6,
+           "sizes": []
+          },
+          "_transform_transition_hover": {
+           "unit": "ms",
+           "size": 300,
+           "sizes": []
+          },
+          "border_hover_border": "solid",
+          "border_hover_width": {
+           "unit": "px",
+           "top": "1",
+           "right": "1",
+           "bottom": "1",
+           "left": "1",
+           "isLinked": true
+          },
+          "border_hover_transition": {
+           "unit": "s",
+           "size": 0.3,
+           "sizes": []
+          },
+          "box_shadow_hover_box_shadow_type": "yes",
+          "box_shadow_hover_box_shadow": {
+           "horizontal": 0,
+           "vertical": 28,
+           "blur": 60,
+           "spread": 0,
+           "color": "rgba(6,132,196,0.28)"
+          },
+          "__globals__": {
+           "background_color": "globals/colors?id=gsglass2",
+           "border_color": "globals/colors?id=gsline",
+           "border_hover_color": "globals/colors?id=accent"
+          },
+          "_title": "Project – Yours Next",
+          "content_width": "full"
+         },
+         "elements": [
+          {
+           "id": "b007417",
+           "elType": "widget",
+           "widgetType": "icon",
+           "settings": {
+            "selected_icon": {
+             "value": "fas fa-rocket",
+             "library": "fa-solid"
+            },
+            "size": {
+             "unit": "px",
+             "size": 40,
+             "sizes": []
+            },
+            "align": "left",
+            "__globals__": {
+             "primary_color": "globals/colors?id=accent"
+            },
+            "_title": "Rocket"
+           },
+           "elements": []
+          },
+          {
+           "id": "2b4e37f",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Your business",
+            "header_size": "p",
+            "__globals__": {
+             "typography_typography": "globals/typography?id=gseyebrow",
+             "title_color": "globals/colors?id=accent"
+            },
+            "_title": "Category"
+           },
+           "elements": []
+          },
+          {
+           "id": "e022b98",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Your Project <span>Could Be Next</span>",
+            "header_size": "h2",
+            "_css_classes": "gs-grad",
+            "__globals__": {
+             "typography_typography": "globals/typography?id=gsh3",
+             "title_color": "globals/colors?id=gswhite"
+            },
+            "_title": "Project Title"
+           },
+           "elements": []
+          },
+          {
+           "id": "3b6ab74",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>Websites, SEO, social media and branding for businesses ready to grow. Get a free, no-obligation proposal.</p>",
+            "__globals__": {
+             "typography_typography": "globals/typography?id=gssmall",
+             "text_color": "globals/colors?id=text"
+            },
+            "_title": "Project Summary"
+           },
+           "elements": []
+          },
+          {
+           "id": "b8e4579",
+           "elType": "widget",
+           "widgetType": "button",
+           "settings": {
+            "text": "Start Your Project",
+            "link": {
+             "url": "/contact-us/",
+             "is_external": "",
+             "nofollow": "",
+             "custom_attributes": ""
+            },
+            "size": "sm",
+            "hover_animation": "float",
+            "selected_icon": {
+             "value": "fas fa-arrow-right",
+             "library": "fa-solid"
+            },
+            "icon_align": "row-reverse",
+            "icon_indent": {
+             "unit": "px",
+             "size": 10,
+             "sizes": []
+            },
+            "_title": "Button – Start Your Project"
            },
            "elements": []
           }
@@ -1787,7 +2130,7 @@
    ]
   },
   {
-   "id": "0044863",
+   "id": "1066af1",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -1857,7 +2200,7 @@
    },
    "elements": [
     {
-     "id": "92d827f",
+     "id": "92013ca",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -1890,7 +2233,7 @@
      },
      "elements": [
       {
-       "id": "3375ad4",
+       "id": "5685dfb",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1916,7 +2259,7 @@
        },
        "elements": [
         {
-         "id": "44f62a7",
+         "id": "8ead16e",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -1932,7 +2275,7 @@
          "elements": []
         },
         {
-         "id": "5adbdd2",
+         "id": "eb1e2a0",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -1951,31 +2294,31 @@
        ]
       },
       {
-       "id": "4e76f3b",
+       "id": "e5aa9b0",
        "elType": "widget",
        "widgetType": "testimonial-carousel",
        "settings": {
         "slides": [
          {
-          "_id": "d8a1f83",
+          "_id": "4e76f3b",
           "content": "The brand guidelines and logos were absolutely fantastic! They have transformed my brand and will help me scale up for more business. Great communication and very speedy delivery – ahead of schedule.",
           "name": "Mr. James",
           "title": "Brand identity client"
          },
          {
-          "_id": "8ead16e",
+          "_id": "92d827f",
           "content": "Working with [the team] was very pleasant and professional. Communication was fast and I am more than satisfied with the result. Looking forward to the next project.",
           "name": "Anthony",
           "title": "Website client"
          },
          {
-          "_id": "eb1e2a0",
+          "_id": "0044863",
           "content": "My first time working with [Graphics Storm Studio] and it has been a pleasure. Brief well met, clear communication and fast delivery. Not much more you can ask for.",
           "name": "Lisa P.",
           "title": "Marketing client"
          },
          {
-          "_id": "5685dfb",
+          "_id": "07feeda",
           "content": "Wonderful experience as always – so happy with the final product. Highly recommend!",
           "name": "Patrick",
           "title": "Design client"
