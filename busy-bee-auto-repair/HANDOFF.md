@@ -166,3 +166,12 @@ MCP-Protocol-Version header (wp.py). Still OPEN: Settings → Reading "Discourag
   cached HTML exports in `design/gdocs/<key>.html` with `tools/docs_parse.py` (word for word; H2 → section, ≥2 H3 → card grid,
   "Book/Visit" → yellow callout, FAQ H3s → accordion + FAQPage schema, doc links → internal links, tables → `.bb-table`).
 - Client edits a doc → re-download its export (command in docs_copy2.py) and run `python3 build_service_pages.py <key>`.
+
+## Analytics: GTM + GA4 (Nov 2026)
+- GTM `GTM-MSPTD7SX` (loads GA4 `G-FRP6S09Y9B`) is now Elementor Custom Code: "Busy Bee – Google Tag Manager (head)" (priority 1)
+  + "(body)" noscript at body start – `tools/gtm.py`. Google's standard snippet.
+- The old Header Footer Code Manager snippet (non-standard: no gtm.start push, no noscript) was replaced and the plugin
+  **deactivated** (its snippet is kept – reactivating would load GTM twice, so delete the plugin instead).
+- `bb.js` pushes conversion events to the dataLayer: `phone_click`, `whatsapp_click`, `email_click`, `directions_click`
+  (link_url, link_text, page_path) and `form_submit_success` (form_name, page_path – never field values).
+  In GTM: Custom Event trigger per event → GA4 Event tag (same event name, pass the params) → mark as key events in GA4.

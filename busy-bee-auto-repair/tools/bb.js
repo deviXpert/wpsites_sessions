@@ -332,3 +332,34 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* ===== Analytics: conversion events for Google Tag Manager → GA4 (Nov 2026) =====
+   Pushes dataLayer events that GTM can turn into GA4 events / key events with a "Custom Event" trigger:
+     phone_click · whatsapp_click · email_click · directions_click  (link type, text, page – no personal data)
+     form_submit_success  (Elementor Pro form sent successfully – form name + page only, never the field values) */
+(function () {
+  var dl = window.dataLayer = window.dataLayer || [];
+  function kind(h) {
+    if (/^tel:/i.test(h)) return 'phone_click';
+    if (/wa\.me\/|whatsapp\.com/i.test(h)) return 'whatsapp_click';
+    if (/^mailto:/i.test(h)) return 'email_click';
+    if (/google\.[a-z.]+\/maps|maps\.google\.|maps\.app\.goo\.gl|goo\.gl\/maps/i.test(h)) return 'directions_click';
+    return null;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var h = a.getAttribute('href') || '', ev = kind(h);
+    if (!ev) return;
+    dl.push({ event: ev, link_url: h.split('?')[0], link_text: (a.innerText || a.getAttribute('aria-label') || '').trim().slice(0, 80),
+              page_path: location.pathname });
+  }, true);
+  function forms() {
+    if (!window.jQuery) return;
+    jQuery(document).on('submit_success', 'form.elementor-form', function (e) {
+      var f = e.currentTarget || e.target;
+      dl.push({ event: 'form_submit_success', form_name: (f.getAttribute('name') || f.id || 'form').slice(0, 60), page_path: location.pathname });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', forms); else forms();
+})();
