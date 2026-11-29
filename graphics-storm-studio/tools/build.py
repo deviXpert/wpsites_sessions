@@ -139,19 +139,21 @@ def testimonials():
                     pagination_color=col('accent')))
 
 def logos_strip():
-    """Real client logos (from their own sites) on light tiles so every brand colour stays readable on navy."""
+    """Real client logos in a native Media Carousel (Elementor Pro): auto-scrolling, looping, per-logo links,
+    light tiles so every brand colour stays readable on navy."""
     clients = _created().get('clients', [])
-    tiles = [C(f'Client – {c["name"]}', [W('image', f'Logo – {c["name"]}', image={'id': c['id'], 'url': c['url'], 'alt': f'{c["name"]} logo', 'source': 'library'},
-                                          image_size='full', width=px(100, '%'), space=px(100, '%'), height=px(56), object_fit='contain',
-                                          link_to='custom', link=link(c['site'], True), align='center')],
-               flex_justify_content='center', flex_align_items='center', min_height=px(96), padding=dims(16, 20),
-               width=px(220, 'px'), width_tablet=px(30, '%'), width_mobile=px(46, '%'), _flex_size='none',
-               background_background='classic', background_color='rgba(255,255,255,0.94)', border_radius=dims(16),
-               _transform_translateY_popover_hover='transform', _transform_translateY_effect_hover=px(-4), _transform_transition_hover=px(300, 'ms'))
-             for c in clients]
-    return C('Client Logos', [P('Trusted by growing brands across the USA, Canada &amp; beyond', 'gssmall', 'gsmuted', 'center', name='Logos Label'),
-              C('Logo Row', tiles, flex_direction='row', flex_wrap='wrap', flex_justify_content='center', flex_gap=gap(20, 20),
-                flex_direction_mobile='row', flex_gap_mobile=gap(12, 12))], flex_direction='column', flex_gap=gap(24))
+    slides = [{'_id': el.uid(), 'type': 'image',
+               'image': {'id': c['id'], 'url': c['url'], 'alt': f'{c["name"]} logo', 'source': 'library'},
+               'image_link_to_type': 'custom', 'image_link_to': link(c['site'], True)} for c in clients]
+    car = W('media-carousel', 'Client Logos Slider', skin='carousel', slides=slides,
+            slides_per_view='5', slides_per_view_tablet='3', slides_per_view_mobile='2', slides_to_scroll='1',
+            height=px(110), height_tablet=px(100), height_mobile=px(90), image_size_size='full', image_fit='contain',
+            autoplay='yes', autoplay_speed=2200, loop='yes', pause_on_hover='yes', pause_on_interaction='yes', speed=700,
+            pagination='', show_arrows='', space_between=px(20), space_between_mobile=px(12),
+            slide_background_color='rgba(255,255,255,0.94)', slide_border_size=dims(0), slide_border_radius=px(16),
+            slide_padding=dims(18, 22), overlay_background_color='rgba(0,0,0,0)', overlay_animation='')
+    return C('Client Logos', [P('Trusted by growing brands across the USA, Canada &amp; beyond', 'gssmall', 'gsmuted', 'center', name='Logos Label'), car],
+             flex_direction='column', flex_gap=gap(24))
 
 # ------------------------------------------------------------------ header / footer
 def header():

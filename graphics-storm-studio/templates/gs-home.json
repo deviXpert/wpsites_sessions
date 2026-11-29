@@ -547,7 +547,7 @@
        ]
       },
       {
-       "id": "23ffb45",
+       "id": "957d81c",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -572,7 +572,7 @@
        },
        "elements": [
         {
-         "id": "b49f247",
+         "id": "0fa01bc",
          "elType": "widget",
          "widgetType": "text-editor",
          "settings": {
@@ -587,762 +587,198 @@
          "elements": []
         },
         {
-         "id": "bb716b8",
-         "elType": "container",
-         "isInner": true,
+         "id": "4877683",
+         "elType": "widget",
+         "widgetType": "media-carousel",
          "settings": {
-          "flex_direction": "row",
-          "flex_wrap": "wrap",
-          "flex_justify_content": "center",
-          "flex_gap": {
-           "column": "20",
-           "row": "20",
-           "isLinked": true,
+          "skin": "carousel",
+          "slides": [
+           {
+            "_id": "f824237",
+            "type": "image",
+            "image": {
+             "id": 5995,
+             "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/client-logo-quality-waterproofing.webp",
+             "alt": "Quality Waterproofing Inc. logo",
+             "source": "library"
+            },
+            "image_link_to_type": "custom",
+            "image_link_to": {
+             "url": "https://qualitywaterproofinginc.ca/",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": "rel|noopener noreferrer"
+            }
+           },
+           {
+            "_id": "6053273",
+            "type": "image",
+            "image": {
+             "id": 5996,
+             "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/client-logo-xa-interactive.webp",
+             "alt": "XA Interactive logo",
+             "source": "library"
+            },
+            "image_link_to_type": "custom",
+            "image_link_to": {
+             "url": "https://xainteractive.com/",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": "rel|noopener noreferrer"
+            }
+           },
+           {
+            "_id": "ffa594a",
+            "type": "image",
+            "image": {
+             "id": 5997,
+             "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/client-logo-opal-md-clinic.webp",
+             "alt": "Opal Medical Clinic & Aesthetics logo",
+             "source": "library"
+            },
+            "image_link_to_type": "custom",
+            "image_link_to": {
+             "url": "https://opalmdclinic.com/",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": "rel|noopener noreferrer"
+            }
+           },
+           {
+            "_id": "98f371c",
+            "type": "image",
+            "image": {
+             "id": 5998,
+             "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/client-logo-mesmerized-lv.webp",
+             "alt": "Mesmerized LV logo",
+             "source": "library"
+            },
+            "image_link_to_type": "custom",
+            "image_link_to": {
+             "url": "https://mesmerizedlv.com/",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": "rel|noopener noreferrer"
+            }
+           },
+           {
+            "_id": "7427f66",
+            "type": "image",
+            "image": {
+             "id": 5999,
+             "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/client-logo-future-cricket-stars-foundation.webp",
+             "alt": "Future Cricket Stars Foundation logo",
+             "source": "library"
+            },
+            "image_link_to_type": "custom",
+            "image_link_to": {
+             "url": "https://fscfoundation.ca/",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": "rel|noopener noreferrer"
+            }
+           },
+           {
+            "_id": "10fd1bb",
+            "type": "image",
+            "image": {
+             "id": 6014,
+             "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/client-logo-noors-painting.webp",
+             "alt": "Noors Painting Inc. logo",
+             "source": "library"
+            },
+            "image_link_to_type": "custom",
+            "image_link_to": {
+             "url": "https://noorspainting.ca/",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": "rel|noopener noreferrer"
+            }
+           },
+           {
+            "_id": "f18e2a4",
+            "type": "image",
+            "image": {
+             "id": 6016,
+             "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/client-logo-vmn-contractors.webp",
+             "alt": "VMN Contractors Inc. logo",
+             "source": "library"
+            },
+            "image_link_to_type": "custom",
+            "image_link_to": {
+             "url": "https://vmncontractors.ca/",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": "rel|noopener noreferrer"
+            }
+           }
+          ],
+          "slides_per_view": "5",
+          "slides_per_view_tablet": "3",
+          "slides_per_view_mobile": "2",
+          "slides_to_scroll": "1",
+          "height": {
            "unit": "px",
-           "size": 20
+           "size": 110,
+           "sizes": []
           },
-          "flex_direction_mobile": "row",
-          "flex_gap_mobile": {
-           "column": "12",
-           "row": "12",
-           "isLinked": true,
+          "height_tablet": {
            "unit": "px",
-           "size": 12
+           "size": 100,
+           "sizes": []
           },
-          "_title": "Logo Row",
-          "content_width": "full",
-          "padding": {
+          "height_mobile": {
+           "unit": "px",
+           "size": 90,
+           "sizes": []
+          },
+          "image_size_size": "full",
+          "image_fit": "contain",
+          "autoplay": "yes",
+          "autoplay_speed": 2200,
+          "loop": "yes",
+          "pause_on_hover": "yes",
+          "pause_on_interaction": "yes",
+          "speed": 700,
+          "pagination": "",
+          "show_arrows": "",
+          "space_between": {
+           "unit": "px",
+           "size": 20,
+           "sizes": []
+          },
+          "space_between_mobile": {
+           "unit": "px",
+           "size": 12,
+           "sizes": []
+          },
+          "slide_background_color": "rgba(255,255,255,0.94)",
+          "slide_border_size": {
            "unit": "px",
            "top": "0",
            "right": "0",
            "bottom": "0",
            "left": "0",
            "isLinked": true
-          }
+          },
+          "slide_border_radius": {
+           "unit": "px",
+           "size": 16,
+           "sizes": []
+          },
+          "slide_padding": {
+           "unit": "px",
+           "top": "18",
+           "right": "22",
+           "bottom": "18",
+           "left": "22",
+           "isLinked": false
+          },
+          "overlay_background_color": "rgba(0,0,0,0)",
+          "overlay_animation": "",
+          "_title": "Client Logos Slider"
          },
-         "elements": [
-          {
-           "id": "6053273",
-           "elType": "container",
-           "isInner": true,
-           "settings": {
-            "flex_justify_content": "center",
-            "flex_align_items": "center",
-            "min_height": {
-             "unit": "px",
-             "size": 96,
-             "sizes": []
-            },
-            "padding": {
-             "unit": "px",
-             "top": "16",
-             "right": "20",
-             "bottom": "16",
-             "left": "20",
-             "isLinked": false
-            },
-            "width": {
-             "unit": "px",
-             "size": 220,
-             "sizes": []
-            },
-            "width_tablet": {
-             "unit": "%",
-             "size": 30,
-             "sizes": []
-            },
-            "width_mobile": {
-             "unit": "%",
-             "size": 46,
-             "sizes": []
-            },
-            "_flex_size": "none",
-            "background_background": "classic",
-            "background_color": "rgba(255,255,255,0.94)",
-            "border_radius": {
-             "unit": "px",
-             "top": "16",
-             "right": "16",
-             "bottom": "16",
-             "left": "16",
-             "isLinked": true
-            },
-            "_transform_translateY_popover_hover": "transform",
-            "_transform_translateY_effect_hover": {
-             "unit": "px",
-             "size": -4,
-             "sizes": []
-            },
-            "_transform_transition_hover": {
-             "unit": "ms",
-             "size": 300,
-             "sizes": []
-            },
-            "_title": "Client – Quality Waterproofing Inc.",
-            "content_width": "full"
-           },
-           "elements": [
-            {
-             "id": "f824237",
-             "elType": "widget",
-             "widgetType": "image",
-             "settings": {
-              "image": {
-               "id": 5995,
-               "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/client-logo-quality-waterproofing.webp",
-               "alt": "Quality Waterproofing Inc. logo",
-               "source": "library"
-              },
-              "image_size": "full",
-              "width": {
-               "unit": "%",
-               "size": 100,
-               "sizes": []
-              },
-              "space": {
-               "unit": "%",
-               "size": 100,
-               "sizes": []
-              },
-              "height": {
-               "unit": "px",
-               "size": 56,
-               "sizes": []
-              },
-              "object_fit": "contain",
-              "link_to": "custom",
-              "link": {
-               "url": "https://qualitywaterproofinginc.ca/",
-               "is_external": "on",
-               "nofollow": "",
-               "custom_attributes": "rel|noopener noreferrer"
-              },
-              "align": "center",
-              "_title": "Logo – Quality Waterproofing Inc."
-             },
-             "elements": []
-            }
-           ]
-          },
-          {
-           "id": "98f371c",
-           "elType": "container",
-           "isInner": true,
-           "settings": {
-            "flex_justify_content": "center",
-            "flex_align_items": "center",
-            "min_height": {
-             "unit": "px",
-             "size": 96,
-             "sizes": []
-            },
-            "padding": {
-             "unit": "px",
-             "top": "16",
-             "right": "20",
-             "bottom": "16",
-             "left": "20",
-             "isLinked": false
-            },
-            "width": {
-             "unit": "px",
-             "size": 220,
-             "sizes": []
-            },
-            "width_tablet": {
-             "unit": "%",
-             "size": 30,
-             "sizes": []
-            },
-            "width_mobile": {
-             "unit": "%",
-             "size": 46,
-             "sizes": []
-            },
-            "_flex_size": "none",
-            "background_background": "classic",
-            "background_color": "rgba(255,255,255,0.94)",
-            "border_radius": {
-             "unit": "px",
-             "top": "16",
-             "right": "16",
-             "bottom": "16",
-             "left": "16",
-             "isLinked": true
-            },
-            "_transform_translateY_popover_hover": "transform",
-            "_transform_translateY_effect_hover": {
-             "unit": "px",
-             "size": -4,
-             "sizes": []
-            },
-            "_transform_transition_hover": {
-             "unit": "ms",
-             "size": 300,
-             "sizes": []
-            },
-            "_title": "Client – XA Interactive",
-            "content_width": "full"
-           },
-           "elements": [
-            {
-             "id": "ffa594a",
-             "elType": "widget",
-             "widgetType": "image",
-             "settings": {
-              "image": {
-               "id": 5996,
-               "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/client-logo-xa-interactive.webp",
-               "alt": "XA Interactive logo",
-               "source": "library"
-              },
-              "image_size": "full",
-              "width": {
-               "unit": "%",
-               "size": 100,
-               "sizes": []
-              },
-              "space": {
-               "unit": "%",
-               "size": 100,
-               "sizes": []
-              },
-              "height": {
-               "unit": "px",
-               "size": 56,
-               "sizes": []
-              },
-              "object_fit": "contain",
-              "link_to": "custom",
-              "link": {
-               "url": "https://xainteractive.com/",
-               "is_external": "on",
-               "nofollow": "",
-               "custom_attributes": "rel|noopener noreferrer"
-              },
-              "align": "center",
-              "_title": "Logo – XA Interactive"
-             },
-             "elements": []
-            }
-           ]
-          },
-          {
-           "id": "10fd1bb",
-           "elType": "container",
-           "isInner": true,
-           "settings": {
-            "flex_justify_content": "center",
-            "flex_align_items": "center",
-            "min_height": {
-             "unit": "px",
-             "size": 96,
-             "sizes": []
-            },
-            "padding": {
-             "unit": "px",
-             "top": "16",
-             "right": "20",
-             "bottom": "16",
-             "left": "20",
-             "isLinked": false
-            },
-            "width": {
-             "unit": "px",
-             "size": 220,
-             "sizes": []
-            },
-            "width_tablet": {
-             "unit": "%",
-             "size": 30,
-             "sizes": []
-            },
-            "width_mobile": {
-             "unit": "%",
-             "size": 46,
-             "sizes": []
-            },
-            "_flex_size": "none",
-            "background_background": "classic",
-            "background_color": "rgba(255,255,255,0.94)",
-            "border_radius": {
-             "unit": "px",
-             "top": "16",
-             "right": "16",
-             "bottom": "16",
-             "left": "16",
-             "isLinked": true
-            },
-            "_transform_translateY_popover_hover": "transform",
-            "_transform_translateY_effect_hover": {
-             "unit": "px",
-             "size": -4,
-             "sizes": []
-            },
-            "_transform_transition_hover": {
-             "unit": "ms",
-             "size": 300,
-             "sizes": []
-            },
-            "_title": "Client – Opal Medical Clinic & Aesthetics",
-            "content_width": "full"
-           },
-           "elements": [
-            {
-             "id": "7427f66",
-             "elType": "widget",
-             "widgetType": "image",
-             "settings": {
-              "image": {
-               "id": 5997,
-               "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/client-logo-opal-md-clinic.webp",
-               "alt": "Opal Medical Clinic & Aesthetics logo",
-               "source": "library"
-              },
-              "image_size": "full",
-              "width": {
-               "unit": "%",
-               "size": 100,
-               "sizes": []
-              },
-              "space": {
-               "unit": "%",
-               "size": 100,
-               "sizes": []
-              },
-              "height": {
-               "unit": "px",
-               "size": 56,
-               "sizes": []
-              },
-              "object_fit": "contain",
-              "link_to": "custom",
-              "link": {
-               "url": "https://opalmdclinic.com/",
-               "is_external": "on",
-               "nofollow": "",
-               "custom_attributes": "rel|noopener noreferrer"
-              },
-              "align": "center",
-              "_title": "Logo – Opal Medical Clinic & Aesthetics"
-             },
-             "elements": []
-            }
-           ]
-          },
-          {
-           "id": "4877683",
-           "elType": "container",
-           "isInner": true,
-           "settings": {
-            "flex_justify_content": "center",
-            "flex_align_items": "center",
-            "min_height": {
-             "unit": "px",
-             "size": 96,
-             "sizes": []
-            },
-            "padding": {
-             "unit": "px",
-             "top": "16",
-             "right": "20",
-             "bottom": "16",
-             "left": "20",
-             "isLinked": false
-            },
-            "width": {
-             "unit": "px",
-             "size": 220,
-             "sizes": []
-            },
-            "width_tablet": {
-             "unit": "%",
-             "size": 30,
-             "sizes": []
-            },
-            "width_mobile": {
-             "unit": "%",
-             "size": 46,
-             "sizes": []
-            },
-            "_flex_size": "none",
-            "background_background": "classic",
-            "background_color": "rgba(255,255,255,0.94)",
-            "border_radius": {
-             "unit": "px",
-             "top": "16",
-             "right": "16",
-             "bottom": "16",
-             "left": "16",
-             "isLinked": true
-            },
-            "_transform_translateY_popover_hover": "transform",
-            "_transform_translateY_effect_hover": {
-             "unit": "px",
-             "size": -4,
-             "sizes": []
-            },
-            "_transform_transition_hover": {
-             "unit": "ms",
-             "size": 300,
-             "sizes": []
-            },
-            "_title": "Client – Mesmerized LV",
-            "content_width": "full"
-           },
-           "elements": [
-            {
-             "id": "f18e2a4",
-             "elType": "widget",
-             "widgetType": "image",
-             "settings": {
-              "image": {
-               "id": 5998,
-               "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/client-logo-mesmerized-lv.webp",
-               "alt": "Mesmerized LV logo",
-               "source": "library"
-              },
-              "image_size": "full",
-              "width": {
-               "unit": "%",
-               "size": 100,
-               "sizes": []
-              },
-              "space": {
-               "unit": "%",
-               "size": 100,
-               "sizes": []
-              },
-              "height": {
-               "unit": "px",
-               "size": 56,
-               "sizes": []
-              },
-              "object_fit": "contain",
-              "link_to": "custom",
-              "link": {
-               "url": "https://mesmerizedlv.com/",
-               "is_external": "on",
-               "nofollow": "",
-               "custom_attributes": "rel|noopener noreferrer"
-              },
-              "align": "center",
-              "_title": "Logo – Mesmerized LV"
-             },
-             "elements": []
-            }
-           ]
-          },
-          {
-           "id": "957d81c",
-           "elType": "container",
-           "isInner": true,
-           "settings": {
-            "flex_justify_content": "center",
-            "flex_align_items": "center",
-            "min_height": {
-             "unit": "px",
-             "size": 96,
-             "sizes": []
-            },
-            "padding": {
-             "unit": "px",
-             "top": "16",
-             "right": "20",
-             "bottom": "16",
-             "left": "20",
-             "isLinked": false
-            },
-            "width": {
-             "unit": "px",
-             "size": 220,
-             "sizes": []
-            },
-            "width_tablet": {
-             "unit": "%",
-             "size": 30,
-             "sizes": []
-            },
-            "width_mobile": {
-             "unit": "%",
-             "size": 46,
-             "sizes": []
-            },
-            "_flex_size": "none",
-            "background_background": "classic",
-            "background_color": "rgba(255,255,255,0.94)",
-            "border_radius": {
-             "unit": "px",
-             "top": "16",
-             "right": "16",
-             "bottom": "16",
-             "left": "16",
-             "isLinked": true
-            },
-            "_transform_translateY_popover_hover": "transform",
-            "_transform_translateY_effect_hover": {
-             "unit": "px",
-             "size": -4,
-             "sizes": []
-            },
-            "_transform_transition_hover": {
-             "unit": "ms",
-             "size": 300,
-             "sizes": []
-            },
-            "_title": "Client – Future Cricket Stars Foundation",
-            "content_width": "full"
-           },
-           "elements": [
-            {
-             "id": "0fa01bc",
-             "elType": "widget",
-             "widgetType": "image",
-             "settings": {
-              "image": {
-               "id": 5999,
-               "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/client-logo-future-cricket-stars-foundation.webp",
-               "alt": "Future Cricket Stars Foundation logo",
-               "source": "library"
-              },
-              "image_size": "full",
-              "width": {
-               "unit": "%",
-               "size": 100,
-               "sizes": []
-              },
-              "space": {
-               "unit": "%",
-               "size": 100,
-               "sizes": []
-              },
-              "height": {
-               "unit": "px",
-               "size": 56,
-               "sizes": []
-              },
-              "object_fit": "contain",
-              "link_to": "custom",
-              "link": {
-               "url": "https://fscfoundation.ca/",
-               "is_external": "on",
-               "nofollow": "",
-               "custom_attributes": "rel|noopener noreferrer"
-              },
-              "align": "center",
-              "_title": "Logo – Future Cricket Stars Foundation"
-             },
-             "elements": []
-            }
-           ]
-          },
-          {
-           "id": "c03feca",
-           "elType": "container",
-           "isInner": true,
-           "settings": {
-            "flex_justify_content": "center",
-            "flex_align_items": "center",
-            "min_height": {
-             "unit": "px",
-             "size": 96,
-             "sizes": []
-            },
-            "padding": {
-             "unit": "px",
-             "top": "16",
-             "right": "20",
-             "bottom": "16",
-             "left": "20",
-             "isLinked": false
-            },
-            "width": {
-             "unit": "px",
-             "size": 220,
-             "sizes": []
-            },
-            "width_tablet": {
-             "unit": "%",
-             "size": 30,
-             "sizes": []
-            },
-            "width_mobile": {
-             "unit": "%",
-             "size": 46,
-             "sizes": []
-            },
-            "_flex_size": "none",
-            "background_background": "classic",
-            "background_color": "rgba(255,255,255,0.94)",
-            "border_radius": {
-             "unit": "px",
-             "top": "16",
-             "right": "16",
-             "bottom": "16",
-             "left": "16",
-             "isLinked": true
-            },
-            "_transform_translateY_popover_hover": "transform",
-            "_transform_translateY_effect_hover": {
-             "unit": "px",
-             "size": -4,
-             "sizes": []
-            },
-            "_transform_transition_hover": {
-             "unit": "ms",
-             "size": 300,
-             "sizes": []
-            },
-            "_title": "Client – Noors Painting Inc.",
-            "content_width": "full"
-           },
-           "elements": [
-            {
-             "id": "8b92dc0",
-             "elType": "widget",
-             "widgetType": "image",
-             "settings": {
-              "image": {
-               "id": 6014,
-               "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/client-logo-noors-painting.webp",
-               "alt": "Noors Painting Inc. logo",
-               "source": "library"
-              },
-              "image_size": "full",
-              "width": {
-               "unit": "%",
-               "size": 100,
-               "sizes": []
-              },
-              "space": {
-               "unit": "%",
-               "size": 100,
-               "sizes": []
-              },
-              "height": {
-               "unit": "px",
-               "size": 56,
-               "sizes": []
-              },
-              "object_fit": "contain",
-              "link_to": "custom",
-              "link": {
-               "url": "https://noorspainting.ca/",
-               "is_external": "on",
-               "nofollow": "",
-               "custom_attributes": "rel|noopener noreferrer"
-              },
-              "align": "center",
-              "_title": "Logo – Noors Painting Inc."
-             },
-             "elements": []
-            }
-           ]
-          },
-          {
-           "id": "ad3537d",
-           "elType": "container",
-           "isInner": true,
-           "settings": {
-            "flex_justify_content": "center",
-            "flex_align_items": "center",
-            "min_height": {
-             "unit": "px",
-             "size": 96,
-             "sizes": []
-            },
-            "padding": {
-             "unit": "px",
-             "top": "16",
-             "right": "20",
-             "bottom": "16",
-             "left": "20",
-             "isLinked": false
-            },
-            "width": {
-             "unit": "px",
-             "size": 220,
-             "sizes": []
-            },
-            "width_tablet": {
-             "unit": "%",
-             "size": 30,
-             "sizes": []
-            },
-            "width_mobile": {
-             "unit": "%",
-             "size": 46,
-             "sizes": []
-            },
-            "_flex_size": "none",
-            "background_background": "classic",
-            "background_color": "rgba(255,255,255,0.94)",
-            "border_radius": {
-             "unit": "px",
-             "top": "16",
-             "right": "16",
-             "bottom": "16",
-             "left": "16",
-             "isLinked": true
-            },
-            "_transform_translateY_popover_hover": "transform",
-            "_transform_translateY_effect_hover": {
-             "unit": "px",
-             "size": -4,
-             "sizes": []
-            },
-            "_transform_transition_hover": {
-             "unit": "ms",
-             "size": 300,
-             "sizes": []
-            },
-            "_title": "Client – VMN Contractors Inc.",
-            "content_width": "full"
-           },
-           "elements": [
-            {
-             "id": "5ce5769",
-             "elType": "widget",
-             "widgetType": "image",
-             "settings": {
-              "image": {
-               "id": 6016,
-               "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/client-logo-vmn-contractors.webp",
-               "alt": "VMN Contractors Inc. logo",
-               "source": "library"
-              },
-              "image_size": "full",
-              "width": {
-               "unit": "%",
-               "size": 100,
-               "sizes": []
-              },
-              "space": {
-               "unit": "%",
-               "size": 100,
-               "sizes": []
-              },
-              "height": {
-               "unit": "px",
-               "size": 56,
-               "sizes": []
-              },
-              "object_fit": "contain",
-              "link_to": "custom",
-              "link": {
-               "url": "https://vmncontractors.ca/",
-               "is_external": "on",
-               "nofollow": "",
-               "custom_attributes": "rel|noopener noreferrer"
-              },
-              "align": "center",
-              "_title": "Logo – VMN Contractors Inc."
-             },
-             "elements": []
-            }
-           ]
-          }
-         ]
+         "elements": []
         }
        ]
       }
@@ -1351,7 +787,7 @@
    ]
   },
   {
-   "id": "6468d32",
+   "id": "10f0689",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -1422,7 +858,7 @@
    },
    "elements": [
     {
-     "id": "5476dfd",
+     "id": "9dbccf3",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -1455,7 +891,7 @@
      },
      "elements": [
       {
-       "id": "c4ba00a",
+       "id": "130f4a5",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -1483,7 +919,7 @@
        },
        "elements": [
         {
-         "id": "d3b84dc",
+         "id": "8b4eb84",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1523,7 +959,7 @@
          },
          "elements": [
           {
-           "id": "8b4eb84",
+           "id": "8b92dc0",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1538,7 +974,7 @@
            "elements": []
           },
           {
-           "id": "66c9573",
+           "id": "c03feca",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -1554,7 +990,7 @@
            "elements": []
           },
           {
-           "id": "7540aee",
+           "id": "5ce5769",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -1568,13 +1004,13 @@
            "elements": []
           },
           {
-           "id": "5a69def",
+           "id": "23ffb45",
            "elType": "widget",
            "widgetType": "icon-list",
            "settings": {
             "icon_list": [
              {
-              "_id": "056d17b",
+              "_id": "ad3537d",
               "text": "A quick audit of your website, SEO and social media",
               "selected_icon": {
                "value": "fas fa-check-circle",
@@ -1582,7 +1018,7 @@
               }
              },
              {
-              "_id": "547f559",
+              "_id": "b49f247",
               "text": "Recommended services for your goals and budget",
               "selected_icon": {
                "value": "fas fa-check-circle",
@@ -1590,7 +1026,7 @@
               }
              },
              {
-              "_id": "3de4d4c",
+              "_id": "bb716b8",
               "text": "Fixed, transparent pricing before any work starts",
               "selected_icon": {
                "value": "fas fa-check-circle",
@@ -1627,7 +1063,7 @@
          ]
         },
         {
-         "id": "de3a600",
+         "id": "25b0e01",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -1667,7 +1103,7 @@
          },
          "elements": [
           {
-           "id": "da83e26",
+           "id": "fdbb375",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -1739,7 +1175,7 @@
            },
            "elements": [
             {
-             "id": "786e82a",
+             "id": "547f559",
              "elType": "container",
              "isInner": true,
              "settings": {
@@ -1775,7 +1211,7 @@
              },
              "elements": [
               {
-               "id": "418c19d",
+               "id": "66c9573",
                "elType": "widget",
                "widgetType": "heading",
                "settings": {
@@ -1790,7 +1226,7 @@
                "elements": []
               },
               {
-               "id": "51ba05e",
+               "id": "7540aee",
                "elType": "widget",
                "widgetType": "heading",
                "settings": {
@@ -1805,7 +1241,7 @@
                "elements": []
               },
               {
-               "id": "159f175",
+               "id": "056d17b",
                "elType": "widget",
                "widgetType": "text-editor",
                "settings": {
@@ -1821,7 +1257,7 @@
              ]
             },
             {
-             "id": "25b0e01",
+             "id": "786e82a",
              "elType": "widget",
              "widgetType": "form",
              "settings": {
@@ -1835,7 +1271,7 @@
                 "width": "50",
                 "custom_id": "name",
                 "autocomplete": "name",
-                "_id": "3f6b503"
+                "_id": "3de4d4c"
                },
                {
                 "field_type": "email",
@@ -1844,7 +1280,7 @@
                 "required": "true",
                 "width": "50",
                 "custom_id": "email",
-                "_id": "36fd090"
+                "_id": "5a69def"
                },
                {
                 "field_type": "tel",
@@ -1852,7 +1288,7 @@
                 "placeholder": "+1 (555) 000-0000",
                 "width": "50",
                 "custom_id": "phone",
-                "_id": "3229c88"
+                "_id": "d3b84dc"
                },
                {
                 "field_type": "select",
@@ -1860,7 +1296,7 @@
                 "field_options": "Choose a service\nWebsite Development\nSEO (Search Engine Optimization)\nSocial Media Marketing\nGraphic Design\nLogo & Brand Identity\nPaid Ads (PPC)\nNot sure yet – please advise",
                 "width": "50",
                 "custom_id": "service",
-                "_id": "56aeec8"
+                "_id": "418c19d"
                },
                {
                 "field_type": "textarea",
@@ -1869,10 +1305,10 @@
                 "rows": "3",
                 "width": "100",
                 "custom_id": "message",
-                "_id": "2989885"
+                "_id": "51ba05e"
                },
                {
-                "_id": "fdbb375",
+                "_id": "159f175",
                 "custom_id": "hp",
                 "field_type": "honeypot",
                 "field_label": "",
@@ -1964,13 +1400,13 @@
              "elements": []
             },
             {
-             "id": "5b9d066",
+             "id": "56aeec8",
              "elType": "widget",
              "widgetType": "icon-list",
              "settings": {
               "icon_list": [
                {
-                "_id": "130f4a5",
+                "_id": "3f6b503",
                 "text": "No obligation",
                 "selected_icon": {
                  "value": "fas fa-check-circle",
@@ -1978,7 +1414,7 @@
                 }
                },
                {
-                "_id": "9dbccf3",
+                "_id": "36fd090",
                 "text": "Reply in 1 business day",
                 "selected_icon": {
                  "value": "fas fa-clock",
@@ -1986,7 +1422,7 @@
                 }
                },
                {
-                "_id": "10f0689",
+                "_id": "3229c88",
                 "text": "100% confidential",
                 "selected_icon": {
                  "value": "fas fa-lock",
@@ -2021,7 +1457,7 @@
              "elements": []
             },
             {
-             "id": "452675a",
+             "id": "2989885",
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
@@ -2045,7 +1481,7 @@
    ]
   },
   {
-   "id": "178bdf0",
+   "id": "26d0da5",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -2116,7 +1552,7 @@
    },
    "elements": [
     {
-     "id": "99f92e2",
+     "id": "d91aeeb",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -2149,7 +1585,7 @@
      },
      "elements": [
       {
-       "id": "6c30f3f",
+       "id": "de3a600",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2175,7 +1611,7 @@
        },
        "elements": [
         {
-         "id": "9d23a32",
+         "id": "5b9d066",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -2191,7 +1627,7 @@
          "elements": []
         },
         {
-         "id": "db627a0",
+         "id": "452675a",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -2208,7 +1644,7 @@
          "elements": []
         },
         {
-         "id": "bed763e",
+         "id": "da83e26",
          "elType": "widget",
          "widgetType": "text-editor",
          "settings": {
@@ -2236,7 +1672,7 @@
        ]
       },
       {
-       "id": "21216b4",
+       "id": "eee9dac",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2282,7 +1718,7 @@
        },
        "elements": [
         {
-         "id": "9dd53e1",
+         "id": "6468d32",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -2389,7 +1825,7 @@
          },
          "elements": [
           {
-           "id": "f1f4554",
+           "id": "c4ba00a",
            "elType": "widget",
            "widgetType": "icon-box",
            "settings": {
@@ -2452,7 +1888,7 @@
            "elements": []
           },
           {
-           "id": "57511a5",
+           "id": "5476dfd",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -2504,7 +1940,7 @@
          ]
         },
         {
-         "id": "43eeb25",
+         "id": "bed763e",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -2611,7 +2047,7 @@
          },
          "elements": [
           {
-           "id": "55de329",
+           "id": "9d23a32",
            "elType": "widget",
            "widgetType": "icon-box",
            "settings": {
@@ -2674,7 +2110,7 @@
            "elements": []
           },
           {
-           "id": "3e85649",
+           "id": "db627a0",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -2726,7 +2162,7 @@
          ]
         },
         {
-         "id": "eb85195",
+         "id": "57511a5",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -2833,7 +2269,7 @@
          },
          "elements": [
           {
-           "id": "510f221",
+           "id": "6c30f3f",
            "elType": "widget",
            "widgetType": "icon-box",
            "settings": {
@@ -2896,7 +2332,7 @@
            "elements": []
           },
           {
-           "id": "ddb428b",
+           "id": "f1f4554",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -2948,7 +2384,7 @@
          ]
         },
         {
-         "id": "eee9dac",
+         "id": "3e85649",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -3055,7 +2491,7 @@
          },
          "elements": [
           {
-           "id": "58f0442",
+           "id": "9dd53e1",
            "elType": "widget",
            "widgetType": "icon-box",
            "settings": {
@@ -3118,7 +2554,7 @@
            "elements": []
           },
           {
-           "id": "24e043d",
+           "id": "55de329",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -3170,7 +2606,7 @@
          ]
         },
         {
-         "id": "2519b29",
+         "id": "ddb428b",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -3277,7 +2713,7 @@
          },
          "elements": [
           {
-           "id": "d91aeeb",
+           "id": "43eeb25",
            "elType": "widget",
            "widgetType": "icon-box",
            "settings": {
@@ -3340,7 +2776,7 @@
            "elements": []
           },
           {
-           "id": "26d0da5",
+           "id": "510f221",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -3392,7 +2828,7 @@
          ]
         },
         {
-         "id": "709b183",
+         "id": "24e043d",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -3499,7 +2935,7 @@
          },
          "elements": [
           {
-           "id": "fb27103",
+           "id": "eb85195",
            "elType": "widget",
            "widgetType": "icon-box",
            "settings": {
@@ -3562,7 +2998,7 @@
            "elements": []
           },
           {
-           "id": "3e3bbc1",
+           "id": "58f0442",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -3620,7 +3056,7 @@
    ]
   },
   {
-   "id": "b1d9165",
+   "id": "2a6b68d",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -3690,7 +3126,7 @@
    },
    "elements": [
     {
-     "id": "26bf590",
+     "id": "e9671e4",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -3723,7 +3159,7 @@
      },
      "elements": [
       {
-       "id": "2f9b00c",
+       "id": "ab5665e",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -3751,7 +3187,7 @@
        },
        "elements": [
         {
-         "id": "01a7ff9",
+         "id": "87c8f22",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -3791,7 +3227,7 @@
          },
          "elements": [
           {
-           "id": "fa89079",
+           "id": "2519b29",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -3806,7 +3242,7 @@
            "elements": []
           },
           {
-           "id": "27e31c0",
+           "id": "fb27103",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -3822,7 +3258,7 @@
            "elements": []
           },
           {
-           "id": "87c8f22",
+           "id": "3e3bbc1",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -3836,13 +3272,13 @@
            "elements": []
           },
           {
-           "id": "bded7bf",
+           "id": "fa89079",
            "elType": "widget",
            "widgetType": "icon-list",
            "settings": {
             "icon_list": [
              {
-              "_id": "c278bd8",
+              "_id": "709b183",
               "text": "Personalised campaigns for your goals and budget",
               "selected_icon": {
                "value": "fas fa-check-circle",
@@ -3850,7 +3286,7 @@
               }
              },
              {
-              "_id": "f1d4b85",
+              "_id": "21216b4",
               "text": "Reach your ideal audience faster",
               "selected_icon": {
                "value": "fas fa-check-circle",
@@ -3858,7 +3294,7 @@
               }
              },
              {
-              "_id": "af7320d",
+              "_id": "99f92e2",
               "text": "Low cost, high return marketing",
               "selected_icon": {
                "value": "fas fa-check-circle",
@@ -3866,7 +3302,7 @@
               }
              },
              {
-              "_id": "4c2469f",
+              "_id": "178bdf0",
               "text": "Honest monthly reporting – no jargon",
               "selected_icon": {
                "value": "fas fa-check-circle",
@@ -3901,7 +3337,7 @@
            "elements": []
           },
           {
-           "id": "5e069d8",
+           "id": "27e31c0",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -3956,7 +3392,7 @@
          ]
         },
         {
-         "id": "b5e45d9",
+         "id": "2bd2374",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -3996,7 +3432,7 @@
          },
          "elements": [
           {
-           "id": "491e280",
+           "id": "b87f259",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -4042,7 +3478,7 @@
            },
            "elements": [
             {
-             "id": "b87f259",
+             "id": "f1d4b85",
              "elType": "container",
              "isInner": true,
              "settings": {
@@ -4148,7 +3584,7 @@
              },
              "elements": [
               {
-               "id": "ba36188",
+               "id": "c278bd8",
                "elType": "widget",
                "widgetType": "icon-box",
                "settings": {
@@ -4207,7 +3643,7 @@
              ]
             },
             {
-             "id": "ab5665e",
+             "id": "4c2469f",
              "elType": "container",
              "isInner": true,
              "settings": {
@@ -4313,7 +3749,7 @@
              },
              "elements": [
               {
-               "id": "2bd2374",
+               "id": "af7320d",
                "elType": "widget",
                "widgetType": "icon-box",
                "settings": {
@@ -4372,7 +3808,7 @@
              ]
             },
             {
-             "id": "11b3c7a",
+             "id": "5e069d8",
              "elType": "container",
              "isInner": true,
              "settings": {
@@ -4478,7 +3914,7 @@
              },
              "elements": [
               {
-               "id": "d997db4",
+               "id": "bded7bf",
                "elType": "widget",
                "widgetType": "icon-box",
                "settings": {
@@ -4537,7 +3973,7 @@
              ]
             },
             {
-             "id": "fe3e550",
+             "id": "ba36188",
              "elType": "container",
              "isInner": true,
              "settings": {
@@ -4643,7 +4079,7 @@
              },
              "elements": [
               {
-               "id": "3a52dee",
+               "id": "01a7ff9",
                "elType": "widget",
                "widgetType": "icon-box",
                "settings": {
@@ -4708,7 +4144,7 @@
        ]
       },
       {
-       "id": "c19b858",
+       "id": "97f76a0",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -4780,7 +4216,7 @@
        },
        "elements": [
         {
-         "id": "6f22961",
+         "id": "596a573",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -4826,7 +4262,7 @@
          },
          "elements": [
           {
-           "id": "596a573",
+           "id": "11b3c7a",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -4852,7 +4288,7 @@
            },
            "elements": [
             {
-             "id": "4902b07",
+             "id": "d997db4",
              "elType": "widget",
              "widgetType": "counter",
              "settings": {
@@ -4881,7 +4317,7 @@
            ]
           },
           {
-           "id": "e9671e4",
+           "id": "fe3e550",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -4907,7 +4343,7 @@
            },
            "elements": [
             {
-             "id": "97f76a0",
+             "id": "3a52dee",
              "elType": "widget",
              "widgetType": "counter",
              "settings": {
@@ -4936,7 +4372,7 @@
            ]
           },
           {
-           "id": "b5d8237",
+           "id": "b5e45d9",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -4962,7 +4398,7 @@
            },
            "elements": [
             {
-             "id": "2a6b68d",
+             "id": "491e280",
              "elType": "widget",
              "widgetType": "counter",
              "settings": {
@@ -4991,7 +4427,7 @@
            ]
           },
           {
-           "id": "66db029",
+           "id": "4902b07",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -5017,7 +4453,7 @@
            },
            "elements": [
             {
-             "id": "54c3dbe",
+             "id": "2f9b00c",
              "elType": "widget",
              "widgetType": "counter",
              "settings": {
@@ -5054,7 +4490,7 @@
    ]
   },
   {
-   "id": "9b0d5b9",
+   "id": "eb4974d",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -5124,7 +4560,7 @@
    },
    "elements": [
     {
-     "id": "3552c23",
+     "id": "14de64a",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -5157,7 +4593,7 @@
      },
      "elements": [
       {
-       "id": "8d9d8f7",
+       "id": "6f22961",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -5183,7 +4619,7 @@
        },
        "elements": [
         {
-         "id": "0e78129",
+         "id": "b5d8237",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -5199,7 +4635,7 @@
          "elements": []
         },
         {
-         "id": "b206046",
+         "id": "54c3dbe",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -5216,7 +4652,7 @@
          "elements": []
         },
         {
-         "id": "93a7482",
+         "id": "66db029",
          "elType": "widget",
          "widgetType": "text-editor",
          "settings": {
@@ -5244,7 +4680,7 @@
        ]
       },
       {
-       "id": "dc57790",
+       "id": "c2ddec3",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -5290,7 +4726,7 @@
        },
        "elements": [
         {
-         "id": "e2916c6",
+         "id": "0e78129",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -5396,7 +4832,7 @@
          },
          "elements": [
           {
-           "id": "9c727a6",
+           "id": "c19b858",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -5412,7 +4848,7 @@
            "elements": []
           },
           {
-           "id": "1b84c1f",
+           "id": "26bf590",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -5427,7 +4863,7 @@
            "elements": []
           },
           {
-           "id": "ceacee7",
+           "id": "b1d9165",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -5443,7 +4879,7 @@
          ]
         },
         {
-         "id": "2d09cbb",
+         "id": "9c727a6",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -5549,7 +4985,7 @@
          },
          "elements": [
           {
-           "id": "b626d48",
+           "id": "b206046",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -5565,7 +5001,7 @@
            "elements": []
           },
           {
-           "id": "ca0488b",
+           "id": "93a7482",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -5580,7 +5016,7 @@
            "elements": []
           },
           {
-           "id": "2b271a3",
+           "id": "8d9d8f7",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -5596,7 +5032,7 @@
          ]
         },
         {
-         "id": "eb4974d",
+         "id": "b626d48",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -5702,7 +5138,7 @@
          },
          "elements": [
           {
-           "id": "470bd0e",
+           "id": "1b84c1f",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -5718,7 +5154,7 @@
            "elements": []
           },
           {
-           "id": "c2ddec3",
+           "id": "ceacee7",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -5733,7 +5169,7 @@
            "elements": []
           },
           {
-           "id": "14de64a",
+           "id": "e2916c6",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -5749,7 +5185,7 @@
          ]
         },
         {
-         "id": "f555b68",
+         "id": "470bd0e",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -5855,7 +5291,7 @@
          },
          "elements": [
           {
-           "id": "7293842",
+           "id": "ca0488b",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -5871,7 +5307,7 @@
            "elements": []
           },
           {
-           "id": "d616cb6",
+           "id": "2b271a3",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -5886,7 +5322,7 @@
            "elements": []
           },
           {
-           "id": "16d1f9c",
+           "id": "2d09cbb",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -5908,7 +5344,7 @@
    ]
   },
   {
-   "id": "f961eba",
+   "id": "cf56f78",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -5978,7 +5414,7 @@
    },
    "elements": [
     {
-     "id": "11ece38",
+     "id": "a8ee68a",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -6011,7 +5447,7 @@
      },
      "elements": [
       {
-       "id": "cf56f78",
+       "id": "16d1f9c",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -6037,7 +5473,7 @@
        },
        "elements": [
         {
-         "id": "a7903fd",
+         "id": "7293842",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -6053,7 +5489,7 @@
          "elements": []
         },
         {
-         "id": "a8ee68a",
+         "id": "d616cb6",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -6072,31 +5508,31 @@
        ]
       },
       {
-       "id": "4594141",
+       "id": "a7903fd",
        "elType": "widget",
        "widgetType": "testimonial-carousel",
        "settings": {
         "slides": [
          {
-          "_id": "611d7db",
+          "_id": "f555b68",
           "content": "The brand guidelines and logos were absolutely fantastic! They have transformed my brand and will help me scale up for more business. Great communication and very speedy delivery – ahead of schedule.",
           "name": "Mr. James",
           "title": "Brand identity client"
          },
          {
-          "_id": "9d58265",
+          "_id": "dc57790",
           "content": "Working with [the team] was very pleasant and professional. Communication was fast and I am more than satisfied with the result. Looking forward to the next project.",
           "name": "Anthony",
           "title": "Website client"
          },
          {
-          "_id": "4c101a2",
+          "_id": "3552c23",
           "content": "My first time working with [Graphics Storm Studio] and it has been a pleasure. Brief well met, clear communication and fast delivery. Not much more you can ask for.",
           "name": "Lisa P.",
           "title": "Marketing client"
          },
          {
-          "_id": "dbb023e",
+          "_id": "9b0d5b9",
           "content": "Wonderful experience as always – so happy with the final product. Highly recommend!",
           "name": "Patrick",
           "title": "Design client"
@@ -6163,7 +5599,7 @@
    ]
   },
   {
-   "id": "de4ce0d",
+   "id": "9fae940",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -6234,7 +5670,7 @@
    },
    "elements": [
     {
-     "id": "6cc359d",
+     "id": "d772f6e",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -6267,7 +5703,7 @@
      },
      "elements": [
       {
-       "id": "6689e72",
+       "id": "5be58df",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -6295,7 +5731,7 @@
        },
        "elements": [
         {
-         "id": "26861c2",
+         "id": "5be1617",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -6335,7 +5771,7 @@
          },
          "elements": [
           {
-           "id": "e67947f",
+           "id": "d255a71",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -6350,7 +5786,7 @@
            "elements": []
           },
           {
-           "id": "5be1617",
+           "id": "8b95266",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -6366,7 +5802,7 @@
            "elements": []
           },
           {
-           "id": "6fbebe1",
+           "id": "4fdfcad",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -6380,13 +5816,13 @@
            "elements": []
           },
           {
-           "id": "e7312c2",
+           "id": "9bab883",
            "elType": "widget",
            "widgetType": "icon-list",
            "settings": {
             "icon_list": [
              {
-              "_id": "83294c5",
+              "_id": "57421dd",
               "text": "Takes about 1 minute",
               "selected_icon": {
                "value": "fas fa-check-circle",
@@ -6394,7 +5830,7 @@
               }
              },
              {
-              "_id": "f0c43c7",
+              "_id": "445d040",
               "text": "We publish approved reviews with your permission",
               "selected_icon": {
                "value": "fas fa-check-circle",
@@ -6402,7 +5838,7 @@
               }
              },
              {
-              "_id": "3037317",
+              "_id": "f073a08",
               "text": "Honest feedback helps us improve",
               "selected_icon": {
                "value": "fas fa-check-circle",
@@ -6437,7 +5873,7 @@
            "elements": []
           },
           {
-           "id": "8a3b7fb",
+           "id": "e67947f",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -6492,7 +5928,7 @@
          ]
         },
         {
-         "id": "5f010cc",
+         "id": "fe85691",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -6532,7 +5968,7 @@
          },
          "elements": [
           {
-           "id": "6fedc8d",
+           "id": "0f56644",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -6604,7 +6040,7 @@
            },
            "elements": [
             {
-             "id": "9cf22f9",
+             "id": "3037317",
              "elType": "container",
              "isInner": true,
              "settings": {
@@ -6640,7 +6076,7 @@
              },
              "elements": [
               {
-               "id": "066f17c",
+               "id": "6fbebe1",
                "elType": "widget",
                "widgetType": "heading",
                "settings": {
@@ -6655,7 +6091,7 @@
                "elements": []
               },
               {
-               "id": "a25842f",
+               "id": "83294c5",
                "elType": "widget",
                "widgetType": "heading",
                "settings": {
@@ -6670,7 +6106,7 @@
                "elements": []
               },
               {
-               "id": "7068477",
+               "id": "f0c43c7",
                "elType": "widget",
                "widgetType": "text-editor",
                "settings": {
@@ -6686,7 +6122,7 @@
              ]
             },
             {
-             "id": "6034980",
+             "id": "e0822a3",
              "elType": "widget",
              "widgetType": "form",
              "settings": {
@@ -6700,7 +6136,7 @@
                 "width": "50",
                 "custom_id": "name",
                 "autocomplete": "name",
-                "_id": "e0822a3"
+                "_id": "e7312c2"
                },
                {
                 "field_type": "email",
@@ -6709,7 +6145,7 @@
                 "required": "true",
                 "width": "50",
                 "custom_id": "email",
-                "_id": "b3a0638"
+                "_id": "8a3b7fb"
                },
                {
                 "field_type": "select",
@@ -6718,7 +6154,7 @@
                 "field_options": "Website Development\nSEO (Search Engine Optimization)\nSocial Media Marketing\nGraphic Design\nLogo & Brand Identity\nPaid Ads (PPC)\nOther",
                 "width": "50",
                 "custom_id": "service",
-                "_id": "0f56644"
+                "_id": "26861c2"
                },
                {
                 "field_type": "select",
@@ -6727,7 +6163,7 @@
                 "field_options": "★★★★★  5 – Excellent\n★★★★☆  4 – Very good\n★★★☆☆  3 – Good\n★★☆☆☆  2 – Fair\n★☆☆☆☆  1 – Poor",
                 "width": "50",
                 "custom_id": "rating",
-                "_id": "fe85691"
+                "_id": "066f17c"
                },
                {
                 "field_type": "textarea",
@@ -6737,7 +6173,7 @@
                 "rows": "4",
                 "width": "100",
                 "custom_id": "review",
-                "_id": "5be58df"
+                "_id": "a25842f"
                },
                {
                 "field_type": "acceptance",
@@ -6746,10 +6182,10 @@
                 "width": "100",
                 "custom_id": "consent",
                 "acceptance_text": "I agree that Graphics Storm Studio may publish my review with my name and company on its website.",
-                "_id": "d772f6e"
+                "_id": "7068477"
                },
                {
-                "_id": "9fae940",
+                "_id": "9cf22f9",
                 "custom_id": "hp",
                 "field_type": "honeypot",
                 "field_label": "",
@@ -6841,7 +6277,7 @@
              "elements": []
             },
             {
-             "id": "e574052",
+             "id": "b3a0638",
              "elType": "widget",
              "widgetType": "text-editor",
              "settings": {
@@ -6865,7 +6301,7 @@
    ]
   },
   {
-   "id": "9bab883",
+   "id": "3558d4f",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -6935,7 +6371,7 @@
    },
    "elements": [
     {
-     "id": "f073a08",
+     "id": "1755c9d",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -6968,7 +6404,7 @@
      },
      "elements": [
       {
-       "id": "445d040",
+       "id": "a235d3e",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -6996,7 +6432,7 @@
        },
        "elements": [
         {
-         "id": "13ff84c",
+         "id": "4594141",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -7036,7 +6472,7 @@
          },
          "elements": [
           {
-           "id": "8bf091e",
+           "id": "611d7db",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -7051,7 +6487,7 @@
            "elements": []
           },
           {
-           "id": "1a2ecbe",
+           "id": "9d58265",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -7067,7 +6503,7 @@
            "elements": []
           },
           {
-           "id": "92e8f74",
+           "id": "4c101a2",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -7081,7 +6517,7 @@
            "elements": []
           },
           {
-           "id": "e27dddc",
+           "id": "dbb023e",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -7136,7 +6572,7 @@
          ]
         },
         {
-         "id": "57421dd",
+         "id": "56194ce",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -7176,29 +6612,29 @@
          },
          "elements": [
           {
-           "id": "4fdfcad",
+           "id": "bbc90bc",
            "elType": "widget",
            "widgetType": "nested-accordion",
            "settings": {
             "items": [
              {
-              "_id": "a7512a9",
+              "_id": "11ece38",
               "item_title": "What does a digital marketing agency do?"
              },
              {
-              "_id": "1b78a4d",
+              "_id": "1a2ecbe",
               "item_title": "How much do your digital marketing services cost?"
              },
              {
-              "_id": "4c4ed45",
+              "_id": "13ff84c",
               "item_title": "How long does SEO take to show results?"
              },
              {
-              "_id": "56194ce",
+              "_id": "c51044f",
               "item_title": "How long does it take to build a website?"
              },
              {
-              "_id": "3558d4f",
+              "_id": "b9c197e",
               "item_title": "Do you work with clients outside the USA and Canada?"
              }
             ],
@@ -7293,7 +6729,7 @@
            },
            "elements": [
             {
-             "id": "c51044f",
+             "id": "8bf091e",
              "elType": "container",
              "isInner": true,
              "settings": {
@@ -7310,7 +6746,7 @@
              },
              "elements": [
               {
-               "id": "4b2442b",
+               "id": "f961eba",
                "elType": "widget",
                "widgetType": "text-editor",
                "settings": {
@@ -7326,7 +6762,7 @@
              ]
             },
             {
-             "id": "b9c197e",
+             "id": "e27dddc",
              "elType": "container",
              "isInner": true,
              "settings": {
@@ -7343,7 +6779,7 @@
              },
              "elements": [
               {
-               "id": "fae2b03",
+               "id": "92e8f74",
                "elType": "widget",
                "widgetType": "text-editor",
                "settings": {
@@ -7359,7 +6795,7 @@
              ]
             },
             {
-             "id": "bbc90bc",
+             "id": "4b2442b",
              "elType": "container",
              "isInner": true,
              "settings": {
@@ -7376,7 +6812,7 @@
              },
              "elements": [
               {
-               "id": "5122346",
+               "id": "a7512a9",
                "elType": "widget",
                "widgetType": "text-editor",
                "settings": {
@@ -7392,7 +6828,7 @@
              ]
             },
             {
-             "id": "1755c9d",
+             "id": "fae2b03",
              "elType": "container",
              "isInner": true,
              "settings": {
@@ -7409,7 +6845,7 @@
              },
              "elements": [
               {
-               "id": "a235d3e",
+               "id": "1b78a4d",
                "elType": "widget",
                "widgetType": "text-editor",
                "settings": {
@@ -7425,7 +6861,7 @@
              ]
             },
             {
-             "id": "8b95266",
+             "id": "5122346",
              "elType": "container",
              "isInner": true,
              "settings": {
@@ -7442,7 +6878,7 @@
              },
              "elements": [
               {
-               "id": "d255a71",
+               "id": "4c4ed45",
                "elType": "widget",
                "widgetType": "text-editor",
                "settings": {

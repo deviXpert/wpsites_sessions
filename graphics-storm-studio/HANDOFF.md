@@ -69,7 +69,7 @@ python3 backup.py         # fresh snapshot to ../backup/
 - Kit colour `gsgold` #FFC857 added for stars.
 
 ## Client logos (2026-11-27)
-- Taken from the clients' own sites (the user supplied the list): Quality Waterproofing 5995, XA Interactive 5996, Opal MD Clinic 5997, Mesmerized LV 5998, Future Cricket Stars Foundation 5999, Noors Painting 6014, VMN Contractors 6016 (a CSS text logo, captured from their header and keyed to transparent). Files are in `brand/clients/`, IDs in `created.json` → `clients`. The strip is a centred wrapping row (220px tiles; 30% on tablet, 46% on mobile).
+- Taken from the clients' own sites (the user supplied the list): Quality Waterproofing 5995, XA Interactive 5996, Opal MD Clinic 5997, Mesmerized LV 5998, Future Cricket Stars Foundation 5999, Noors Painting 6014, VMN Contractors 6016 (a CSS text logo, captured from their header and keyed to transparent). Files are in `brand/clients/`, IDs in `created.json` → `clients`. The strip is now a native **Media Carousel** (Pro): 5/3/2 per view, autoplay 2.2s, loop, pause on hover, per-logo custom links, light tiles via slide background/radius/padding. The logos render as background images, but Elementor adds aria-labels from the attachment alt text (axe clean).
 - Home "Trusted by" strip: light tiles (rgba white .94, radius 16) with full-colour logos that link to each client site, grid 5/3/2. The strip is visible again.
 
 ## Portfolio (2026-11-29)
