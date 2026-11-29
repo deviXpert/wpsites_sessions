@@ -8,7 +8,7 @@
  },
  "content": [
   {
-   "id": "d7d9c8f",
+   "id": "92d827f",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -78,7 +78,7 @@
    },
    "elements": [
     {
-     "id": "7f04e55",
+     "id": "4e76f3b",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -111,7 +111,7 @@
      },
      "elements": [
       {
-       "id": "7659316",
+       "id": "5685dfb",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -139,7 +139,7 @@
        },
        "elements": [
         {
-         "id": "35921f2",
+         "id": "3375ad4",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -181,7 +181,7 @@
          },
          "elements": [
           {
-           "id": "b11077a",
+           "id": "d7d9c8f",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -196,7 +196,7 @@
            "elements": []
           },
           {
-           "id": "4decb5d",
+           "id": "22a8e47",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -212,11 +212,11 @@
            "elements": []
           },
           {
-           "id": "0c084f6",
+           "id": "524b60a",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
-            "editor": "<p>Real projects for growing businesses in construction, healthcare, technology, beauty and non-profit – across Canada and the USA.</p>",
+            "editor": "<p>Real projects for growing businesses in construction, painting, healthcare, technology, beauty and non-profit – across Canada and the USA.</p>",
             "__globals__": {
              "typography_typography": "globals/typography?id=gslead",
              "text_color": "globals/colors?id=text"
@@ -226,7 +226,7 @@
            "elements": []
           },
           {
-           "id": "8cf8bf2",
+           "id": "5adbdd2",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -255,7 +255,7 @@
            },
            "elements": [
             {
-             "id": "34af914",
+             "id": "d388122",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -284,7 +284,7 @@
              "elements": []
             },
             {
-             "id": "63a26c9",
+             "id": "44f62a7",
              "elType": "widget",
              "widgetType": "button",
              "settings": {
@@ -341,7 +341,7 @@
          ]
         },
         {
-         "id": "418a109",
+         "id": "eb1e2a0",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -381,7 +381,7 @@
          },
          "elements": [
           {
-           "id": "3b13b7b",
+           "id": "8ead16e",
            "elType": "container",
            "isInner": true,
            "settings": {
@@ -453,7 +453,7 @@
            },
            "elements": [
             {
-             "id": "64dc22d",
+             "id": "d8a1f83",
              "elType": "widget",
              "widgetType": "image",
              "settings": {
@@ -494,7 +494,7 @@
    ]
   },
   {
-   "id": "d8a1f83",
+   "id": "9e081e8",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -564,7 +564,7 @@
    },
    "elements": [
     {
-     "id": "3375ad4",
+     "id": "c7d83bf",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -597,7 +597,7 @@
      },
      "elements": [
       {
-       "id": "44f62a7",
+       "id": "92013ca",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -623,7 +623,7 @@
        },
        "elements": [
         {
-         "id": "22a8e47",
+         "id": "0044863",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -639,7 +639,7 @@
          "elements": []
         },
         {
-         "id": "524b60a",
+         "id": "07feeda",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -656,7 +656,7 @@
          "elements": []
         },
         {
-         "id": "d388122",
+         "id": "e5aa9b0",
          "elType": "widget",
          "widgetType": "text-editor",
          "settings": {
@@ -684,14 +684,14 @@
        ]
       },
       {
-       "id": "5adbdd2",
+       "id": "1066af1",
        "elType": "container",
        "isInner": true,
        "settings": {
         "container_type": "grid",
         "grid_columns_grid": {
          "unit": "fr",
-         "size": 3,
+         "size": 4,
          "sizes": []
         },
         "grid_columns_grid_tablet": {
@@ -711,11 +711,11 @@
         },
         "grid_auto_flow": "row",
         "grid_gaps": {
-         "column": "24",
-         "row": "24",
+         "column": "20",
+         "row": "20",
          "isLinked": true,
          "unit": "px",
-         "size": 24
+         "size": 20
         },
         "_title": "Projects Grid",
         "content_width": "full",
@@ -1925,6 +1925,482 @@
          "isInner": true,
          "settings": {
           "flex_gap": {
+           "column": "12",
+           "row": "12",
+           "isLinked": true,
+           "unit": "px",
+           "size": 12
+          },
+          "flex_direction": "column",
+          "background_background": "classic",
+          "border_border": "solid",
+          "border_width": {
+           "unit": "px",
+           "top": "1",
+           "right": "1",
+           "bottom": "1",
+           "left": "1",
+           "isLinked": true
+          },
+          "border_radius": {
+           "unit": "px",
+           "top": "20",
+           "right": "20",
+           "bottom": "20",
+           "left": "20",
+           "isLinked": true
+          },
+          "box_shadow_box_shadow_type": "yes",
+          "box_shadow_box_shadow": {
+           "horizontal": 0,
+           "vertical": 20,
+           "blur": 50,
+           "spread": 0,
+           "color": "rgba(2,6,23,0.45)"
+          },
+          "padding": {
+           "unit": "px",
+           "top": "16",
+           "right": "16",
+           "bottom": "16",
+           "left": "16",
+           "isLinked": true
+          },
+          "padding_tablet": {
+           "unit": "px",
+           "top": "16",
+           "right": "16",
+           "bottom": "16",
+           "left": "16",
+           "isLinked": true
+          },
+          "padding_mobile": {
+           "unit": "px",
+           "top": "18",
+           "right": "18",
+           "bottom": "18",
+           "left": "18",
+           "isLinked": true
+          },
+          "css_classes": "gs-glass",
+          "_transform_translateY_popover_hover": "transform",
+          "_transform_translateY_effect_hover": {
+           "unit": "px",
+           "size": -6,
+           "sizes": []
+          },
+          "_transform_transition_hover": {
+           "unit": "ms",
+           "size": 300,
+           "sizes": []
+          },
+          "border_hover_border": "solid",
+          "border_hover_width": {
+           "unit": "px",
+           "top": "1",
+           "right": "1",
+           "bottom": "1",
+           "left": "1",
+           "isLinked": true
+          },
+          "border_hover_transition": {
+           "unit": "s",
+           "size": 0.3,
+           "sizes": []
+          },
+          "box_shadow_hover_box_shadow_type": "yes",
+          "box_shadow_hover_box_shadow": {
+           "horizontal": 0,
+           "vertical": 28,
+           "blur": 60,
+           "spread": 0,
+           "color": "rgba(6,132,196,0.28)"
+          },
+          "__globals__": {
+           "background_color": "globals/colors?id=gsglass",
+           "border_color": "globals/colors?id=gsline",
+           "border_hover_color": "globals/colors?id=accent"
+          },
+          "_title": "Project – Noors Painting Inc.",
+          "content_width": "full"
+         },
+         "elements": [
+          {
+           "id": "b007417",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "id": 6015,
+             "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/portfolio-noors-painting.webp",
+             "alt": "Noors Painting Inc. website homepage",
+             "source": "library"
+            },
+            "image_size": "full",
+            "width": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            },
+            "image_border_radius": {
+             "unit": "px",
+             "top": "14",
+             "right": "14",
+             "bottom": "14",
+             "left": "14",
+             "isLinked": true
+            },
+            "link_to": "custom",
+            "link": {
+             "url": "https://noorspainting.ca/",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": "rel|noopener noreferrer"
+            },
+            "_title": "Screenshot – Noors Painting Inc."
+           },
+           "elements": []
+          },
+          {
+           "id": "2b4e37f",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Painting · Ontario, Canada",
+            "header_size": "p",
+            "__globals__": {
+             "typography_typography": "globals/typography?id=gseyebrow",
+             "title_color": "globals/colors?id=accent"
+            },
+            "_title": "Category"
+           },
+           "elements": []
+          },
+          {
+           "id": "e022b98",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Noors Painting Inc.",
+            "header_size": "h2",
+            "__globals__": {
+             "typography_typography": "globals/typography?id=gsh3",
+             "title_color": "globals/colors?id=gswhite"
+            },
+            "_title": "Project Title"
+           },
+           "elements": []
+          },
+          {
+           "id": "3b6ab74",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>Website for a residential and commercial painting company in Ontario, with quote requests and WhatsApp contact.</p>",
+            "__globals__": {
+             "typography_typography": "globals/typography?id=gssmall",
+             "text_color": "globals/colors?id=text"
+            },
+            "_title": "Project Summary"
+           },
+           "elements": []
+          },
+          {
+           "id": "b8e4579",
+           "elType": "widget",
+           "widgetType": "button",
+           "settings": {
+            "text": "Visit live site",
+            "link": {
+             "url": "https://noorspainting.ca/",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": "rel|noopener noreferrer"
+            },
+            "size": "sm",
+            "hover_animation": "float",
+            "selected_icon": {
+             "value": "fas fa-external-link-alt",
+             "library": "fa-solid"
+            },
+            "icon_align": "row-reverse",
+            "icon_indent": {
+             "unit": "px",
+             "size": 10,
+             "sizes": []
+            },
+            "button_box_shadow_box_shadow_type": "yes",
+            "button_box_shadow_box_shadow": {
+             "horizontal": 0,
+             "vertical": 0,
+             "blur": 0,
+             "spread": 0,
+             "color": "rgba(0,0,0,0)"
+            },
+            "background_color": "rgba(0,0,0,0)",
+            "button_background_hover_color": "rgba(0,0,0,0)",
+            "text_padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            },
+            "__globals__": {
+             "button_text_color": "globals/colors?id=accent",
+             "hover_color": "globals/colors?id=gswhite"
+            },
+            "_title": "Visit Link"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "8cf8bf2",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_gap": {
+           "column": "12",
+           "row": "12",
+           "isLinked": true,
+           "unit": "px",
+           "size": 12
+          },
+          "flex_direction": "column",
+          "background_background": "classic",
+          "border_border": "solid",
+          "border_width": {
+           "unit": "px",
+           "top": "1",
+           "right": "1",
+           "bottom": "1",
+           "left": "1",
+           "isLinked": true
+          },
+          "border_radius": {
+           "unit": "px",
+           "top": "20",
+           "right": "20",
+           "bottom": "20",
+           "left": "20",
+           "isLinked": true
+          },
+          "box_shadow_box_shadow_type": "yes",
+          "box_shadow_box_shadow": {
+           "horizontal": 0,
+           "vertical": 20,
+           "blur": 50,
+           "spread": 0,
+           "color": "rgba(2,6,23,0.45)"
+          },
+          "padding": {
+           "unit": "px",
+           "top": "16",
+           "right": "16",
+           "bottom": "16",
+           "left": "16",
+           "isLinked": true
+          },
+          "padding_tablet": {
+           "unit": "px",
+           "top": "16",
+           "right": "16",
+           "bottom": "16",
+           "left": "16",
+           "isLinked": true
+          },
+          "padding_mobile": {
+           "unit": "px",
+           "top": "18",
+           "right": "18",
+           "bottom": "18",
+           "left": "18",
+           "isLinked": true
+          },
+          "css_classes": "gs-glass",
+          "_transform_translateY_popover_hover": "transform",
+          "_transform_translateY_effect_hover": {
+           "unit": "px",
+           "size": -6,
+           "sizes": []
+          },
+          "_transform_transition_hover": {
+           "unit": "ms",
+           "size": 300,
+           "sizes": []
+          },
+          "border_hover_border": "solid",
+          "border_hover_width": {
+           "unit": "px",
+           "top": "1",
+           "right": "1",
+           "bottom": "1",
+           "left": "1",
+           "isLinked": true
+          },
+          "border_hover_transition": {
+           "unit": "s",
+           "size": 0.3,
+           "sizes": []
+          },
+          "box_shadow_hover_box_shadow_type": "yes",
+          "box_shadow_hover_box_shadow": {
+           "horizontal": 0,
+           "vertical": 28,
+           "blur": 60,
+           "spread": 0,
+           "color": "rgba(6,132,196,0.28)"
+          },
+          "__globals__": {
+           "background_color": "globals/colors?id=gsglass",
+           "border_color": "globals/colors?id=gsline",
+           "border_hover_color": "globals/colors?id=accent"
+          },
+          "_title": "Project – VMN Contractors Inc.",
+          "content_width": "full"
+         },
+         "elements": [
+          {
+           "id": "b11077a",
+           "elType": "widget",
+           "widgetType": "image",
+           "settings": {
+            "image": {
+             "id": 6017,
+             "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/portfolio-vmn-contractors.webp",
+             "alt": "VMN Contractors Inc. website homepage",
+             "source": "library"
+            },
+            "image_size": "full",
+            "width": {
+             "unit": "%",
+             "size": 100,
+             "sizes": []
+            },
+            "image_border_radius": {
+             "unit": "px",
+             "top": "14",
+             "right": "14",
+             "bottom": "14",
+             "left": "14",
+             "isLinked": true
+            },
+            "link_to": "custom",
+            "link": {
+             "url": "https://vmncontractors.ca/",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": "rel|noopener noreferrer"
+            },
+            "_title": "Screenshot – VMN Contractors Inc."
+           },
+           "elements": []
+          },
+          {
+           "id": "4decb5d",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "Construction · Greater Toronto Area, Canada",
+            "header_size": "p",
+            "__globals__": {
+             "typography_typography": "globals/typography?id=gseyebrow",
+             "title_color": "globals/colors?id=accent"
+            },
+            "_title": "Category"
+           },
+           "elements": []
+          },
+          {
+           "id": "0c084f6",
+           "elType": "widget",
+           "widgetType": "heading",
+           "settings": {
+            "title": "VMN Contractors Inc.",
+            "header_size": "h2",
+            "__globals__": {
+             "typography_typography": "globals/typography?id=gsh3",
+             "title_color": "globals/colors?id=gswhite"
+            },
+            "_title": "Project Title"
+           },
+           "elements": []
+          },
+          {
+           "id": "34af914",
+           "elType": "widget",
+           "widgetType": "text-editor",
+           "settings": {
+            "editor": "<p>Website for a waterproofing, foundation, concrete and interlocking contractor, with a free-estimate request page.</p>",
+            "__globals__": {
+             "typography_typography": "globals/typography?id=gssmall",
+             "text_color": "globals/colors?id=text"
+            },
+            "_title": "Project Summary"
+           },
+           "elements": []
+          },
+          {
+           "id": "63a26c9",
+           "elType": "widget",
+           "widgetType": "button",
+           "settings": {
+            "text": "Visit live site",
+            "link": {
+             "url": "https://vmncontractors.ca/",
+             "is_external": "on",
+             "nofollow": "",
+             "custom_attributes": "rel|noopener noreferrer"
+            },
+            "size": "sm",
+            "hover_animation": "float",
+            "selected_icon": {
+             "value": "fas fa-external-link-alt",
+             "library": "fa-solid"
+            },
+            "icon_align": "row-reverse",
+            "icon_indent": {
+             "unit": "px",
+             "size": 10,
+             "sizes": []
+            },
+            "button_box_shadow_box_shadow_type": "yes",
+            "button_box_shadow_box_shadow": {
+             "horizontal": 0,
+             "vertical": 0,
+             "blur": 0,
+             "spread": 0,
+             "color": "rgba(0,0,0,0)"
+            },
+            "background_color": "rgba(0,0,0,0)",
+            "button_background_hover_color": "rgba(0,0,0,0)",
+            "text_padding": {
+             "unit": "px",
+             "top": "0",
+             "right": "0",
+             "bottom": "0",
+             "left": "0",
+             "isLinked": true
+            },
+            "__globals__": {
+             "button_text_color": "globals/colors?id=accent",
+             "hover_color": "globals/colors?id=gswhite"
+            },
+            "_title": "Visit Link"
+           },
+           "elements": []
+          }
+         ]
+        },
+        {
+         "id": "7f04e55",
+         "elType": "container",
+         "isInner": true,
+         "settings": {
+          "flex_gap": {
            "column": "14",
            "row": "14",
            "isLinked": true,
@@ -2027,7 +2503,7 @@
          },
          "elements": [
           {
-           "id": "b007417",
+           "id": "35921f2",
            "elType": "widget",
            "widgetType": "icon",
            "settings": {
@@ -2049,7 +2525,7 @@
            "elements": []
           },
           {
-           "id": "2b4e37f",
+           "id": "64dc22d",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -2064,7 +2540,7 @@
            "elements": []
           },
           {
-           "id": "e022b98",
+           "id": "3b13b7b",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -2080,7 +2556,7 @@
            "elements": []
           },
           {
-           "id": "3b6ab74",
+           "id": "418a109",
            "elType": "widget",
            "widgetType": "text-editor",
            "settings": {
@@ -2094,7 +2570,7 @@
            "elements": []
           },
           {
-           "id": "b8e4579",
+           "id": "7659316",
            "elType": "widget",
            "widgetType": "button",
            "settings": {
@@ -2130,7 +2606,7 @@
    ]
   },
   {
-   "id": "1066af1",
+   "id": "408b0af",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -2200,7 +2676,7 @@
    },
    "elements": [
     {
-     "id": "92013ca",
+     "id": "d804327",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -2233,7 +2709,7 @@
      },
      "elements": [
       {
-       "id": "5685dfb",
+       "id": "c0db5e5",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -2259,7 +2735,7 @@
        },
        "elements": [
         {
-         "id": "8ead16e",
+         "id": "7d0a6f9",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -2275,7 +2751,7 @@
          "elements": []
         },
         {
-         "id": "eb1e2a0",
+         "id": "1205c2b",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -2294,31 +2770,31 @@
        ]
       },
       {
-       "id": "e5aa9b0",
+       "id": "7e56c39",
        "elType": "widget",
        "widgetType": "testimonial-carousel",
        "settings": {
         "slides": [
          {
-          "_id": "4e76f3b",
+          "_id": "429d07e",
           "content": "The brand guidelines and logos were absolutely fantastic! They have transformed my brand and will help me scale up for more business. Great communication and very speedy delivery – ahead of schedule.",
           "name": "Mr. James",
           "title": "Brand identity client"
          },
          {
-          "_id": "92d827f",
+          "_id": "a138660",
           "content": "Working with [the team] was very pleasant and professional. Communication was fast and I am more than satisfied with the result. Looking forward to the next project.",
           "name": "Anthony",
           "title": "Website client"
          },
          {
-          "_id": "0044863",
+          "_id": "626d19e",
           "content": "My first time working with [Graphics Storm Studio] and it has been a pleasure. Brief well met, clear communication and fast delivery. Not much more you can ask for.",
           "name": "Lisa P.",
           "title": "Marketing client"
          },
          {
-          "_id": "07feeda",
+          "_id": "093257e",
           "content": "Wonderful experience as always – so happy with the final product. Highly recommend!",
           "name": "Patrick",
           "title": "Design client"

@@ -145,11 +145,13 @@ def logos_strip():
                                           image_size='full', width=px(100, '%'), space=px(100, '%'), height=px(56), object_fit='contain',
                                           link_to='custom', link=link(c['site'], True), align='center')],
                flex_justify_content='center', flex_align_items='center', min_height=px(96), padding=dims(16, 20),
+               width=px(220, 'px'), width_tablet=px(30, '%'), width_mobile=px(46, '%'), _flex_size='none',
                background_background='classic', background_color='rgba(255,255,255,0.94)', border_radius=dims(16),
                _transform_translateY_popover_hover='transform', _transform_translateY_effect_hover=px(-4), _transform_transition_hover=px(300, 'ms'))
              for c in clients]
     return C('Client Logos', [P('Trusted by growing brands across the USA, Canada &amp; beyond', 'gssmall', 'gsmuted', 'center', name='Logos Label'),
-              GRID('Logo Row', tiles, 5, 3, 2, 20)], flex_direction='column', flex_gap=gap(24))
+              C('Logo Row', tiles, flex_direction='row', flex_wrap='wrap', flex_justify_content='center', flex_gap=gap(20, 20),
+                flex_direction_mobile='row', flex_gap_mobile=gap(12, 12))], flex_direction='column', flex_gap=gap(24))
 
 # ------------------------------------------------------------------ header / footer
 def header():
@@ -344,11 +346,11 @@ def work(ids=None):
         BTN('Start Your Project', K.URL['contact'], size='sm')], strong=True, hover=True, pad=(32, 28, 24), flex_gap=gap(14),
         flex_justify_content='center'))
     return [page_hero('Our work', 'Websites, Brands & Campaigns That <span>Get Results</span>',
-                      'Real projects for growing businesses in construction, healthcare, technology, beauty and non-profit – across Canada and the USA.',
+                      'Real projects for growing businesses in construction, painting, healthcare, technology, beauty and non-profit – across Canada and the USA.',
                       info=('gss-our-work.svg', 'Our Work')),
             SECTION('Portfolio', [section_head('Recent projects', 'Live Websites We Have <span>Launched</span>',
                                                'Click any project to visit the live site.'),
-                                  GRID('Projects Grid', cards, 3, 2, 1)], bg='b', gap_=40),
+                                  GRID('Projects Grid', cards, 4, 2, 1, 20)], bg='b', gap_=40),
             SECTION('Testimonials', [section_head('Client reviews', 'Trusted by <span>Growing Brands</span>'), testimonials()], bg='c'),
             cta(ids)]
 

@@ -108,6 +108,20 @@
    "site": "https://fscfoundation.ca/",
    "id": 5999,
    "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/client-logo-future-cricket-stars-foundation.webp"
+  },
+  {
+   "key": "noors-painting",
+   "name": "Noors Painting Inc.",
+   "site": "https://noorspainting.ca/",
+   "id": 6014,
+   "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/client-logo-noors-painting.webp"
+  },
+  {
+   "key": "vmn-contractors",
+   "name": "VMN Contractors Inc.",
+   "site": "https://vmncontractors.ca/",
+   "id": 6016,
+   "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/client-logo-vmn-contractors.webp"
   }
  ],
  "portfolio": [
@@ -155,6 +169,24 @@
    "site": "https://fscfoundation.ca/",
    "id": 6010,
    "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/portfolio-future-cricket-stars-foundation.webp"
+  },
+  {
+   "key": "noors-painting",
+   "name": "Noors Painting Inc.",
+   "cat": "Painting \u00b7 Ontario, Canada",
+   "desc": "Website for a residential and commercial painting company in Ontario, with quote requests and WhatsApp contact.",
+   "site": "https://noorspainting.ca/",
+   "id": 6015,
+   "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/portfolio-noors-painting.webp"
+  },
+  {
+   "key": "vmn-contractors",
+   "name": "VMN Contractors Inc.",
+   "cat": "Construction \u00b7 Greater Toronto Area, Canada",
+   "desc": "Website for a waterproofing, foundation, concrete and interlocking contractor, with a free-estimate request page.",
+   "site": "https://vmncontractors.ca/",
+   "id": 6017,
+   "url": "https://graphicsstormstudio.com/wp-content/uploads/2026/11/portfolio-vmn-contractors.webp"
   }
  ]
 }

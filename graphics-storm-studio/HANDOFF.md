@@ -69,11 +69,11 @@ python3 backup.py         # fresh snapshot to ../backup/
 - Kit colour `gsgold` #FFC857 added for stars.
 
 ## Client logos (2026-11-27)
-- Taken from the clients' own sites (the user supplied the list): Quality Waterproofing 5995, XA Interactive 5996, Opal MD Clinic 5997, Mesmerized LV 5998, Future Cricket Stars Foundation 5999. Files are in `brand/clients/`, IDs in `created.json` → `clients`.
+- Taken from the clients' own sites (the user supplied the list): Quality Waterproofing 5995, XA Interactive 5996, Opal MD Clinic 5997, Mesmerized LV 5998, Future Cricket Stars Foundation 5999, Noors Painting 6014, VMN Contractors 6016 (a CSS text logo, captured from their header and keyed to transparent). Files are in `brand/clients/`, IDs in `created.json` → `clients`. The strip is a centred wrapping row (220px tiles; 30% on tablet, 46% on mobile).
 - Home "Trusted by" strip: light tiles (rgba white .94, radius 16) with full-colour logos that link to each client site, grid 5/3/2. The strip is visible again.
 
 ## Portfolio (2026-11-29)
-- Our Work grid is visible again with 5 real client sites (homepage screenshots taken with Playwright at 1440×1080 → 1200×900 WebP in `brand/portfolio/`): media 6006–6010, data in `created.json` → `portfolio`. Each card has the screenshot (links to the live site), category/location, a one-line summary and a "Visit live site" link, plus a 6th "Your Project Could Be Next" CTA tile.
+- Our Work grid is visible again with 5 real client sites (homepage screenshots taken with Playwright at 1440×1080 → 1200×900 WebP in `brand/portfolio/`): media 6006–6010 plus Noors 6015 and VMN 6017 (grid 4/2/1), data in `created.json` → `portfolio`. Each card has the screenshot (links to the live site), category/location, a one-line summary and a "Visit live site" link, plus a 6th "Your Project Could Be Next" CTA tile.
 - Instagram (graphics_storm) can't be read without login (429 → login redirect). The user was asked to export the media (Settings → Your activity → Download your information) or upload the images; then add a design-work gallery.
 
 ## Open items
