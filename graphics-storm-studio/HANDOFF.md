@@ -74,7 +74,7 @@ python3 backup.py         # fresh snapshot to ../backup/
 
 ## Open items
 - Visual QA screenshots are blocked by Under Construction plus draft status (see the session notes). The user reviews the drafts while logged in.
-- Facebook/LinkedIn URLs unknown (placeholders in the footer). Our Work project names and results are placeholders.
+- Footer social: Instagram, WhatsApp and Facebook (facebook.com/Graphicsstormstudio). The LinkedIn icon was removed until a URL is provided. Our Work project names and results are placeholders.
 - No SEO plugin installed. GTM (GTM-W59NCNT) was output by the old theme and is gone with Hello, so it needs re-adding.
 - Privacy Policy and Terms pages don't exist (the footer links to them).
 - Clean-up done 2026-11-27: Kirki and Meta Box deleted; 127 broken media entries deleted. The user still needs to delete the Astra/Astra Child (Onum) themes in Appearance → Themes.

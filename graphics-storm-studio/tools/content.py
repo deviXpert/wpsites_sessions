@@ -8,6 +8,7 @@ PHONE_DISPLAY = '+1 (812) 818-2053'
 PHONE_TEL = 'tel:+18128182053'
 WHATSAPP = 'https://wa.me/18128182053'
 INSTAGRAM = 'https://www.instagram.com/graphics_storm/'
+FACEBOOK = 'https://www.facebook.com/Graphicsstormstudio'
 OFFICES = [('Canada', '1 Deauville Ln, North York, ON M3C 1Z7, Canada'),
            ('USA', '2501 Chatham Rd, Suite R, Springfield, IL 62704, USA')]
 

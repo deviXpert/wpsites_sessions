@@ -5,7 +5,7 @@
  "page_settings": {},
  "content": [
   {
-   "id": "a9be83a",
+   "id": "d0b8906",
    "elType": "container",
    "isInner": false,
    "settings": {
@@ -75,7 +75,7 @@
    },
    "elements": [
     {
-     "id": "d0b8906",
+     "id": "d66fddd",
      "elType": "container",
      "isInner": true,
      "settings": {
@@ -108,7 +108,7 @@
      },
      "elements": [
       {
-       "id": "c8aab43",
+       "id": "ba2c9dc",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -144,7 +144,7 @@
        },
        "elements": [
         {
-         "id": "8b5ba86",
+         "id": "fa822d2",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -239,7 +239,7 @@
            "elements": []
           },
           {
-           "id": "fa822d2",
+           "id": "28f666d",
            "elType": "widget",
            "widgetType": "social-icons",
            "settings": {
@@ -279,21 +279,7 @@
                "library": "fa-brands"
               },
               "link": {
-               "url": "#facebook-url-here",
-               "is_external": "on",
-               "nofollow": "",
-               "custom_attributes": "rel|noopener noreferrer"
-              },
-              "item_icon_color": "default"
-             },
-             {
-              "_id": "28f666d",
-              "social_icon": {
-               "value": "fab fa-linkedin-in",
-               "library": "fa-brands"
-              },
-              "link": {
-               "url": "#linkedin-url-here",
+               "url": "https://www.facebook.com/Graphicsstormstudio",
                "is_external": "on",
                "nofollow": "",
                "custom_attributes": "rel|noopener noreferrer"
@@ -343,7 +329,7 @@
          ]
         },
         {
-         "id": "71b936e",
+         "id": "52c9ccd",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -383,7 +369,7 @@
          },
          "elements": [
           {
-           "id": "cbed3e4",
+           "id": "8b5ba86",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -398,13 +384,13 @@
            "elements": []
           },
           {
-           "id": "52c9ccd",
+           "id": "ed0032e",
            "elType": "widget",
            "widgetType": "icon-list",
            "settings": {
             "icon_list": [
              {
-              "_id": "9662781",
+              "_id": "cbed3e4",
               "text": "Home",
               "selected_icon": {
                "value": "fas fa-angle-right",
@@ -418,7 +404,7 @@
               }
              },
              {
-              "_id": "0a761e1",
+              "_id": "9662781",
               "text": "About Us",
               "selected_icon": {
                "value": "fas fa-angle-right",
@@ -432,7 +418,7 @@
               }
              },
              {
-              "_id": "987ff96",
+              "_id": "0a761e1",
               "text": "Our Work",
               "selected_icon": {
                "value": "fas fa-angle-right",
@@ -446,7 +432,7 @@
               }
              },
              {
-              "_id": "3ab4f6c",
+              "_id": "987ff96",
               "text": "Client Reviews",
               "selected_icon": {
                "value": "fas fa-angle-right",
@@ -460,7 +446,7 @@
               }
              },
              {
-              "_id": "06168da",
+              "_id": "3ab4f6c",
               "text": "Contact Us",
               "selected_icon": {
                "value": "fas fa-angle-right",
@@ -474,7 +460,7 @@
               }
              },
              {
-              "_id": "ed0032e",
+              "_id": "06168da",
               "text": "Free Consultation",
               "selected_icon": {
                "value": "fas fa-angle-right",
@@ -517,7 +503,7 @@
          ]
         },
         {
-         "id": "9e8574e",
+         "id": "d86dd0b",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -557,7 +543,7 @@
          },
          "elements": [
           {
-           "id": "f3464b1",
+           "id": "71b936e",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -572,13 +558,13 @@
            "elements": []
           },
           {
-           "id": "d86dd0b",
+           "id": "5cf23c0",
            "elType": "widget",
            "widgetType": "icon-list",
            "settings": {
             "icon_list": [
              {
-              "_id": "edf9ef5",
+              "_id": "f3464b1",
               "text": "Website Development",
               "selected_icon": {
                "value": "fas fa-angle-right",
@@ -592,7 +578,7 @@
               }
              },
              {
-              "_id": "c575c4d",
+              "_id": "edf9ef5",
               "text": "SEO Services",
               "selected_icon": {
                "value": "fas fa-angle-right",
@@ -606,7 +592,7 @@
               }
              },
              {
-              "_id": "523e17e",
+              "_id": "c575c4d",
               "text": "Social Media Marketing",
               "selected_icon": {
                "value": "fas fa-angle-right",
@@ -620,7 +606,7 @@
               }
              },
              {
-              "_id": "7de4fe0",
+              "_id": "523e17e",
               "text": "Graphic Design",
               "selected_icon": {
                "value": "fas fa-angle-right",
@@ -634,7 +620,7 @@
               }
              },
              {
-              "_id": "5cf23c0",
+              "_id": "7de4fe0",
               "text": "Logo & Branding",
               "selected_icon": {
                "value": "fas fa-angle-right",
@@ -677,7 +663,7 @@
          ]
         },
         {
-         "id": "ba2c9dc",
+         "id": "2cc933a",
          "elType": "container",
          "isInner": true,
          "settings": {
@@ -717,7 +703,7 @@
          },
          "elements": [
           {
-           "id": "8c1d412",
+           "id": "9e8574e",
            "elType": "widget",
            "widgetType": "heading",
            "settings": {
@@ -732,13 +718,13 @@
            "elements": []
           },
           {
-           "id": "2cc933a",
+           "id": "f0b67fa",
            "elType": "widget",
            "widgetType": "icon-list",
            "settings": {
             "icon_list": [
              {
-              "_id": "dc95902",
+              "_id": "8c1d412",
               "text": "info@graphicsstormstudio.com",
               "selected_icon": {
                "value": "fas fa-envelope",
@@ -752,7 +738,7 @@
               }
              },
              {
-              "_id": "2807acc",
+              "_id": "dc95902",
               "text": "+1 (812) 818-2053",
               "selected_icon": {
                "value": "fas fa-phone-alt",
@@ -766,7 +752,7 @@
               }
              },
              {
-              "_id": "b8f01c1",
+              "_id": "2807acc",
               "text": "1 Deauville Ln, North York, ON M3C 1Z7, Canada",
               "selected_icon": {
                "value": "fas fa-map-marker-alt",
@@ -774,7 +760,7 @@
               }
              },
              {
-              "_id": "f0b67fa",
+              "_id": "b8f01c1",
               "text": "2501 Chatham Rd, Suite R, Springfield, IL 62704, USA",
               "selected_icon": {
                "value": "fas fa-map-marker-alt",
@@ -813,7 +799,7 @@
        ]
       },
       {
-       "id": "d66fddd",
+       "id": "c9954d4",
        "elType": "container",
        "isInner": true,
        "settings": {
@@ -854,7 +840,7 @@
        },
        "elements": [
         {
-         "id": "3c52b2d",
+         "id": "7a7688e",
          "elType": "widget",
          "widgetType": "heading",
          "settings": {
@@ -866,19 +852,19 @@
           },
           "_title": "Copyright (dynamic year)",
           "__dynamic__": {
-           "title": "[elementor-tag id=\"7a7688e\" name=\"current-date-time\" settings=\"%7B%22date_format%22%3A%20%22custom%22%2C%20%22time_format%22%3A%20%22%22%2C%20%22custom_format%22%3A%20%22Y%22%2C%20%22before%22%3A%20%22%5Cu00a9%20%22%2C%20%22after%22%3A%20%22%20Graphics%20Storm%20Studio.%20All%20rights%20reserved.%22%7D\"]"
+           "title": "[elementor-tag id=\"c8aab43\" name=\"current-date-time\" settings=\"%7B%22date_format%22%3A%20%22custom%22%2C%20%22time_format%22%3A%20%22%22%2C%20%22custom_format%22%3A%20%22Y%22%2C%20%22before%22%3A%20%22%5Cu00a9%20%22%2C%20%22after%22%3A%20%22%20Graphics%20Storm%20Studio.%20All%20rights%20reserved.%22%7D\"]"
           }
          },
          "elements": []
         },
         {
-         "id": "c9954d4",
+         "id": "197bcb7",
          "elType": "widget",
          "widgetType": "icon-list",
          "settings": {
           "icon_list": [
            {
-            "_id": "acfe9dc",
+            "_id": "3c52b2d",
             "text": "Privacy Policy",
             "selected_icon": {
              "value": "fas fa-circle",
@@ -892,7 +878,7 @@
             }
            },
            {
-            "_id": "197bcb7",
+            "_id": "acfe9dc",
             "text": "Terms of Service",
             "selected_icon": {
              "value": "fas fa-circle",

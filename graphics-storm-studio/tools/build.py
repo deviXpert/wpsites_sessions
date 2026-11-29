@@ -184,8 +184,7 @@ def footer():
                                  W('social-icons', 'Social Icons', social_icon_list=[
                                      {'_id': el.uid(), 'social_icon': ico('fab fa-instagram', 'fa-brands'), 'link': link(K.INSTAGRAM, True), 'item_icon_color': 'default'},
                                      {'_id': el.uid(), 'social_icon': ico('fab fa-whatsapp', 'fa-brands'), 'link': link(K.WHATSAPP, True), 'item_icon_color': 'default'},
-                                     {'_id': el.uid(), 'social_icon': ico('fab fa-facebook-f', 'fa-brands'), 'link': link('#facebook-url-here', True), 'item_icon_color': 'default'},
-                                     {'_id': el.uid(), 'social_icon': ico('fab fa-linkedin-in', 'fa-brands'), 'link': link('#linkedin-url-here', True), 'item_icon_color': 'default'}],
+                                     {'_id': el.uid(), 'social_icon': ico('fab fa-facebook-f', 'fa-brands'), 'link': link(K.FACEBOOK, True), 'item_icon_color': 'default'}],
                                    shape='circle', align='left', icon_color='custom', icon_size=px(16), icon_padding=px(0.75, 'em'), icon_spacing=px(10),
                                    border_border='solid', border_width=dims(1), hover_animation='float',
                                    g=dict(icon_primary_color=col('gsglass2'), icon_secondary_color=col('gswhite'), border_color=col('gsline'),
