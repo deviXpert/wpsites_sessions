@@ -184,4 +184,5 @@ MCP-Protocol-Version header (wp.py). Still OPEN: Settings → Reading "Discourag
 - One `<h1>` tag per page. Home: desktop hero holds the H1; the phone-only hero copy is a div with role=heading aria-level=1.
 - Outline rule: card labels, prices, badges and footer CTA are `<p>`, never headings; sections H2, items H3.
 - Category archives have their own template ("Busy Bee – Category archive") so their H1 differs from /blog/.
-- QA scripts: scratchpad seo_audit.js / seo_deep.js equivalents → see commit message; all 20 URLs 0 issues.
+- QA: `node tools/seo_deep.js tools/seo_urls.txt` (head tags, uniqueness, outline, images, links, schema) and
+  `node tools/seo_outline.js tools/seo_urls.txt -v` (full heading outline per page). Dec 2026: 20 URLs, 0 issues.
