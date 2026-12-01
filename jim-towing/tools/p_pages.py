@@ -56,8 +56,8 @@ def areas():
         [('Calgary', 'NW, NE, SW, SE &amp; Central'), ('Nearby', 'Airdrie, Chestermere, Okotoks, Cochrane &amp; more'), ('Long distance', 'Red Deer, Edmonton &amp; across Alberta'), ('Hours', '24/7'), ('Phone', phone_link())], 'downtown')
     quads = [('Central Calgary', ['Downtown', 'Beltline', 'Mission', 'Kensington']), ('NE Calgary', ['Marlborough', 'Falconridge', 'Saddle Ridge', 'Taradale']),
              ('NW Calgary', ['Brentwood', 'Dalhousie', 'Crowfoot', 'Tuscany']), ('SE Calgary', ['Seton', 'Mahogany', 'Auburn Bay', 'Douglasdale']), ('SW Calgary', ['Signal Hill', 'Aspen Woods', 'Glenmore', 'Evergreen'])]
-    qh = ''.join(f'<div class="rv"><h4>{q}</h4><div class="j-chips">' + ''.join(f'<span>{n}</span>' for n in ns) + '</div></div>' for q, ns in quads)
-    qh += '<div class="rv j-quad-cta"><h4>Not listed?</h4><p>We cover all Calgary neighbourhoods. Call to confirm dispatch availability.</p><a href="' + TEL + '"><i class="fas fa-phone-alt"></i> ' + PHONE + '</a></div>'
+    qh = ''.join(f'<div class="rv"><h3>{q}</h3><div class="j-chips">' + ''.join(f'<span>{n}</span>' for n in ns) + '</div></div>' for q, ns in quads)
+    qh += '<div class="rv j-quad-cta"><h3>Not listed?</h3><p>We cover all Calgary neighbourhoods. Call to confirm dispatch availability.</p><a href="' + TEL + '"><i class="fas fa-phone-alt"></i> ' + PHONE + '</a></div>'
     city = sec([C([C([EB('Calgary coverage'), H(f'Every Quadrant of {hl("Calgary")}', 'h2'), P('We cover Calgary proper and many nearby communities. Common service areas include the neighbourhoods below — and many more.', 'j-lead'), BTNS(CALL('j-btn-dark'))], 'j-stack j-col rv'),
                      C([RAW(f'<div class="j-quad">{qh}</div>')], 'j-col')], 'j-split', fd='row')], 'j-paper')
     near = sec([C([C([EB('Surrounding communities'), H(f'Nearby Communities &amp; {hl("Alberta Routes")}', 'h2'),

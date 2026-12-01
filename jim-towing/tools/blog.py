@@ -16,7 +16,7 @@ def archive_tpl():
                  RAW(f'<a class="j-blog-call" href="{TEL}"><span class="ic"><i class="fas fa-phone-alt"></i></span><span><small>Stranded right now?</small><b>{PHONE}</b></span></a>', 'j-blog-call-w')],
                 'j-in', fd='row')], 'j-phero j-blog-hero', tag='section')
     grid = W('archive-posts', 'j-blog-grid', _skin='archive_cards', archive_cards_columns='3', archive_cards_columns_tablet='2', archive_cards_columns_mobile='1',
-             archive_cards_show_excerpt='yes', archive_cards_excerpt_length=22, archive_cards_meta_data=['date'], archive_cards_read_more_text='Read article',
+             archive_cards_title_tag='h2', archive_cards_show_excerpt='yes', archive_cards_excerpt_length=22, archive_cards_meta_data=['date'], archive_cards_read_more_text='Read article',
              archive_cards_show_badge='yes', archive_cards_badge_taxonomy='category', archive_cards_show_avatar='', archive_cards_thumbnail_size_size='medium_large',
              archive_cards_item_ratio={'unit': 'px', 'size': 0.66}, pagination_type='numbers_and_prev_next', pagination_prev_label='Previous', pagination_next_label='Next',
              nothing_found_message='No articles yet — check back soon.')
