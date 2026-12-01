@@ -363,3 +363,30 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', forms); else forms();
 })();
+
+/* ===== Link hygiene (Dec 2026) =====
+   - every link that opens a new tab gets rel="noopener" (security + SEO audit tools flag its absence)
+   - the Trustindex reviews widget renders two icon-only links (Google logo, "verified" badge) with no text → give them a label */
+(function () {
+  function fix(root) {
+    (root || document).querySelectorAll('a[target="_blank"]').forEach(function (a) {
+      var rel = (a.getAttribute('rel') || '').split(/\s+/).filter(Boolean);
+      if (rel.indexOf('noopener') < 0) { rel.push('noopener'); a.setAttribute('rel', rel.join(' ')); }
+    });
+    (root || document).querySelectorAll('.ti-widget a[href]').forEach(function (a) {
+      if (a.innerText.trim() || a.getAttribute('aria-label')) return;
+      var h = a.getAttribute('href') || '';
+      a.setAttribute('aria-label', /trustindex/.test(h) ? 'Reviews verified by Trustindex' : /google\./.test(h) ? 'See Busy Bee Auto Repair reviews on Google' : 'Open link');
+    });
+  }
+  function init() {
+    fix();
+    // the reviews widget and popups render after load
+    if (window.MutationObserver) {
+      var t, mo = new MutationObserver(function () { clearTimeout(t); t = setTimeout(fix, 300); });
+      mo.observe(document.body, {childList: true, subtree: true});
+      setTimeout(function () { mo.disconnect(); fix(); }, 15000);  // widgets are in by then; stop watching (page speed)
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

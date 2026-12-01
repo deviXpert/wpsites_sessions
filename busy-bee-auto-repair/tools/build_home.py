@@ -41,11 +41,11 @@ def hero_badge(mobile=False):
              border=(1, ink(0.1)), shadow=shadow(0, 8, 22, -12, ink(0.55)), cls='bb-badge')
 
 
-def h1(tag='h1'):
+def h1(tag='h1', **kw):
     return H('Auto repair in Calgary you can <span class="bb-type" data-word="trust">trust</span>'
              '<span class="bb-h1-sub">– All makes &amp; models</span>', tag, PAPER,
              M(60, 800, 1.02, tt='uppercase', size_t=48, size_m=36), name='Hero title', mar=(24, 0, 0, 0), mar_mobile=(20, 0, 0, 0),
-             w=650, w_tablet='full', cls='bb-h1')
+             w=650, w_tablet='full', cls='bb-h1', **kw)
 
 
 HERO_P = ('Busy Bee Auto Repair &amp; Tire Shop is a family-owned auto repair shop at 324 41 Ave NE in Calgary, Alberta. Our '
@@ -82,7 +82,7 @@ def google_card_content():
 def mini_card(name, ic, title, body, yellow):
     ibox = ICON(ic, 16, color=BEE if yellow else INK, bg=INK if yellow else SOFT, box=36, radius=10,
                 border=None if yellow else (1, ink(0.1)), name='Icon', w='auto')
-    return C(name, [ibox, H(title, 'h2', INK, M(14, 800, 17.5, tt='uppercase'), mar=(12, 0, 0, 0), name='Title'),
+    return C(name, [ibox, H(title, 'p', INK, M(14, 800, 17.5, tt='uppercase'), mar=(12, 0, 0, 0), name='Title'),
                     T(f'<p>{body}</p>', INK if yellow else ink(0.7), M(12, 400, 16.5), mar=(8, 0, 0, 0), name='Text')],
              pad=16, bg=BEE if yellow else PAPER, radius=18, border=None if yellow else (1, ink(0.05)), shadow=SH_LG,
              w=cu('calc(50% - 6px)'))
@@ -99,7 +99,7 @@ def aside():
 
 def diag_card(slug, ic, title, detail):
     head = C('Head', [ICON(ic, 20, color=INK, bg=BEE, box=28, name='Icon', w='auto'),
-                      H(title, 'h3', INK, M(12, 800, 16, tt='uppercase'), name='Title')], d='row', ai='center', gap=8)
+                      H(title, 'p', INK, M(12, 800, 16, tt='uppercase'), name='Title')], d='row', ai='center', gap=8)
     link_row = C('See service', [H('See service', 'span', INK, M(9, 800, 13.5, tt='uppercase'), name='Label'),
                                  ICON('arrow-up-right', 12, color=PAPER, bg=INK, box=24, name='Arrow', w='auto')],
                  d='row', jc='space-between', ai='center', pad=(8, 0, 0, 0), mar=(0, 0, 0, 0), href=SVC[slug],
@@ -218,7 +218,8 @@ def hero_mobile():
             for ic, x, y, svc in points], cls='bb-pts' + (' is-active' if i == 0 else ''), attrs={'data-slide': i}, **vh))
     copy = C('Mobile hero copy', [
         hero_badge(mobile=True),
-        h1('h1'),  # mobile hero is a separate block (desktop one is hidden on phones) → its own H1
+        h1('div', attrs={'role': 'heading', 'aria-level': '1'}),  # phone-only copy of the headline: the page keeps ONE <h1> tag (desktop hero);
+        # screen readers on phones still get a level-1 heading here, since the desktop hero is display:none there
         T(f'<p>{HERO_P}</p>', PAPER, M(14, 400, 22.75), mar=(16, 0, 0, 0), w=384, name='Intro', cls='bb-hero-intro'),
         C('Actions', [
             BTN('Book an Appointment', BOOK, S(14, 700, 20), color=PAPER, bg=INK, ic='calendar-days', ic_pos='before', ic_size=16,
@@ -596,7 +597,7 @@ def why():
     diag = C('Diagnosis', [
         ICON('arrow-up-right', 25, color='#141615', name='Arrow', pos={'x': 14, 'y': 14, 'h': 'end'}, cls='bb-why-arrow', w='auto'),
         H("Honest diagnosis first. We find the real cause before we replace anything, so you don't pay for parts you didn't need.",
-          'h3', '#141615', S(26, 750, 1.23, -0.6, 'uppercase', size_m=22, lh_m=27.5, ls_m=-0.8), name='Title', cls='bb-why-diag-title'),
+          'p', '#141615', S(26, 750, 1.23, -0.6, 'uppercase', size_m=22, lh_m=27.5, ls_m=-0.8), name='Title', cls='bb-why-diag-title'),
         BTN('Book appointment', BOOK, S(13, 700, 19.5), color='#141615', bg='rgba(0,0,0,0)', ic='arrow-right', ic_size=18, ic_gap=25,
             pad=(9, 16), radius=30, border=(1, '#141615'), hover_bg='#141615', hover_color=YEL, name='Book appointment',
             pos={'x': 30, 'y': 20, 'v': 'end'}, cls='bb-why-btn'),
@@ -604,13 +605,13 @@ def why():
     quotes = C('Quotes', [
         IMG('brake-repair-calgary', w=pct(100), h=cu('100%'), fit='cover', alt='Technician inspecting a vehicle brake system',
             name='Photo', cls='bb-why-quotes-img'),
-        H('Clear, upfront quotes.<span>You approve every repair and price before we start. No surprises at pickup.</span>', 'h3',
+        H('Clear, upfront quotes.<span>You approve every repair and price before we start. No surprises at pickup.</span>', 'p',
           '#141615', S(cu('1.35cqw'), 800, 1.25, tt='uppercase', size_m=18, lh_m=25.2), name='Title', cls='bb-why-quotes-title'),
     ], pad=(18, 24), pad_mobile=23, bg=PAPER, radius=36.192, radius_mobile=24, ov=True, cls='bb-why-quotes', **P(27.04, 75.41, 42.89, 21.31))
     fix = C('Fix', [
         IMG('computer-diagnostics-calgary', w=pct(100), h=cu('100%'), fit='cover', posn='center 30%', alt='Technician diagnosing a vehicle',
             name='Photo', cls='bb-why-fix-img'),
-        H('Finds the real problem and fixes it right the first time.', 'h3', PAPER, S(17, 700, 20.4, -0.4176, 'uppercase', size_m=21,
+        H('Finds the real problem and fixes it right the first time.', 'p', PAPER, S(17, 700, 20.4, -0.4176, 'uppercase', size_m=21,
                                                                                          lh_m=26.25, ls_m=0), name='Title', z=1),
     ], d='row', ai='flex-end', pad=18, pad_mobile=22, bg='#242927', radius=36.192, radius_mobile=24, ov=True, cls='bb-why-fix',
         **P(2.33, 75.41, 23.31, 21.31))
@@ -618,7 +619,7 @@ def why():
         IMG('engine-repair-audi-calgary', w=pct(100), h=cu('100%'), fit='cover', posn='43% center',
             alt='Mechanic working on a vehicle in a workshop', name='Photo', cls='bb-why-makes-img'),
         C('Copy', [ICON('car-front', 32, color=PAPER, name='Car', w='auto'),
-                   H('ALL MAKES', 'h3', PAPER, S(32, 850, 48, -1), mar=(15, 0, 0, 0), mar_mobile=(18, 0, 0, 0), name='Title'),
+                   H('ALL MAKES', 'p', PAPER, S(32, 850, 48, -1), mar=(15, 0, 0, 0), mar_mobile=(18, 0, 0, 0), name='Title'),
                    T('<p>Cars · SUVs · Trucks</p>', '#DDDDDD', S(13, 400, 19.5), mar=(5, 0, 0, 0), name='Text')],
           pos={'x': 25, 'y': 25, 'v': 'end'}, w='auto', z=1, cls='bb-why-makes-copy'),
     ], bg='#343A38', radius=36.192, radius_mobile=24, ov=True, cls='bb-why-makes', **P(71.33, 3.28, 26.34, 93.44))
@@ -811,8 +812,8 @@ def price_card(i, ic, label, price, desc, items, popular):
                           _border_radius=dims(0, 8, 0, 10)))
     kids += [
         ICON(ic, 20 if popular else 19, color=INK, bg=BEE, box=40 if popular else 38, name='Icon', align='center'),
-        H(label, 'p', ink(0.5), M(12, 800, 16, tt='uppercase'), align='center', mar=(20, 0, 0, 0), name='Label'),
-        H(price, 'h3', INK, M(30, 800, 37.5, tt='uppercase', size_m=24, lh_m=30), align='center', mar=(24, 0, 0, 0), name='Price'),
+        H(label, 'h3', ink(0.5), M(12, 800, 16, tt='uppercase'), align='center', mar=(20, 0, 0, 0), name='Label'),
+        H(price, 'p', INK, M(30, 800, 37.5, tt='uppercase', size_m=24, lh_m=30), align='center', mar=(24, 0, 0, 0), name='Price'),
         T(f'<p>{desc}</p>', ink(0.45), M(12, 400, 20), align='center', mar=(8, 0, 0, 0), name='Description'),
         ILIST([('check', x, None) for x in items], t=M(14, 500, 20), color=INK, ic_color='#020618', ic_size=16 if popular else 15,
               gap_=8, space=12, name='Includes', pad=(20, 0, 0, 0), mar=(24, 0, 28, 0), cls='bb-price-list',

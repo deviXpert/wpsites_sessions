@@ -157,17 +157,23 @@ def single():
                          json.load(open('ids.json'))['popup_book'])
 
 
-def archive():
-    el.seed('blog-archive')
-    hero = svc.hero(h1='Car care tips &amp; auto repair <em>advice</em>',
-                    intro='Straight answers from our NE Calgary mechanics: warning lights, winter tires, oil changes, brakes and the '
-                          'maintenance that keeps your car out of the shop.',
-                    eyebrow='BUSY BEE BLOG · NE CALGARY', slides=[('busy-bee-repair-bay-calgary', '')],
+BLOG_HERO = dict(h1='Car care tips &amp; auto repair <em>advice</em>',
+                 intro='Straight answers from our NE Calgary mechanics: warning lights, winter tires, oil changes, brakes and the '
+                       'maintenance that keeps your car out of the shop.', eyebrow='BUSY BEE BLOG · NE CALGARY')
+# Category archives get their own template (own H1, so /category/… never repeats the /blog/ H1)
+CATEGORY_HERO = dict(h1='Car care tips: <em>all articles</em>',
+                     intro='Every car care article from the Busy Bee Auto Repair team in NE Calgary, newest first.',
+                     eyebrow='CAR CARE TIPS · ARTICLES')
+
+
+def archive(hero_copy=BLOG_HERO, seed='blog-archive'):
+    el.seed(seed)
+    hero = svc.hero(h1=hero_copy['h1'], intro=hero_copy['intro'], eyebrow=hero_copy['eyebrow'], slides=[('busy-bee-repair-bay-calgary', '')],
                     actions=[svc.yellow_btn('Book an appointment', '#book', name='Book'),
                              BTN('Browse services', '/services/', S(13, 800, 19.5), color=PAPER, bg='rgba(0,0,0,0)', pad=(14, 22),
                                  radius=6, border=(1, 'rgba(255,255,255,0.5)'), hover_bg=PAPER, hover_color=DK2, name='Services')],
                     aside=False, select=False, trust=None)
-    cards = dict(columns='3', columns_tablet='2', columns_mobile='1', show_excerpt='yes', excerpt_length=22, meta_data=['date'],
+    cards = dict(title_tag='h2', columns='3', columns_tablet='2', columns_mobile='1', show_excerpt='yes', excerpt_length=22, meta_data=['date'],
                  read_more_text='Read more »', show_badge='yes', badge_taxonomy='category', show_avatar='',
                  thumbnail_size_size='medium_large')
     posts = sp.wrap('Posts', [W('archive-posts', 'Posts', _skin='archive_cards', **{'archive_cards_' + k: v for k, v in cards.items()},
@@ -186,5 +192,8 @@ if __name__ == '__main__':
     el.save('elementor_library', aid, archive(), extra={'title': 'Busy Bee – Blog archive'})
     set_conditions(sid, [('include', 'singular', 'post')])
     set_conditions(aid, [('include', 'archive', '')])
-    for t in (sid, aid):
+    cid = ensure_template('tpl_archive_category', 'Busy Bee – Category archive', 'archive')
+    el.save('elementor_library', cid, archive(CATEGORY_HERO, 'category-archive'), extra={'title': 'Busy Bee – Category archive'})
+    set_conditions(cid, [('include', 'archive', 'category')])
+    for t in (sid, aid, cid):
         el.regen(t)

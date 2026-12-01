@@ -549,8 +549,8 @@ body,html{overflow-x:hidden;overflow-x:clip;max-width:100%}
   .bb-maddr a{min-height:44px;display:flex;align-items:center}
   /* hero: hotspot dots must not sit on top of copy */
   .bb-mhero .bb-pts,.bb-mhero .bb-pts-layer{z-index:0!important;opacity:.55;pointer-events:none}
-  .bb-mhero h1,.bb-mhero .elementor-widget-text-editor,.bb-mhero .elementor-widget-button{position:relative;z-index:2}
-  .bb-mhero h1+.elementor-widget-text-editor,.bb-mhero .elementor-widget-heading+.elementor-widget-text-editor{text-shadow:0 1px 8px rgba(0,0,0,.85)}
+  .bb-mhero .bb-h1,.bb-mhero .elementor-widget-text-editor,.bb-mhero .elementor-widget-button{position:relative;z-index:2}
+  .bb-mhero .bb-h1+.elementor-widget-text-editor,.bb-mhero .elementor-widget-heading+.elementor-widget-text-editor{text-shadow:0 1px 8px rgba(0,0,0,.85)}
   .bb-hover-bee a,.bb-top-icon a,.bb-greviews-link a{min-height:44px;display:inline-flex!important;align-items:center}
   .bb-offer small.elementor-heading-title,.bb-offer .elementor-widget-heading:first-child .elementor-heading-title{font-size:10.5px!important}
   .bb-mhero .bb-scanline .elementor-heading-title,.bb-mhero .elementor-heading-title{font-size:max(10px,1em)}

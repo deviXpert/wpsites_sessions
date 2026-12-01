@@ -21,7 +21,7 @@ def build():
     el.seed('footer')
     cta = C('CTA row', [
         C('Copy', [eyebrow('Ready when you are'),
-                   H('Need a Mechanic in Calgary Today?', 'h2', PAPER, M(60, 800, 1.05, tt='uppercase', size_m=30), mar=(16, 0, 0, 0),
+                   H('Need a Mechanic in Calgary Today?', 'p', PAPER, M(60, 800, 1.05, tt='uppercase', size_m=30), mar=(16, 0, 0, 0),
                      w=768, w_tablet='full', name='Title')]),
         C('Buttons', [
             BTN('Book appointment', '/#book', M(14, 700, 20), color=INK, bg=BEE, ic='arrow-right', ic_size=16, pad=(18, 28), radius=PILL,

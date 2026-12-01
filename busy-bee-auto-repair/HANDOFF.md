@@ -175,3 +175,13 @@ MCP-Protocol-Version header (wp.py). Still OPEN: Settings → Reading "Discourag
 - `bb.js` pushes conversion events to the dataLayer: `phone_click`, `whatsapp_click`, `email_click`, `directions_click`
   (link_url, link_text, page_path) and `form_submit_success` (form_name, page_path – never field values).
   In GTM: Custom Event trigger per event → GA4 Event tag (same event name, pass the params) → mark as key events in GA4.
+
+## SEO structure (Dec 2026)
+- Titles + meta descriptions now live **only in Yoast** (written via the MCP ability `yoast-seo/update-post-seo-data` in
+  `tools/build_meta.py`). Home + 11 service pages keep the client's own Yoast values; Services, About, Contact, Blog and the
+  3 posts got Yoast titles ≤ 60 chars. The 19 old "Busy Bee – Meta: …" Elementor snippets are drafts (don't republish them →
+  duplicate descriptions). Archives: share-image snippet (blog + archives) and a category-description snippet.
+- One `<h1>` tag per page. Home: desktop hero holds the H1; the phone-only hero copy is a div with role=heading aria-level=1.
+- Outline rule: card labels, prices, badges and footer CTA are `<p>`, never headings; sections H2, items H3.
+- Category archives have their own template ("Busy Bee – Category archive") so their H1 differs from /blog/.
+- QA scripts: scratchpad seo_audit.js / seo_deep.js equivalents → see commit message; all 20 URLs 0 issues.
