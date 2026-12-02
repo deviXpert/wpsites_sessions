@@ -194,3 +194,8 @@ body.elementor-editor-active .elementor-invisible{animation:none}
 .error404 #primary,.error404 .site-main{margin:0!important;padding:0!important;width:100%!important;border:0!important;background:none!important}
 .error404 .ast-separate-container .ast-article-single,.error404.ast-separate-container .site-main>.ast-row{padding:0!important;margin:0!important;background:none!important}
 .error404.ast-separate-container,.error404 #content{background:#fff}
+
+/* Home intro: decorative "CALGARY" watermark as a pseudo-element (pure decoration, not page text) */
+.wt-calgary::after{content:"CALGARY";position:absolute;top:auto;right:auto;left:-20px;bottom:-40px;width:auto;height:auto;font:italic 900 220px/1 Montserrat,sans-serif;letter-spacing:-.03em;color:#F1F3F6;white-space:nowrap;pointer-events:none;z-index:0}
+.wt-calgary>.e-con-inner{position:relative;z-index:1}
+@media (max-width:767px){.wt-calgary::after{font-size:150px}}

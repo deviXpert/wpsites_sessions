@@ -413,10 +413,6 @@ def home(inline_band=False):
                               _background_background='classic', _background_color=NAVY, _border_radius=box(8),
                               _element_width='auto')
     intro = section(
-        heading('CALGARY', 'div', '#F1F3F6', **typo(MONT, 900, 220, 1, -0.03, style='italic', size_m=150),
-                _position='absolute', _offset_orientation_h='start', _offset_x=px(-20),
-                _offset_orientation_v='end', _offset_y_end=px(-40), _z_index=0, _element_width='auto',
-                _css_classes='wt-nowrap wt-deco', _attributes='aria-hidden|true'),
         con(eyebrow('TOWING IN CALGARY'),
             heading('Every quadrant.<br>One call.', 'p', NAVY,
                     **typo(MONT, 900, 'clamp(2rem, 3.6vw, 3rem)', 1.05, style='italic'),
@@ -437,7 +433,7 @@ def home(inline_band=False):
                  **typo(INTER, 400, 18, 1.7, size_m=17)),
             flex_gap=gap(18), width=px(520), _flex_size='custom', _flex_grow=2, _flex_shrink=1),
         bg=WHITE, pt=88, pb=120, pt_m=56, pb_m=96, dir='row', flex_wrap='wrap', flex_gap=gap(56),
-        flex_gap_mobile=gap(32), overflow='hidden')
+        flex_gap_mobile=gap(32), overflow='hidden', css_classes='wt-calgary')
 
     # ---------------- 4. HOW IT WORKS ----------------
     steps = []

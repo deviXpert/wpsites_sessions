@@ -123,7 +123,7 @@ def services_hub():
     def tab(label, f, active=False):
         return button(label, '#', bg=NAVY if active else WHITE, color=WHITE if active else NAVY, font=INTER,
                       weight=700, size=15, height=46, padx=20, radius=999, border_w=1.5,
-                      border_c=NAVY if active else '#D5DBE3', attrs=f'data-wt-filter|{f}',
+                      border_c=NAVY if active else '#D5DBE3', attrs=f'data-wt-filter|{f}\nrole|button',
                       classes='wt-ftab')
     tabs = con(tab('All services', 'all', True), tab('Emergencies', 'emergency'), tab('Towing', 'towing'),
                tab('Quick fixes', 'quick'), tab('Planned moves', 'planned'),
@@ -679,10 +679,10 @@ FAQ_GROUPS = [
 
 def faqs():
     chips = [button('All', '#', bg=ORANGE, color=NAVY, font=INTER, weight=600, size=14, height=44, padx=16, radius=999,
-                    border_w=1.5, border_c=ORANGE, attrs='data-wt-faq-cat|All\naria-pressed|true', classes='wt-chip')]
+                    border_w=1.5, border_c=ORANGE, attrs='data-wt-faq-cat|All\nrole|button\naria-pressed|true', classes='wt-chip')]
     for g, _ in FAQ_GROUPS:
         chips.append(button(g, '#', color=WHITE, font=INTER, weight=600, size=14, height=44, padx=16, radius=999,
-                            border_w=1.5, border_c='rgba(255,255,255,0.35)', attrs=f'data-wt-faq-cat|{g}\naria-pressed|false',
+                            border_w=1.5, border_c='rgba(255,255,255,0.35)', attrs=f'data-wt-faq-cat|{g}\nrole|button\naria-pressed|false',
                             classes='wt-chip'))
     search = html('<label class="wt-faq-search"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" '
                   'stroke="#5A6577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/>'
