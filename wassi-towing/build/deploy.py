@@ -278,6 +278,16 @@ def _strip(s):
     import html
     return html.unescape(s)
 
+def apply_seo():
+    """Write title tag, meta description and focus keyword to Rank Math for every page."""
+    meta = json.load(open(os.path.join(HERE, 'seo_meta.json')))
+    for k, m in meta.items():
+        pid = STATE.get('home') if k == 'home' else STATE.get('page_' + k)
+        r = req('POST', 'rankmath/v1/updateMeta', {'objectType': 'post', 'objectID': pid, 'meta': {
+            'rank_math_title': m['title'], 'rank_math_description': m['description'],
+            'rank_math_focus_keyword': m['focus_keyword']}})
+        print(k, pid, 'ok' if r else r)
+
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'check'
-    {'check': check, 'media': media, 'kit': kit, 'all': deploy_all, 'pages': deploy_pages}[cmd]()
+    {'check': check, 'media': media, 'kit': kit, 'all': deploy_all, 'pages': deploy_pages, 'seo': apply_seo}[cmd]()

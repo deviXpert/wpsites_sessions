@@ -1,0 +1,80 @@
+{
+ "home": {
+  "slug": "/",
+  "title": "Towing & Roadside Assistance in Calgary | Wassi Towing",
+  "description": "Need a tow truck in Calgary? Wassi Towing sends flat deck towing, boosts, tire changes and fuel with an upfront price before we roll. Call (403) 555-0199.",
+  "focus_keyword": "towing Calgary,tow truck Calgary,24 hour towing Calgary,emergency towing Calgary"
+ },
+ "services": {
+  "slug": "/services/",
+  "title": "Towing Services in Calgary | Roadside & Recovery | Wassi",
+  "description": "Flatbed towing, battery boosts, flat tire changes, fuel delivery, winch-outs and more across Calgary. Upfront prices and live tracking. Call (403) 555-0199.",
+  "focus_keyword": "towing services Calgary,roadside services Calgary"
+ },
+ "flatbed": {
+  "slug": "/services/flatbed-towing/",
+  "title": "Flatbed Towing in Calgary | Flat Deck Tow Truck | Wassi",
+  "description": "Safe flatbed and wheel-lift towing anywhere in Calgary for cars, SUVs, EVs and light trucks. Upfront price, live tracking, photos at pickup. Call (403) 555-0199.",
+  "focus_keyword": "flatbed towing Calgary,flat deck towing Calgary,car towing Calgary,accident towing Calgary"
+ },
+ "roadside": {
+  "slug": "/services/roadside-assistance/",
+  "title": "Roadside Assistance & Car Lockouts in Calgary | Wassi",
+  "description": "Locked out or stuck on the road in Calgary? Wassi sends fast roadside assistance for lockouts and quick fixes, with an upfront price. Call (403) 555-0199.",
+  "focus_keyword": "roadside assistance Calgary,car lockout Calgary,locked keys in car Calgary"
+ },
+ "tire": {
+  "slug": "/services/flat-tire-change/",
+  "title": "Flat Tire Change in Calgary | Mobile Tire Help | Wassi",
+  "description": "Flat tire in Calgary? We fit your spare at home, work or the roadside, or tow you to a tire shop. Upfront price, fast arrival. Call (403) 555-0199.",
+  "focus_keyword": "flat tire change Calgary,mobile tire service Calgary,spare tire installation"
+ },
+ "fuel": {
+  "slug": "/services/fuel-delivery/",
+  "title": "Fuel Delivery in Calgary | Out of Gas Help | Wassi Towing",
+  "description": "Ran out of gas in Calgary? We deliver gas or diesel to your car so you can reach the next station. Fast arrival, upfront price. Call (403) 555-0199.",
+  "focus_keyword": "fuel delivery Calgary,out of gas Calgary,emergency fuel delivery"
+ },
+ "battery": {
+  "slug": "/services/battery-boost/",
+  "title": "Battery Boost in Calgary | Car Jump Start Service | Wassi",
+  "description": "Dead battery in Calgary? Get a safe battery boost at home, work or the roadside, plus a quick battery check. Upfront price. Call (403) 555-0199.",
+  "focus_keyword": "battery boost Calgary,car boost Calgary,jump start Calgary,dead battery Calgary"
+ },
+ "winch": {
+  "slug": "/services/winch-out/",
+  "title": "Winch-Out Service in Calgary | Stuck in Snow? | Wassi Towing",
+  "description": "Stuck in snow, mud or a ditch in Calgary? Our winch-out crews pull your vehicle out safely without added damage. Upfront price. Call (403) 555-0199.",
+  "focus_keyword": "winch out service Calgary,car stuck in snow Calgary,winching service,vehicle recovery Calgary"
+ },
+ "hauling": {
+  "slug": "/services/local-hauling/",
+  "title": "Local Hauling in Calgary | Trailers & Equipment | Wassi",
+  "description": "Need a trailer, ATV or small equipment moved in Calgary? Book a flat deck pickup with proper tie-downs and an upfront price. Call (403) 555-0199.",
+  "focus_keyword": "local hauling Calgary,equipment hauling Calgary,trailer towing Calgary,ATV transport Calgary"
+ },
+ "moto": {
+  "slug": "/services/motorcycle-towing/",
+  "title": "Motorcycle Towing in Calgary | Flat Deck Only | Wassi Towing",
+  "description": "Safe motorcycle towing in Calgary on a flat deck with wheel chocks and soft straps. Breakdowns, spills and planned moves. Call (403) 555-0199.",
+  "focus_keyword": "motorcycle towing Calgary,motorcycle transport Calgary,bike towing"
+ },
+ "exotic": {
+  "slug": "/services/exotic-car-towing/",
+  "title": "Exotic & Luxury Car Towing in Calgary | Wassi Towing",
+  "description": "Lowered, exotic, classic or electric car? We tow it in Calgary with low-angle flat decks and soft ties, plus photos at pickup. Call (403) 555-0199.",
+  "focus_keyword": "exotic car towing Calgary,luxury car towing Calgary,low clearance towing,EV towing Calgary"
+ },
+ "about": {
+  "slug": "/about/",
+  "title": "About Wassi Towing | New Towing Company in Calgary",
+  "description": "Meet Wassi Towing Ltd., a Calgary towing and roadside company built on upfront prices, fast arrivals and drivers who treat your vehicle with care.",
+  "focus_keyword": "towing company Calgary,new towing company Calgary,licensed tow operator"
+ },
+ "faqs": {
+  "slug": "/faqs/",
+  "title": "Calgary Towing FAQs: Cost, Arrival & Insurance | Wassi",
+  "description": "How much does a tow cost in Calgary? How fast can you get here? Answers to common towing and roadside questions from Wassi Towing Ltd.",
+  "focus_keyword": "towing cost Calgary,how much is a tow in Calgary,towing questions"
+ }
+}

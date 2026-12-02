@@ -371,8 +371,10 @@ def mid_danger(s_):
 
 def mid_wrongfuel(s_):
     w = s_['wrongfuel']
+    alert_tile = icon_tile('alert', 64, 18, ORANGE, NAVY, 32, 2.2)
+    alert_tile['settings']['_flex_align_self'] = 'flex-start'
     card = con(
-        icon_tile('alert', 64, 18, ORANGE, NAVY, 32, 2.2),
+        alert_tile,
         con(eyebrow(w['eyebrow']), h2(w['h2']),
             heading(w['big'], 'p', ORANGE_TXT, **typo(MONT, 900, 'clamp(1.6rem, 3vw, 2.2rem)', 1.1, style='italic')),
             lead(w['p']),
@@ -587,7 +589,7 @@ def about():
         ('03', 'Care for your vehicle', 'The right truck, the right straps, photos at pickup.'),
         ('04', 'Show up', 'When we give you an arrival time, we work to beat it, and we text you if anything changes.')])],
         container_type='grid',
-        grid_columns_grid={'unit': 'custom', 'size': 'repeat(auto-fit, minmax(380px, 1fr))', 'sizes': []},
+        grid_columns_grid={'unit': 'custom', 'size': 'repeat(2, minmax(0, 1fr))', 'sizes': []},
         grid_columns_grid_tablet={'unit': 'custom', 'size': 'repeat(2, minmax(0, 1fr))', 'sizes': []},
         grid_columns_grid_mobile={'unit': 'fr', 'size': 1, 'sizes': []},
         grid_rows_grid={'unit': 'custom', 'size': 'auto', 'sizes': []},
