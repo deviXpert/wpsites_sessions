@@ -519,9 +519,25 @@ def svc_faq_related(s_):
                   flex_gap=gap(14), width=px(340), _flex_size='custom', _flex_grow=1, _flex_shrink=1)
     return sec(faq, related, bg=WHITE, pt=72, pb=72, dir='row', flex_wrap='wrap', flex_gap=gap(56), flex_gap_mobile=gap(36))
 
+def service_schema(s_):
+    import json as _j
+    url = 'https://wassitowing.ca' + s_['url']
+    name = _html.unescape(s_['h1'])
+    svc = {'@context': 'https://schema.org', '@type': 'Service', 'serviceType': _html.unescape(s_['name']), 'name': name,
+           'provider': {'@id': 'https://wassitowing.ca/#business'}, 'areaServed': {'@type': 'City', 'name': 'Calgary'},
+           'url': url, 'description': s_['meta'].split(' Call ')[0]}
+    crumbs = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://wassitowing.ca/'},
+        {'@type': 'ListItem', 'position': 2, 'name': 'Services', 'item': 'https://wassitowing.ca/services/'},
+        {'@type': 'ListItem', 'position': 3, 'name': name, 'item': url}]}
+    return html('<script type="application/ld+json">' + _j.dumps(svc) + '</script>'
+                '<script type="application/ld+json">' + _j.dumps(crumbs) + '</script>')
+
 def service_page(key):
     s_ = SERVICES[key]
-    return [svc_hero(s_), svc_included(s_), *MIDDLES[s_['middle']](s_), svc_faq_related(s_), band()]
+    faq = svc_faq_related(s_)
+    faq['elements'].append(service_schema(s_))
+    return [svc_hero(s_), svc_included(s_), *MIDDLES[s_['middle']](s_), faq, band()]
 
 # =============================================================================
 # ABOUT

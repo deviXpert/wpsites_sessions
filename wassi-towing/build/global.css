@@ -150,7 +150,8 @@ body.wt-no-scroll{overflow:hidden}
 .wt-chip .elementor-button{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.35)!important}
 .wt-chip .elementor-button[aria-pressed=true]{background:#FF6B00!important;color:#101D32!important;border-color:#FF6B00!important}
 .wt-faq .e-n-accordion-item-title{min-height:68px;box-sizing:border-box}
-.wt-faq .e-n-accordion-item-title-icon{width:36px;height:36px;border-radius:10px;background:#EEF1F5;display:inline-flex!important;align-items:center;justify-content:center;flex-shrink:0;transition:background-color .2s}
+.wt-faq .e-n-accordion-item-title-icon{width:36px!important;min-width:36px;height:36px!important;border-radius:10px;background:#EEF1F5;display:inline-flex!important;align-items:center;justify-content:center;flex:0 0 36px;transition:background-color .2s}
+.wt-faq .e-n-accordion-item-title-icon>span{display:flex!important;align-items:center;justify-content:center;width:16px;height:16px}
 .wt-faq .e-n-accordion-item[open]>.e-n-accordion-item-title .e-n-accordion-item-title-icon{background:#FF6B00}
 .wt-faq .e-n-accordion-item-title-icon svg{width:16px;height:16px}
 

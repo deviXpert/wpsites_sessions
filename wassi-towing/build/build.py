@@ -150,6 +150,28 @@ def stranded():
 # =============================================================================
 # FOOTER (Theme Builder > Footer)
 # =============================================================================
+def business_schema():
+    import json as _j
+    from services_data import SERVICES, ORDER
+    import html as _h
+    data = {
+        '@context': 'https://schema.org', '@type': 'AutomotiveBusiness', '@id': 'https://wassitowing.ca/#business',
+        'name': 'Wassi Towing Ltd.', 'url': 'https://wassitowing.ca/',
+        'logo': MEDIA.get('favicon-512.png', {}).get('url', 'https://wassitowing.ca/'),
+        'telephone': '+1-403-555-0199', 'email': 'info@wassitowing.ca', 'priceRange': '$$',
+        'address': {'@type': 'PostalAddress', 'streetAddress': '120 Falshire Close NE', 'addressLocality': 'Calgary',
+                    'addressRegion': 'AB', 'addressCountry': 'CA'},
+        'areaServed': {'@type': 'City', 'name': 'Calgary',
+                       'containedInPlace': {'@type': 'AdministrativeArea', 'name': 'Alberta'}},
+        'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification',
+            'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+            'opens': '00:00', 'closes': '23:59'}],
+        'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Towing & roadside services', 'itemListElement': [
+            {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': _h.unescape(SERVICES[k]['h1']),
+                                               'url': 'https://wassitowing.ca' + SERVICES[k]['url']}} for k in ORDER]},
+    }
+    return html('<script type="application/ld+json">' + _j.dumps(data) + '</script>')
+
 def footer():
     def col(title, items, links=True):
         lst = []
@@ -191,7 +213,7 @@ def footer():
     foot = section(top, bottom, bg=INK, pt=64, pb=28, flex_gap=gap(40), pt_m=48, pb_m=96)
     sticky = html(open(os.path.join(HANDOFF, 'interactions', 'mobile-sticky-bar.html')).read()
                   .replace('href="/#quote"', 'href="/#quote"'))
-    return [foot, stranded(), full(sticky)]
+    return [foot, stranded(), full(sticky, business_schema())]
 
 # =============================================================================
 # HOME PAGE
