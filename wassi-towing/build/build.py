@@ -290,6 +290,18 @@ def quote_widget():
            'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 '
            '14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>')
     src = src.replace('<h2 class="wtq-title">Your price in 3 taps</h2>', '<p class="wtq-title">Your price in 3 taps</p>')
+    # validation: a location (typed or shared) is required before step 2
+    src = src.replace('<input id="wtq-addr" type="text" autocomplete="street-address" placeholder="e.g. Deerfoot Trail &amp; Glenmore">',
+                      '<input id="wtq-addr" type="text" autocomplete="street-address" maxlength="120" aria-describedby="wtq-err" placeholder="e.g. Deerfoot Trail &amp; Glenmore">')
+    src = src.replace('</label>\n    <button type="button" class="wtq-btn wtq-outline" data-wtq-next>',
+                      '</label>\n    <p class="wtq-err" id="wtq-err" role="alert" hidden>Type a location (at least 3 characters) or tap “Use my location”.</p>\n    <button type="button" class="wtq-btn wtq-outline" data-wtq-next>')
+    src = src.replace('$("[data-wtq-next]").addEventListener("click",function(){ go(2); });',
+        '$("[data-wtq-next]").addEventListener("click",function(){ var a=$("#wtq-addr"), e=$("#wtq-err"), v=(a.value||"").trim(); '
+        'if(!s.coords && v.length<3){ e.hidden=false; a.setAttribute("aria-invalid","true"); a.focus(); return; } '
+        'e.hidden=true; a.removeAttribute("aria-invalid"); s.loc=v.slice(0,120); go(2); });')
+    src = src.replace('$("#wtq-addr").addEventListener("input",function(e){ s.loc=e.target.value; });',
+        '$("#wtq-addr").addEventListener("input",function(e){ s.loc=e.target.value.slice(0,120); if(e.target.value.trim().length>=3){ $("#wtq-err").hidden=true; e.target.removeAttribute("aria-invalid"); } });')
+    src = src.replace('</style>', '.wtq-err{margin:-4px 0 0;font-size:13px;font-weight:600;color:#B3261E}.wtq-label input[aria-invalid=true]{border-color:#B3261E}</style>', 1)
     src = src.replace('data-wtq-geo>Use my location</button>', f'data-wtq-geo>{pin}<span>Use my location</span></button>')
     src = src.replace('btn.textContent="Finding you…";', 'btn.lastChild.textContent="Finding you…";')
     src = src.replace('btn.textContent="Use my location"; go(2);', 'btn.lastChild.textContent="Use my location"; go(2);')

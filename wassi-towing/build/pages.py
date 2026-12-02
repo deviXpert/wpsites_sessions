@@ -212,13 +212,16 @@ def quick_quote_html(s_):
             opts = ''.join(f'<option>{_html.escape(o)}</option>' for o in ph)
             ctrl = f'<select id="{fid}" data-f="{_html.escape(label)}">{opts}</select>'
         else:
-            ctrl = (f'<span class="wtqq-in"><input id="{fid}" type="text" data-f="{_html.escape(label)}" '
-                    f'placeholder="{_html.escape(ph)}" autocomplete="street-address">'
+            ctrl = (f'<span class="wtqq-in"><input id="{fid}" type="text" maxlength="120" data-f="{_html.escape(label)}" '
+                    + (f'data-required="1" aria-describedby="{fid}-err" ' if i == 0 else '')
+                    + f'placeholder="{_html.escape(ph)}" autocomplete="street-address">'
                     + ('<button type="button" class="wtqq-geo" aria-label="Use my location" title="Use my location">'
                        '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#B84D00" stroke-width="2.2" '
                        'stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 '
                        '5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></button>' if geo else '') + '</span>')
         rows.append(f'<label for="{fid}">{_html.escape(label)}{ctrl}</label>')
+        if i == 0:
+            rows.append(f'<p class="wtqq-err" id="{fid}-err" role="alert" hidden>Add a location (at least 3 characters) or tap the pin to share yours.</p>')
     return f'''<aside class="wtqq" aria-label="{_html.escape(q['title'])}" data-service="{_html.escape(_html.unescape(s_['name']))}" data-price="{_html.escape(s_['qprice'])}" data-eta="{_html.escape(s_['eta'])}">
 <p class="wtqq-title">{_html.escape(q['title'])}</p>
 <div class="wtqq-form">{''.join(rows)}
@@ -683,7 +686,7 @@ def faqs():
                             classes='wt-chip'))
     search = html('<label class="wt-faq-search"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" '
                   'stroke="#5A6577" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/>'
-                  '<path d="M20 20l-4-4"/></svg><input id="wt-faq-search" type="search" aria-label="Search questions" '
+                  '<path d="M20 20l-4-4"/></svg><input id="wt-faq-search" type="search" maxlength="80" aria-label="Search questions" '
                   'placeholder="Search a question, e.g. “how much” or “insurance”"></label>')
     hero = sec(
         heading('CALGARY TOWING FAQS', 'h1', ORANGE, **typo(MONT, 800, 14, 'normal', 0.14)),
@@ -712,3 +715,85 @@ def faqs():
         padding=box(28), padding_mobile=box(24, 20), border_radius=box(22), background_background='classic', background_color=NAVY)
     answers = sec(*groups, empty, callbox, bg=WHITE, pt=56, pb=88, pt_m=40, flex_gap=gap(40), boxed_width=px(852))
     return [hero, answers]
+
+# =============================================================================
+# 404 (Theme Builder > Single 404)
+# =============================================================================
+def not_found():
+    links = []
+    for k in ORDER:
+        s_ = SERVICES[k]
+        links.append(con(
+            icon_tile(s_['icon'], 44, 12, NAVY, ORANGE, 22, 2),
+            span(s_['name'], NAVY, 16, 700, MONT, 1.25),
+            dir='row', flex_align_items='center', flex_gap=gap(12), flex_wrap_mobile='nowrap', padding=box(12),
+            border_radius=box(16), background_background='classic', background_color=WHITE, border_border='solid',
+            border_width=box(1), border_color=LINE, html_tag='a', link={'url': s_['url'], 'is_external': '', 'nofollow': ''},
+            background_hover_background='classic', background_hover_color=ORANGE_TINT, css_classes='wt-card'))
+    grid = con(*links, container_type='grid',
+               grid_columns_grid={'unit': 'custom', 'size': 'repeat(auto-fill, minmax(280px, 1fr))', 'sizes': []},
+               grid_columns_grid_tablet={'unit': 'custom', 'size': 'repeat(2, minmax(0, 1fr))', 'sizes': []},
+               grid_columns_grid_mobile={'unit': 'fr', 'size': 1, 'sizes': []},
+               grid_rows_grid={'unit': 'custom', 'size': 'auto', 'sizes': []},
+               grid_rows_grid_tablet={'unit': 'custom', 'size': 'auto', 'sizes': []},
+               grid_rows_grid_mobile={'unit': 'custom', 'size': 'auto', 'sizes': []}, grid_gaps=gap(12))
+    hero = sec(
+        heading('404', 'div', 'rgba(0,0,0,0)', **typo(MONT, 900, 'clamp(9rem, 22vw, 18rem)', 0.8, -0.04, style='italic'),
+                text_stroke_text_stroke_type='yes', text_stroke_text_stroke=px(3), text_stroke_stroke_color='rgba(255,107,0,0.35)',
+                _position='absolute', _offset_orientation_h='end', _offset_x_end=px(-10), _offset_orientation_v='end',
+                _offset_y_end=px(-30), _element_width='auto', _css_classes='wt-deco', _attributes='aria-hidden|true'),
+        pill(icon('alert', ORANGE, 18, 2.2), heading('Page not found', 'h1', WHITE, **typo(INTER, 700, 14, 'normal', 0.02)),
+             bg=NAVY2, gap_=10),
+        heading("Wrong turn? <span style=\"color:#FF6B00\">Let's get you back on the road.</span>", 'p', WHITE,
+                **typo(MONT, 900, 'clamp(2.4rem, 5vw, 4rem)', 1, style='italic'),
+                _element_width='initial', _element_custom_width=px(820), _element_width_mobile='inherit'),
+        lead("The page you're looking for has moved or doesn't exist. Pick a service below, head home, or call and "
+             "a real person will help.", '#D4DCE7', 19, 1.55, _element_width='initial', _element_custom_width=px(640),
+             _element_width_mobile='inherit'),
+        con(button('Back to home', '/', bg=ORANGE, color=NAVY, weight=800, size=17, height=56, padx=24),
+            button('See all services', '/services/', color=WHITE, weight=700, size=16, height=56, padx=22,
+                   border_w=1.5, border_c='rgba(255,255,255,0.35)', icon_name='arrow', icon_sw=2.4, icon_px=18, icon_end=True),
+            button('Call [PHONE]', PHONE_HREF, color=WHITE, weight=700, size=16, height=56, padx=22,
+                   border_w=1.5, border_c='rgba(255,255,255,0.35)', icon_name='phone', icon_sw=2.4, icon_px=20),
+            dir='row', flex_wrap='wrap', flex_gap=gap(12)),
+        bg=NAVY, pt=96, pb=96, pt_m=56, pb_m=64, flex_gap=gap(22), overflow='hidden')
+    more = sec(con(eyebrow('WHERE TO NEXT'), h2('Popular services'), flex_gap=gap(12)), grid,
+               text('<p>Looking for something else? Read our <a href="/faqs/">towing FAQs</a> or learn <a href="/about/">about Wassi Towing</a>.</p>',
+                    MUTED, link_color=ORANGE_TXT, link_hover_color=NAVY, _css_classes='wt-links', **typo(INTER, 400, 17, 1.6)),
+               bg=BG, flex_gap=gap(24))
+    return [hero, more, band()]
+
+# =============================================================================
+# LEGAL PAGES (sample wording: client to review)
+# =============================================================================
+LEGAL = {
+ 'privacy': ('privacy-policy', 'Privacy Policy', 'How Wassi Towing Ltd. collects, uses and protects your personal information.', [
+   ('Who we are', 'Wassi Towing Ltd. provides towing and roadside assistance in Calgary, Alberta. Our office is at 120 Falshire Close NE, Calgary, AB. Questions about privacy can go to info@wassitowing.ca or (403) 555-0199.'),
+   ('What we collect', 'When you call, text or use our quote tools we may collect your name, phone number, the location of your vehicle, your drop-off address, and details about your vehicle and the problem. If you share your location from your phone, we receive its map coordinates only for that request.'),
+   ('How we use it', 'We use your information to quote, dispatch and complete your job, to send you arrival updates and receipts, and to keep records required for insurance, accounting and the law. We do not sell your personal information.'),
+   ('Who we share it with', 'We share only what is needed: with the driver assigned to your job, your insurer or roadside plan if you ask us to, payment processors, and authorities when the law requires it.'),
+   ('Photos of your vehicle', 'We photograph vehicles at pickup and drop-off to record their condition. These photos are kept with your job record and shared with you on request.'),
+   ('How long we keep it', 'We keep job records for as long as needed for the purposes above and to meet legal and tax requirements, then delete or anonymise them.'),
+   ('Your choices', 'You can ask to see or correct the personal information we hold about you, or ask questions about how it is handled, by contacting us. We follow Alberta’s Personal Information Protection Act (PIPA).'),
+   ('Cookies and analytics', 'Our website uses essential cookies and basic analytics to understand which pages help people most. You can block cookies in your browser settings.'),
+   ('Changes', 'We may update this policy from time to time. The latest version is always on this page.')]),
+ 'terms': ('terms', 'Terms of Service', 'The terms that apply when you use our website or book a service with Wassi Towing Ltd.', [
+   ('Quotes and pricing', 'Every job starts with a quote you approve. The quoted price covers the call-out, hook-up and the distance discussed. If the job changes on site, for example extra winching or a different drop-off, the driver tells you the new price before doing the extra work.'),
+   ('Arrival times', 'Arrival times are estimates based on traffic, weather and demand. We text you if anything changes.'),
+   ('Your vehicle', 'Please remove valuables before towing. We photograph your vehicle at pickup and drop-off to record its condition.'),
+   ('Payment', 'Payment is due when the job is complete unless your insurer or roadside plan has agreed to pay us directly.'),
+   ('Safety', 'If anyone is hurt or in danger, call 911 first. Our drivers may decline or pause work if conditions are unsafe.'),
+   ('Website use', 'Information on this website is general and may change. Prices shown on the website are estimates; your confirmed quote is what applies.'),
+   ('Contact', 'Wassi Towing Ltd., 120 Falshire Close NE, Calgary, AB · (403) 555-0199 · info@wassitowing.ca')]),
+}
+
+def legal_page(key):
+    slug, title, intro, sections = LEGAL[key]
+    hero = sec(heading(title, 'h1', WHITE, **typo(MONT, 900, 'clamp(2.4rem, 5vw, 3.6rem)', 1.05, style='italic')),
+               lead(intro, '#D4DCE7', 18, 1.55), span('Last updated: December 2026', ON_DARK, 14, 600),
+               bg=NAVY, pt=72, pb=56, pt_m=48, pb_m=40, flex_gap=gap(14), boxed_width=px(852))
+    blocks = []
+    for h, t in sections:
+        blocks.append(con(heading(h, 'h2', NAVY, **typo(MONT, 800, 22, 1.25)), lead(t, MUTED, 17, 1.7), flex_gap=gap(8)))
+    body_ = sec(*blocks, bg=WHITE, pt=56, pb=72, flex_gap=gap(28), boxed_width=px(852))
+    return [hero, body_]

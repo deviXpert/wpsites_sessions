@@ -184,3 +184,7 @@ body.elementor-editor-active .elementor-invisible{animation:none}
   .wt-mm .e-n-menu-title-container{justify-content:flex-start!important;flex-grow:1}
   .wt-mm .e-n-menu-content>.e-con{margin:0 8px 8px}
 }
+
+/* Form validation messages */
+.wtqq-err{margin:-6px 0 0;font-size:13px;font-weight:600;color:#B3261E}
+.wtqq input[aria-invalid=true]{border-color:#B3261E}

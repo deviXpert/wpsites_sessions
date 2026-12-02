@@ -120,6 +120,11 @@
         function(){ inp.value=""; inp.focus(); }, {enableHighAccuracy:true,timeout:8000});
     }); });
     card.querySelector(".wtqq-go").addEventListener("click",function(){
+      var req=card.querySelector("[data-required]"), err=card.querySelector(".wtqq-err");
+      if(req && !req.dataset.coords && (req.value||"").trim().length<3){
+        if(err) err.hidden=false; req.setAttribute("aria-invalid","true"); req.focus(); return;
+      }
+      if(err) err.hidden=true; if(req) req.removeAttribute("aria-invalid");
       var parts=[], vals=[], map="";
       card.querySelectorAll("[data-f]").forEach(function(f){ var v=(f.value||"").trim(); if(!v) return;
         if(f.dataset.coords){ map=" https://maps.google.com/?q="+f.dataset.coords; }
@@ -133,6 +138,8 @@
       track("wt_quote_complete",{service:svc,source:"service_page"});
     });
     card.querySelector(".wtqq-back").addEventListener("click",function(){ res.hidden=true; form.hidden=false; });
+    var rq=card.querySelector("[data-required]");
+    if(rq) rq.addEventListener("input",function(){ if(rq.value.trim().length>=3){ rq.removeAttribute("aria-invalid"); var e=card.querySelector(".wtqq-err"); if(e) e.hidden=true; } });
     card.querySelector("[data-wtqq-sms]").addEventListener("click",function(){ track("wt_sms_click",{source:"service_quote"}); });
   });
 })();
