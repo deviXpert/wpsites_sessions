@@ -18,7 +18,7 @@ HF,BF,SF='Sora','DM Sans','Cinzel'
 INK,GOLD,TEXT,BLUE='#0E1420','#C9A24B','#4B5565','#2B5EA7'
 S={
  'system_colors':[C('primary','Ink (Primary)',INK),C('secondary','Gold (Secondary)',GOLD),C('text','Body Text',TEXT),C('accent','Steel Blue (Accent)',BLUE)],
- 'custom_colors':[C('qwink2','Ink Card','#161E2D'),C('qwgoldlt','Gold Light','#E8CC84'),C('qwgolddk','Gold Dark','#A9822F'),C('qwbluedk','Blue Dark','#1C3F74'),
+ 'custom_colors':[C('qwink2','Ink Card','#161E2D'),C('qwgoldlt','Gold Light','#E8CC84'),C('qwgolddk','Gold Dark (text on light, AA)','#86651C'),C('qwbluedk','Blue Dark','#1C3F74'),
                   C('qwcream','Cream BG','#F7F4EC'),C('qwlight','Light BG','#EEF2F7'),C('qwwhite','White','#FFFFFF'),C('qwborder','Border','#E3E6EC'),C('qwmuted','Muted (on dark)','#A9B3C4'),C('qwline','Line (on dark)','#2A3448')],
  'system_typography':[typo('primary','Headings',HF,700,None),typo('secondary','Subheadings',HF,600,20,1.3),typo('text','Body',BF,400,17,1.7),typo('accent','Buttons',HF,600,15,1.2)],
  'custom_typography':[
@@ -36,7 +36,7 @@ S={
  ],
  'default_generic_fonts':'Sans-serif',
  'body_color':TEXT,'body_typography_typography':'custom','body_typography_font_family':BF,'body_typography_font_size':px(17),'body_typography_font_weight':'400','body_typography_line_height':px(1.7,'em'),
- 'link_normal_color':BLUE,'link_hover_color':'#A9822F',
+ 'link_normal_color':BLUE,'link_hover_color':'#86651C',
  **{f'h{i}_color':INK for i in range(1,7)},
  **{k:v for i in range(1,7) for k,v in ((f'h{i}_typography_typography','custom'),(f'h{i}_typography_font_family',HF),(f'h{i}_typography_font_weight','700' if i<3 else '600'))},
  'button_typography_typography':'custom','button_typography_font_family':HF,'button_typography_font_weight':'600','button_typography_font_size':px(15),
@@ -53,6 +53,10 @@ S={
 .qw-hl{color:#A9822F}
 .qw-dark .qw-hl{color:#D9B661}
 .qw-dark .qw-light .qw-hl{color:#A9822F}
+.qw-light .qw-hl{color:#86651C}  /* small headings inside light cards need the darker gold for AA contrast */
+/* 404 page (Theme Builder) – remove Astra's boxed wrapper */
+.error404 .site-content .ast-container{max-width:100%;padding-left:0!important;padding-right:0!important;display:block}
+.error404 #primary{margin:0;padding:0;width:100%}
 .qw-hl-ink{color:#1C3F74}
 /* Hero form card sits above the video */
 .qw-hero .elementor-background-video-container{opacity:.9}

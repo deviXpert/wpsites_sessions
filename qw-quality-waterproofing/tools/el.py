@@ -8,7 +8,14 @@ D = os.path.dirname(os.path.abspath(__file__))
 MEDIA = json.load(open(os.path.join(D, 'media.json')))
 # media.json was recorded on staging; point every URL at the site being built (same uploads, same IDs)
 _STAGING = 'https://meteoric-cornflowerblue-pheasant-37.hostingersite.com'
-for _m in MEDIA.values(): _m['url'] = _m['url'].replace(_STAGING, wp.U)
+for _m in MEDIA.values():
+    _m['url'] = _m['url'].replace(_STAGING, wp.U)
+    if _m.get('ml'): _m['ml'] = _m['ml'].replace(_STAGING, wp.U)
+def img_m(k):
+    """768px rendition of a library image, for mobile backgrounds (falls back to the full image)."""
+    m = MEDIA[k]
+    # no id: with an id Elementor re-resolves to the full-size file and ignores this URL
+    return {'id': '', 'url': m.get('ml') or m['url'], 'source': 'url', 'size': ''} if m.get('ml') else img(k)
 PAGES = json.load(open(os.path.join(D, 'pages.json')))
 U = wp.U
 PHONE, TEL = '(437) 264-2664', 'tel:+14372642664'
@@ -125,7 +132,10 @@ def BTN(text, url, style='gold', icon='fas fa-arrow-right', align=None, size='md
     base.update(s); base.setdefault('g', {}).update(g)
     return W('button', 'Button: ' + text[:30], **base)
 
-def CTA_BTNS(dark=True, align=None, quote_url='#estimate'):
+ESTIMATE = '#estimate'  # set to the Contact page form on pages without an on-page estimate form
+
+def CTA_BTNS(dark=True, align=None, quote_url=None):
+    quote_url = quote_url or ESTIMATE
     mob = dict(align_mobile='justify', _element_width_mobile='inherit', text_padding_mobile=dims(16, 20))
     return C([BTN('Get a Free Estimate', quote_url, 'gold', 'fas fa-clipboard-check', **mob),
               BTN('Call ' + PHONE, TEL, 'ghost' if dark else 'outline', 'fas fa-phone-alt', **mob)], 'Buttons', row=True, flex_wrap='wrap',
@@ -171,7 +181,7 @@ def CARD(children, dark=False, title='Card', pad=34, **s):
     st.update(s)
     return C(children, title, **st)
 
-def IMG(k, h=None, radius=6, size='large', hm=None, **s):
+def IMG(k, h=None, radius=6, size='medium_large', hm=None, **s):  # 768px: section photos never render wider than ~700px
     st = dict(image=img(k), image_size=size, image_border_radius=dims(radius), width=px(100, '%'))
     if h:
         st.update(height=px(h), height_mobile=px(hm or int(h * 0.75)))
@@ -186,8 +196,8 @@ def SERVICE_CARD(k, title, desc, url, label='Learn More', h=440):
              title=title, title_tag='h3', description=desc, button=label, link=link(url), link_click='button',
              alignment='left', vertical_position='bottom', **{'min-height': px(h), 'min-height_mobile': px(int(h*0.8))},
              transformation='zoom-in', effect_duration=900, content_animation='',
-             overlay_color='rgba(14,20,32,0.55)', overlay_color_hover='rgba(14,20,32,0.80)',
-             title_color='#FFFFFF', description_color='#D8DEE8', button_text_color='#0E1420', button_background_color='#C9A24B',
+             overlay_color='rgba(14,20,32,0.70)', overlay_color_hover='rgba(14,20,32,0.85)',
+             title_color='#FFFFFF', description_color='#F1F3F7', button_text_color='#0E1420', button_background_color='#C9A24B',
              button_border_color='#C9A24B', button_border_width=px(1), button_border_radius=px(4), button_hover_background_color='#E8CC84',
              button_hover_text_color='#0E1420', button_hover_border_color='#E8CC84',
              padding=dims(30), button_size='sm',
@@ -197,7 +207,7 @@ def STEPS(steps, dark=True):
     cards = []
     for i, (t, d) in enumerate(steps, 1):
         cards.append(CARD([
-            H(f'{i:02d}', 'div', 'qwstat', 'secondary'),
+            H(f'{i:02d}', 'div', 'qwstat', 'secondary' if dark else 'qwgolddk'),
             H(t, 'h3', 'qwh3', 'qwwhite' if dark else 'primary'),
             T(d, 'qwmuted' if dark else 'text', 'qwsmall'),
         ], dark=dark, title='Step ' + str(i), pad=30))
@@ -225,6 +235,7 @@ def FORM(name='Free Estimate Request', compact=False, service_default=None):
         {'_id': uid(), 'custom_id': 'city', 'field_type': 'select', 'field_label': 'Your City', 'field_options': 'Toronto\nMississauga\nBrampton\nSt. Catharines\nNorth Bay\nOther city', 'width': '50', 'width_mobile': '100'},
         {'_id': uid(), 'custom_id': 'service', 'field_type': 'select', 'field_label': 'Service Needed', 'field_options': opts, 'width': '50', 'width_mobile': '100'},
     ]
+    fields.append({'_id': uid(), 'custom_id': 'website', 'field_type': 'honeypot', 'field_label': 'Leave this empty', 'width': '100'})  # spam trap, hidden from people
     if not compact:
         fields.append({'_id': uid(), 'custom_id': 'message', 'field_type': 'textarea', 'field_label': 'Tell Us About the Problem', 'placeholder': 'Where is the water coming in? When did it start?', 'rows': 3, 'width': '100'})
     return W('form', 'Form: ' + name, form_name=name, form_fields=fields, input_size='md', show_labels='yes', mark_required='yes',

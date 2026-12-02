@@ -91,3 +91,12 @@ python3 yoast.py                                                        # push Y
 ## Business details (Nov 28)
 - Address: 1 Deauville Ln, North York, ON M3C 1Z6, Canada (`ADDRESS`, `ADDRESS_HTML`, `MAPS_URL` in el.py). Shown in footer, "Book Your Free Estimate" sections, Contact page ("Our Office" card + "Visit Our Office" Google map), and LocalBusiness JSON-LD `address`.
 - All Elementor forms email submissions to waterproofingquality@gmail.com (`email_to=EMAIL`), reply-to = the customer's email. Submissions also saved in Elementor → Submissions.
+
+## QA pass (Dec 2) – live site
+- **Links:** `tools/audit_links.py` crawls every page (internal links, #anchors, img alt). All internal links/anchors OK. "Service Areas" menu parent → `/#service-areas` (anchor on the areas section). Estimate buttons on pages without a form (About, Projects) go to `/contact/#estimate` (`el.ESTIMATE`). Facebook/Instagram/Google Maps can't be reached from the build environment – verify by hand.
+- **Alt text:** every image in the media library and on every page has alt text.
+- **Contrast:** `tools/contrast.js <axe.min.js>` (axe-core 4.10, desktop + 390px) → 0 issues. Gold Dark (`qwgolddk`) changed #A9822F → #86651C (AA on white/cream/grey); light-card stat numbers use it; `.qw-light .qw-hl` darker; service photo cards overlay 0.55 → 0.70.
+- **Forms:** Elementor forms: required name/phone/email + browser email validation + server-side tel validation + hidden honeypot field (`website`). Site Reviews: own honeypot + nonce + form signature, approval required. reCAPTCHA v3 not added (needs Google keys).
+- **404:** Theme Builder error-404 template ID 178 (`build.py error404`), condition include/singular/not_found404; kit CSS removes Astra's boxed wrapper on `.error404`.
+- **Speed:** `tools/speed.js` (desktop + throttled Moto G4 4G). After fixes: desktop LCP ~1.0–2.2s, mobile 4G LCP ~1.9–2.7s. Home video re-encoded 3.2 → 1.7 MB (`hero_general_lite`); mobile hero backgrounds use the 768px rendition (`img_m`, passed by URL – with an id Elementor re-resolves to full size); section images use `medium_large`.
+- **Exposure:** readme.html deleted (SG Security), REST user list 403, xmlrpc 403, folders 403. SG Security REST toggles return HTTP 500 – use its admin UI. User 2 author slug → `qw-editor`. User "admin" can't be edited via API (SG blocks the username) – create a new admin account and delete "admin".

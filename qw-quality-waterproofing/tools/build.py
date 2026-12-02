@@ -5,6 +5,7 @@ Usage:  python3 build.py all            build + push everything
 WARNING: pushing overwrites the page's Elementor data. If the user has edited a page in the Elementor editor, fetch and patch instead."""
 import sys, json, os
 from el import *
+import el
 from content import SERVICES, LOCATIONS
 
 MENU_SLUG = 'qw-main-menu'
@@ -40,7 +41,7 @@ def hero(eyebrow, h1, lead, bg=None, video=None, form=True, trust=None, minh=640
         s.update(background_background='video', background_video_link=MEDIA[vkey]['url'], background_play_on_mobile='yes',
                  background_video_fallback=img(bg), background_privacy_mode='')
     else:
-        s.update(background_background='classic', background_image=img(bg), background_position='center center', background_size='cover')
+        s.update(background_background='classic', background_image=img(bg), background_image_mobile=img_m(bg), background_position='center center', background_size='cover')
     inner = C(kids, 'Hero Grid', grid=2 if form else 1, grid_t=1, grid_gaps=gap(56, 36), **({'grid_columns_grid': cols('1.3fr 1fr')} if form else {}), grid_align_items='center')
     return SECTION([inner], 'Hero', bg='none', pad=(120, 90, 64), css_classes='qw-dark qw-hero', **s)
 
@@ -58,7 +59,7 @@ def inspection_card():
               g={'primary_color': col('secondary'), 'secondary_color': col('primary')}),
             H('Not Sure What You Need?', 'h3', 'qwh3', 'primary'),
             T('Every home is different. Book a free inspection and we’ll find the source of the water and recommend the right fix – honestly.', 'text', 'qwsmall'),
-            BTN('Book Free Inspection', '#estimate', 'gold', 'fas fa-arrow-right', size='sm'),
+            BTN('Book Free Inspection', page_url('contact') + '#estimate', 'gold', 'fas fa-arrow-right', size='sm'),
         ], title='Inspection Card', border_width=dims(4, 1, 1, 1), border_color='#C9A24B', flex_justify_content='flex-end', min_height=px(440), min_height_mobile=px(0))
 
 def services_grid(dark=False, intro=True, exclude=None, bg='cream'):
@@ -81,8 +82,8 @@ def process(steps=None, title='How We Waterproof <span class="qw-hl">Your Baseme
 def why_us(img1='ext_worker_dig', img2='int_dmx_wall', bg='white'):
     left = C([
         C([IMG(img1, h=480, hm=300), IMG(img2, h=480, hm=300)], 'Image Pair', grid=2, grid_t=2, grid_m=2, grid_gaps=gap(16)),
-        C([CARD([H('10+', 'div', 'qwstat', 'secondary'), T('Years of residential & commercial construction experience', 'text', 'qwsmall')], pad=24, title='Stat 1'),
-           CARD([H('5', 'div', 'qwstat', 'secondary'), T('Service regions: Toronto & GTA, Mississauga, Brampton, St. Catharines, North Bay', 'text', 'qwsmall')], pad=24, title='Stat 2')],
+        C([CARD([H('10+', 'div', 'qwstat', 'qwgolddk'), T('Years of residential & commercial construction experience', 'text', 'qwsmall')], pad=24, title='Stat 1'),
+           CARD([H('5', 'div', 'qwstat', 'qwgolddk'), T('Service regions: Toronto & GTA, Mississauga, Brampton, St. Catharines, North Bay', 'text', 'qwsmall')], pad=24, title='Stat 2')],
           'Stats', grid=2, grid_t=2, grid_m=2, grid_gaps=gap(16)),
     ], 'Why Media', flex_gap=gap(16))
     right = C(HEAD('Why Quality Waterproofing', 'Done Right the First Time. <span class="qw-hl">Built to Stay Dry.</span>') + [
@@ -105,7 +106,7 @@ def areas_section(city_focus=None, dark=False):
                              '_box_shadow_box_shadow_type': 'yes', '_box_shadow_box_shadow': shadow(18, 40, 'rgba(14,20,32,0.07)')})))
     head = HEAD('Service Areas', 'Serving the GTA, <span class="qw-hl">Niagara & North Bay</span>',
                 'Basement waterproofing, sump pumps, crack repair and interlocking for homeowners across Toronto, Mississauga, Brampton, St. Catharines, North Bay and surrounding communities.', align='center')
-    return SECTION(head + [C(cards, 'Areas Grid', grid=5, grid_t=3, grid_gaps=gap(20), _margin=dims(24, 0, 0, 0))], 'Service Areas', bg='cream', flex_gap=gap(20))
+    return SECTION(head + [C(cards, 'Areas Grid', grid=5, grid_t=3, grid_gaps=gap(20), _margin=dims(24, 0, 0, 0))], 'Service Areas', bg='cream', flex_gap=gap(20), _element_id='service-areas')
 
 def faq_section(items, title='Frequently Asked <span class="qw-hl">Questions</span>', side_img=None):
     """Centered single-column FAQ: heading, 960px accordion, then a 'still have questions' help strip."""
@@ -238,7 +239,7 @@ def home():
     return [
         hero('Toronto · Mississauga · Brampton · St. Catharines · North Bay', 'Basement Waterproofing & Foundation Repair in the <span class="qw-hl">GTA & North Bay</span>',
              'Wet basement? Leaking foundation crack? Quality Waterproofing keeps homes across Toronto, the GTA, St. Catharines and North Bay dry with exterior and interior waterproofing, underpinning, sump pumps, crack repair and expert interlocking.',
-             bg='ext_long_trench', video='hero_general', minh=720),
+             bg='ext_long_trench', video='hero_general_lite', minh=720),
         trust_strip(),
         services_grid(),
         split('Wet Basement? We Have <span class="qw-hl">the Solutions</span>',
@@ -322,6 +323,7 @@ def location_page(slug):
 
 def about():
     seed('about')
+    el.ESTIMATE = page_url('contact') + '#estimate'
     values = SECTION(HEAD('Our Values', 'What Every Customer <span class="qw-hl">Can Expect</span>', align='center')
                      + [C([IBOX('fas fa-search', 'Honest Diagnosis', 'We find the real cause of the water and recommend the right fix – not the most expensive one.', view='stacked'),
                            IBOX('fas fa-gem', 'Quality Workmanship', 'Careful excavation, proper materials and attention to detail on every job, big or small.', view='stacked'),
@@ -342,6 +344,7 @@ def about():
 
 def projects():
     seed('projects')
+    el.ESTIMATE = page_url('contact') + '#estimate'
     def g(t, keys): return {'_id': uid(), 'gallery_title': t, 'multiple_gallery': [img(k) for k in keys]}
     gal = W('gallery', 'Project Gallery', gallery_type='multiple', galleries=[
         g('Exterior Waterproofing', SERVICES['exterior-waterproofing']['gallery'] + ['ext_worker_dig', 'ext_brick_coat', 'ext_parging', 'ext_blueskin', 'ext_crew_trench', 'ext_live2']),
@@ -406,6 +409,29 @@ def reviews():
     write = SECTION([C([left, form], 'Write Grid', grid=2, grid_t=1, grid_gaps=gap(56, 36))], 'Write a Review', bg='cream')
     return [h, listing, write, cta_band()]
 
+def error404():
+    seed('error404')
+    links = ILIST([(SERVICES[s]['name'], 'fas fa-chevron-right', page_url(s)) for s in SVC_ORDER], color='primary', size=11, gapv=10)
+    areas = ILIST([('Waterproofing ' + LOCATIONS[s]['label'], 'fas fa-chevron-right', page_url(s)) for s in LOC_ORDER], color='primary', size=11, gapv=10)
+    top = SECTION([C([
+        EYE('Error 404', color='qwgoldlt', align='center'),
+        H('This Page Has <span class="qw-hl">Sprung a Leak</span>', 'h1', 'qwh1', 'qwwhite', align='center'),
+        T('The page you’re looking for has moved or no longer exists. Let’s get you back on dry ground.', 'qwmuted', 'qwlead', align='center',
+          _element_width='initial', _element_custom_width=px(640), _element_custom_width_tablet=px(100, '%')),
+        C([BTN('Back to Home', U + '/', 'gold', 'fas fa-home', align_mobile='justify', _element_width_mobile='inherit'),
+           BTN('Call ' + PHONE, TEL, 'ghost', 'fas fa-phone-alt', align_mobile='justify', _element_width_mobile='inherit')],
+          'Buttons', row=True, flex_wrap='wrap', flex_gap=gap(14), flex_direction_mobile='row', flex_justify_content='center'),
+    ], '404 Copy', flex_align_items='center', flex_gap=gap(18))], '404 Hero', bg='none', pad=(130, 100, 80), css_classes='qw-dark qw-hero',
+        background_background='classic', background_image=img('ext_m6'), background_position='center center', background_size='cover',
+        background_overlay_background='classic', background_overlay_color='#0E1420', background_overlay_opacity=px(0.86))
+    help_ = SECTION(HEAD('Popular Pages', 'Where Would You <span class="qw-hl">Like to Go?</span>', align='center')
+                    + [C([CARD([H('Our Services', 'h2', 'qwh3'), links], title='Services Card', pad=30),
+                          CARD([H('Service Areas', 'h2', 'qwh3'), areas], title='Areas Card', pad=30),
+                          CARD([H('Get a Free Estimate', 'h2', 'qwh3'), T('Wet basement or leaking crack? Tell us about it and we’ll book a free on-site inspection.', 'text', 'qwsmall'),
+                                BTN('Contact Us', page_url('contact'), 'gold', 'fas fa-clipboard-check', size='sm')], title='Contact Card', pad=30)],
+                         '404 Grid', grid=3, grid_t=1, grid_gaps=gap(24), _margin=dims(24, 0, 0, 0))], '404 Help', bg='cream')
+    return [top, help_]
+
 def contact():
     seed('contact')
     cards = [CARD([IBOX('fas fa-phone-alt', 'Call Us', f'<a href="{TEL}">{PHONE}</a>', view='stacked', align='left')], title='Phone Card', pad=28),
@@ -432,6 +458,7 @@ SEO_TITLES = {'home': 'Home', 'services': 'Waterproofing Services', 'about-us': 
 PAGE_SETTINGS = {'hide_title': 'yes'}
 
 def build(name):
+    el.ESTIMATE = '#estimate'
     if name == 'header': return header()
     if name == 'footer': return footer()
     if name == 'home': return home()
@@ -439,12 +466,13 @@ def build(name):
     if name == 'about-us': return about()
     if name == 'projects': return projects()
     if name == 'contact': return contact()
+    if name == 'error404': return error404()
     if name == 'reviews': return reviews()
     if name in SERVICES: return service_page(name)
     if name in LOCATIONS: return location_page(name)
     raise SystemExit('unknown part ' + name)
 
-ALL = ['header', 'footer', 'home', 'services', 'about-us', 'projects', 'contact', 'reviews'] + SVC_ORDER + LOC_ORDER
+ALL = ['header', 'footer', 'error404', 'home', 'services', 'about-us', 'projects', 'contact', 'reviews'] + SVC_ORDER + LOC_ORDER
 if __name__ == '__main__':
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     dry = '--dry' in sys.argv
@@ -455,8 +483,8 @@ if __name__ == '__main__':
         data = build(n)
         json.dump(data, open(os.path.join(D, 'out', n + '.json'), 'w'))
         if dry: print(n, 'built', len(json.dumps(data)) // 1024, 'KB'); continue
-        if n in ('header', 'footer'):
-            put(TPL[n], data, 'elementor_library', extra={'_ttype': n, 'status': 'publish'})
+        if n in ('header', 'footer', 'error404'):
+            put(TPL[n], data, 'elementor_library', extra={'_ttype': 'error-404' if n == 'error404' else n, 'status': 'publish'}, settings={'hide_title': 'yes'} if n == 'error404' else None)
         else:
             # keep the page's current status (pages are drafts until the client approves; only Home is public)
             extra = {'status': wp.req(f'wp/v2/pages/{PAGES[n]}?_fields=status')['status'], 'template': 'elementor_header_footer'}
