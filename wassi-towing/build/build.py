@@ -24,6 +24,88 @@ def span(label, color, size, weight=400, family=INTER, lh='normal', **s):
 # =============================================================================
 # HEADER (Theme Builder > Header)
 # =============================================================================
+def mega_menu():
+    """Elementor Pro Menu (mega-menu): Home, Services (mega panel), About, FAQs.
+    Desktop: hover opens the Services panel. Tablet/mobile (<1025px): hamburger with stacked content."""
+    from services_data import SERVICES, ORDER
+    def svc_link(k):
+        s = SERVICES[k]
+        return con(
+            con(icon(s['icon'], ORANGE, 22, 2), width=px(44), width_mobile=px(40), min_height=px(44), min_height_mobile=px(40),
+                border_radius=box(12), background_background='classic', background_color=NAVY,
+                flex_justify_content='center', flex_align_items='center', _flex_size='none'),
+            con(span(s['name'], NAVY, 15, 700, MONT, 1.25), span(s['card'], MUTED, 13, 400, lh=1.4, hide_mobile='hidden-mobile'),
+                flex_gap=gap(3), width=px('auto'), width_mobile=px('auto'), _flex_size='custom', _flex_grow=1, _flex_shrink=1),
+            dir='row', flex_align_items='center', flex_gap=gap(12), flex_wrap_mobile='nowrap', padding=box(10),
+            padding_mobile=box(8, 6), border_radius=box(14), html_tag='a',
+            link={'url': s['url'], 'is_external': '', 'nofollow': ''},
+            background_hover_background='classic', background_hover_color=ORANGE_TINT, css_classes='wt-mm-link')
+    grid = con(*[svc_link(k) for k in ORDER], container_type='grid',
+               grid_columns_grid={'unit': 'custom', 'size': 'repeat(3, minmax(0, 1fr))', 'sizes': []},
+               grid_columns_grid_tablet={'unit': 'custom', 'size': 'repeat(2, minmax(0, 1fr))', 'sizes': []},
+               grid_columns_grid_mobile={'unit': 'fr', 'size': 1, 'sizes': []},
+               grid_rows_grid={'unit': 'custom', 'size': 'auto', 'sizes': []},
+               grid_rows_grid_tablet={'unit': 'custom', 'size': 'auto', 'sizes': []},
+               grid_rows_grid_mobile={'unit': 'custom', 'size': 'auto', 'sizes': []},
+               grid_gaps=gap(6, 10))
+    left = con(span('OUR SERVICES', ORANGE_TXT, 12, 800, MONT, typography_letter_spacing=px(0.14, 'em'),
+                    _padding=box(0, 10)), grid,
+               flex_gap=gap(10), width=px(760), _flex_size='custom', _flex_grow=1, _flex_shrink=1)
+    cta = con(span('Stuck right now?', WHITE, 22, 900, MONT, 1.15, typography_font_style='italic'),
+              span('A real person answers and stays with you until help arrives.', ON_DARK, 14, 400, lh=1.5),
+              button('Call [PHONE]', PHONE_HREF, bg=ORANGE, color=NAVY, weight=800, size=15, height=48, padx=20,
+                     icon_name='phone', icon_sw=2.4, icon_px=20),
+              button('All services', '/services/', color=WHITE, weight=700, size=14, height=44, padx=18,
+                     border_w=1.5, border_c='rgba(255,255,255,0.35)', icon_name='arrow', icon_sw=2.4, icon_px=18,
+                     icon_end=True),
+              flex_gap=gap(12), padding=box(26), padding_mobile=box(20), border_radius=box(18),
+              background_background='classic', background_color=NAVY, width=px(280), _flex_size='custom',
+              _flex_grow=0, _flex_shrink=0, width_mobile=px('100%'), flex_justify_content='center')
+    panel = con(left, cta, dir='row', flex_wrap='wrap', flex_gap=gap(24), flex_gap_mobile=gap(14),
+                padding=box(24), padding_mobile=box(12, 0, 16, 0),
+                width=px('min(1392px, calc(100vw - 48px))'), width_tablet=px('100%'), width_mobile=px('100%'),
+                background_background='classic', background_color=WHITE, border_radius=box(20),
+                border_radius_tablet=box(14),
+                **shadow(0, 30, 60, -24, 'rgba(11,20,36,0.45)'), css_classes='wt-mm-panel')
+    items = [('Home', '/', False), ('Services', '/services/', True), ('About', '/about/', False), ('FAQs', '/faqs/', False)]
+    rep = [{'_id': uid(), 'item_title': t, 'item_link': {'url': u, 'is_external': '', 'nofollow': '', 'custom_attributes': ''},
+            'item_dropdown_content': 'yes' if dd else 'no', 'item_icon': {'value': '', 'library': ''},
+            'item_icon_active': {'value': '', 'library': ''}, 'element_id': ''} for t, u, dd in items]
+    kids = [panel if dd else con() for _, _, dd in items]
+    w = widget('mega-menu', menu_name='Main', menu_items=rep, item_layout='horizontal', item_position_horizontal='center',
+               content_width='full_width', open_on='hover', open_animation='fadeIn', breakpoint_selector='tablet',
+               menu_item_icon=icon_value('chevron', 2.4), menu_item_icon_active=icon_value('chevron-up', 2.4),
+               menu_toggle_icon_normal={'value': '', 'library': ''}, menu_toggle_icon_active={'value': '', 'library': ''},
+               toggle_align='flex-end',
+               **typo(INTER, 500, 15, 'normal', prefix='menu_item_title_typography'),
+               menu_item_title_text_color_normal=ON_DARK, menu_item_title_text_color_hover=WHITE,
+               menu_item_title_text_color_active=WHITE,
+               menu_item_title_space_between=px(28), menu_item_title_space_between_tablet=px(0),
+               menu_item_title_padding=box(8, 2), menu_item_title_padding_tablet=box(16, 20),
+               menu_item_title_distance_from_content=px(18), menu_item_title_distance_from_content_tablet=px(0),
+               style_dropdown_indicator_size=px(14), style_dropdown_indicator_space=px(6),
+               menu_dropdown_indicator_color_normal=ON_DARK, menu_dropdown_indicator_color_hover=WHITE,
+               menu_dropdown_indicator_color_active=ORANGE,
+               style_menu_toggle_icon_size=px(26), menu_toggle_icon_color_normal=WHITE, menu_toggle_icon_color_hover=WHITE,
+               menu_toggle_icon_color_active=WHITE,
+               menu_toggle_icon_background_color_normal_background='classic',
+               menu_toggle_icon_background_color_normal_color='rgba(255,255,255,0.08)',
+               menu_toggle_icon_background_color_active_background='classic',
+               menu_toggle_icon_background_color_active_color=NAVY2,
+               menu_toggle_icon_border_radius=box(12), menu_toggle_icon__padding=box(10),
+               menu_toggle_icon_distance_from_dropdown=px(12),
+               content_padding=box(0),
+               dropdown_menu_item_text_color_normal=WHITE, dropdown_menu_item_text_color_active=ORANGE,
+               dropdown_menu_item_background_color_normal_background='classic',
+               dropdown_menu_item_background_color_normal_color=NAVY,
+               dropdown_menu_item_background_color_active_background='classic',
+               dropdown_menu_item_background_color_active_color=NAVY2,
+               menu_dropdown_box_border_radius=box(18), menu_dropdown_box_shadow_box_shadow_type='yes',
+               menu_dropdown_box_shadow_box_shadow={'horizontal': 0, 'vertical': 24, 'blur': 48, 'spread': -20, 'color': 'rgba(0,0,0,0.5)'},
+               _css_classes='wt-mm', _flex_size='custom', _flex_grow=1, _flex_shrink=1)
+    w['elements'] = kids
+    return w
+
 def header():
     strip = section(
         con(
@@ -39,24 +121,7 @@ def header():
         flex_align_items='center', flex_gap=gap(10), flex_wrap_mobile='nowrap', flex_gap_mobile=gap(10, 12),
         padding_mobile=box(8, 16))
 
-    nav = widget('nav-menu',
-        menu='primary', layout='horizontal', align_items='center', pointer='underline', animation_line='none',
-        dropdown='mobile', toggle='burger', full_width='stretch', text_align='aside',
-        _css_classes='wt-nav',
-        **typo(INTER, 500, 15, 1.2, prefix='menu_typography'),
-        color_menu_item=ON_DARK, color_menu_item_hover=WHITE, color_menu_item_active=WHITE,
-        pointer_color_menu_item_hover=ORANGE, pointer_color_menu_item_active=ORANGE,
-        pointer_width=px(2), padding_horizontal_menu_item=px(2), padding_vertical_menu_item=px(8),
-        menu_space_between=px(28),
-        color_dropdown_item=ON_DARK, background_color_dropdown_item=NAVY,
-        color_dropdown_item_hover=WHITE, background_color_dropdown_item_hover=NAVY2,
-        color_dropdown_item_active=WHITE, background_color_dropdown_item_active=NAVY2,
-        **typo(INTER, 600, 17, 1.2, prefix='dropdown_typography'),
-        padding_horizontal_dropdown_item=px(20), padding_vertical_dropdown_item=px(16),
-        dropdown_top_distance=px(16),
-        toggle_color=WHITE, toggle_background_color='rgba(0,0,0,0)', toggle_size=px(28),
-        toggle_border_width=px(0), toggle_border_radius=px(10),
-        _flex_size='none')
+    nav = mega_menu()
 
     actions = con(
         button('Get my quote', '/#quote', color=WHITE, weight=700, size=15, height=48, padx=22,
@@ -129,7 +194,7 @@ def stranded():
                    border_w=1.5, border_c='#3A4A66', attrs='data-wt-stranded|close'),
             dir='row', flex_justify_content='space-between', flex_align_items='center', flex_gap=gap(16)),
         h2("You're not alone.<br><span style=\"color:#FF6B00\">Let's get you safe first.</span>", WHITE,
-           size='clamp(2.2rem, 5vw, 3.6rem)', lh=1.02, ls=0),
+           tag='p', size='clamp(2.2rem, 5vw, 3.6rem)', lh=1.02, ls=0),
         con(
             big('Call a driver now', PHONE_HREF, ORANGE, NAVY, 900, 26, 92, 'phone', 30),
             big('Text my exact location', SMS_HREF, WHITE, NAVY, 800, 22, 80, 'pin', 28,
@@ -224,6 +289,7 @@ def quote_widget():
     pin = ('<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#101D32" '
            'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 '
            '14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>')
+    src = src.replace('<h2 class="wtq-title">Your price in 3 taps</h2>', '<p class="wtq-title">Your price in 3 taps</p>')
     src = src.replace('data-wtq-geo>Use my location</button>', f'data-wtq-geo>{pin}<span>Use my location</span></button>')
     src = src.replace('btn.textContent="Finding you…";', 'btn.lastChild.textContent="Finding you…";')
     src = src.replace('btn.textContent="Use my location"; go(2);', 'btn.lastChild.textContent="Use my location"; go(2);')

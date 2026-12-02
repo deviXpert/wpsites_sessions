@@ -26,5 +26,7 @@
  "bolt": "<path d=\"M13 2L4 14h7l-1 8 9-12h-7z\"></path>",
  "clock": "<circle cx=\"12\" cy=\"12\" r=\"9\"></circle><path d=\"M12 7v5l3 2\"></path>",
  "plus": "<path d=\"M12 5v14M5 12h14\"></path>",
- "minus": "<path d=\"M5 12h14\"></path>"
+ "minus": "<path d=\"M5 12h14\"></path>",
+ "chevron": "<path d=\"M6 9l6 6 6-6\"></path>",
+ "chevron-up": "<path d=\"M6 15l6-6 6 6\"></path>"
 }

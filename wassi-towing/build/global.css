@@ -165,3 +165,22 @@ body.wt-no-scroll{overflow:hidden}
 .elementor-invisible{animation:wt-reveal 0s linear 3s forwards}
 @keyframes wt-reveal{to{visibility:visible}}
 body.elementor-editor-active .elementor-invisible{animation:none}
+
+/* =================== Mega menu =================== */
+.wt-mm .e-n-menu-title.wt-current .e-n-menu-title-text{color:#fff;font-weight:700}
+@media (min-width:1025px){
+  .wt-mm .e-n-menu-title.wt-current>.e-n-menu-title-container{box-shadow:inset 0 -2px 0 #FF6B00}
+  .wt-mm-panel{border-top:4px solid #FF6B00!important;margin-inline:auto!important}
+  .wt-mm .e-n-menu-content{background:transparent!important;box-shadow:none!important}
+}
+.wt-mm-link{transition:background-color .2s}
+.wt-mm-link:focus-visible{outline:2px solid #FF6B00;outline-offset:2px}
+@media (max-width:1024px){
+  .wt-mm .e-n-menu-wrapper{background:#101D32;border-radius:18px;overflow:hidden;box-shadow:0 24px 48px -20px rgba(0,0,0,.5)}
+  .wt-mm .e-n-menu-heading{gap:0!important}
+  .wt-mm .e-n-menu-title{border-bottom:1px solid #1A2B47}
+  .wt-mm .e-n-menu-title .e-n-menu-title-text{font-size:17px;font-weight:600}
+  .wt-mm .e-n-menu-title{justify-content:flex-start!important}
+  .wt-mm .e-n-menu-title-container{justify-content:flex-start!important;flex-grow:1}
+  .wt-mm .e-n-menu-content>.e-con{margin:0 8px 8px}
+}

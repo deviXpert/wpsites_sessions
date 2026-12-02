@@ -136,3 +136,13 @@
     card.querySelector("[data-wtqq-sms]").addEventListener("click",function(){ track("wt_sms_click",{source:"service_quote"}); });
   });
 })();
+
+/* Mega menu: mark the current page's item */
+(function(){
+  var cur=location.pathname.replace(/\/+$/,'/')||'/';
+  document.querySelectorAll(".wt-mm .e-n-menu-title").forEach(function(t){
+    var a=t.querySelector("a[href]"); if(!a) return;
+    var p=new URL(a.href, location.href).pathname;
+    if(p==="/" ? cur==="/" : cur.indexOf(p)===0) t.classList.add("wt-current");
+  });
+})();
