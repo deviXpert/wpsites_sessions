@@ -288,6 +288,49 @@ def apply_seo():
             'rank_math_focus_keyword': m['focus_keyword']}})
         print(k, pid, 'ok' if r else r)
 
+def apply_yoast(only=None):
+    """Save Yoast title / meta description / focus keyphrase the way the block editor does
+    (meta-box-loader post of the metabox form). Content and Elementor data are untouched."""
+    import re, urllib.parse
+    meta = json.load(open(os.path.join(HERE, 'seo_meta.json')))
+    def get(url):
+        for i in range(8):
+            try:
+                with OPENER.open(urllib.request.Request(url), timeout=120) as r: t = r.read().decode()
+                if 'One moment' not in t and 'being verified' not in t and 'metabox-base-form' in t: return t
+            except Exception as e: pass
+            time.sleep(15 + 5 * i)
+        raise RuntimeError('could not load ' + url)
+    for k, m in meta.items():
+        if only and k not in only: continue
+        pid = STATE.get('home') if k == 'home' else STATE.get('page_' + k)
+        h = get(f'{BASE}/wp-admin/post.php?post={pid}&action=edit')
+        form = re.search(r'<form[^>]*metabox-base-form[^>]*>(.*?)</form>', h, re.S).group(1)
+        fields = {}
+        for inp in re.findall(r'<input[^>]*>', form):
+            n = re.search(r'name=["\']([^"\']+)', inp); v = re.search(r'value=["\']([^"\']*)', inp)
+            if n: fields[n.group(1)] = (v.group(1) if v else '').replace('&#038;', '&')
+        for inp in re.findall(r'<input[^>]*name="(?:yoast_wpseo_[^"]+|yoast_free_metabox_nonce)"[^>]*>', h):
+            n = re.search(r'name="([^"]+)"', inp).group(1); v = re.search(r'value="([^"]*)"', inp)
+            fields[n] = v.group(1) if v else ''
+        fields.update({'yoast_wpseo_title': m['title'], 'yoast_wpseo_metadesc': m['description'],
+                       'yoast_wpseo_focuskw': m['focus_keyword'].split(',')[0]})
+        mbl = re.search(r'meta-box-loader-nonce[\\"\s:=]+([a-f0-9]{10})', h).group(1)
+        url = f'{BASE}/wp-admin/post.php?post={pid}&action=edit&meta-box-loader=1&meta-box-loader-nonce={mbl}&_locale=user'
+        body = urllib.parse.urlencode(fields).encode()
+        for i in range(6):
+            try:
+                with OPENER.open(urllib.request.Request(url, data=body, method='POST',
+                        headers={'Content-Type': 'application/x-www-form-urlencoded'}), timeout=120) as r:
+                    code = r.status; break
+            except urllib.error.HTTPError as e:
+                code = e.code
+                if e.code < 500: break
+            except Exception: code = None
+            time.sleep(15)
+        print(f'{k:9s} page {pid}: HTTP {code}  title={m["title"][:50]!r}')
+        time.sleep(3)
+
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'check'
-    {'check': check, 'media': media, 'kit': kit, 'all': deploy_all, 'pages': deploy_pages, 'seo': apply_seo}[cmd]()
+    {'check': check, 'media': media, 'kit': kit, 'all': deploy_all, 'pages': deploy_pages, 'seo': apply_seo, 'yoast': apply_yoast}[cmd]()
