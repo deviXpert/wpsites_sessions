@@ -117,6 +117,7 @@ SERVICES = {
           ('Can you help with a blowout on the highway?', 'Yes. Pull as far off the road as you safely can, put your hazards on, and call us.')],
     related=['roadside', 'flatbed', 'battery'],
     cta='Get my tire quote', alt='Wassi technician changing a flat tire on a Calgary roadside',
+    photo='svc-tire.webp', photo_alt='SUV loaded on a flatbed tow truck on a sunny day',
     quote=dict(title='Tire quote in 30 seconds', fields=[
         ('text', 'Where are you?', 'Use my location or type an address', True),
         ('select', 'Do you have a usable spare?', ['Yes', 'No', 'Not sure'], False),
@@ -151,6 +152,7 @@ SERVICES = {
           ('Can you deliver to a parkade?', 'Yes, if the vehicle is reachable. Tell us the level and stall.')],
     related=['battery', 'roadside', 'flatbed'],
     cta='Bring me fuel', alt='Wassi technician delivering fuel to a stranded car in Calgary',
+    photo='svc-fuel.webp', photo_alt='Dark SUV secured on a flatbed tow truck',
     quote=dict(title='Fuel quote in 30 seconds', fields=[
         ('text', 'Where are you?', 'Use my location or type an address', True),
         ('select', 'Fuel type', ['Regular', 'Premium', 'Diesel'], False),
@@ -182,6 +184,7 @@ SERVICES = {
           ('Do you sell batteries?', 'If your battery needs replacing, we can tow you to a nearby shop on the same call.')],  # SAMPLE
     related=['fuel', 'roadside', 'flatbed'],
     cta='Boost my car', alt='Wassi technician boosting a car battery on a winter morning in Calgary',
+    photo='svc-exotic.webp', photo_alt='White SUV secured on a flatbed tow truck',
     quote=dict(title='Boost quote in 30 seconds', fields=[
         ('text', 'Where are you?', 'Use my location or type an address', True),
         ('select', 'Where is the car parked?', ['Driveway or street', 'Parking lot', 'Underground parkade', 'Roadside'], False),
@@ -286,6 +289,7 @@ SERVICES = {
           ('Can I book a move in advance?', 'Yes, for storage, shop visits or purchases.')],
     related=['hauling', 'exotic', 'flatbed'],
     cta='Get my bike moved', alt='Motorcycle secured on a Wassi flat deck tow truck in Calgary',
+    photo='svc-moto.webp', photo_alt='Silver sedan strapped onto a flatbed tow truck',
     quote=dict(title='Bike quote in 30 seconds', fields=[
         ('text', 'Pick-up location', 'Use my location or type an address', True),
         ('text', 'Drop-off', 'Shop, home, storage or event', False),

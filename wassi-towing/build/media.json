@@ -254,5 +254,25 @@
  "svc-exotic2.webp": {
   "id": 127,
   "url": "https://wassitowing.ca/wp-content/uploads/2026/12/wassi-exotic2.webp"
+ },
+ "svc-tire.webp": {
+  "id": 128,
+  "url": "https://wassitowing.ca/wp-content/uploads/2026/12/wassi-tire.webp"
+ },
+ "svc-fuel.webp": {
+  "id": 129,
+  "url": "https://wassitowing.ca/wp-content/uploads/2026/12/wassi-fuel.webp"
+ },
+ "svc-moto.webp": {
+  "id": 130,
+  "url": "https://wassitowing.ca/wp-content/uploads/2026/12/wassi-moto.webp"
+ },
+ "about-fleet.webp": {
+  "id": 131,
+  "url": "https://wassitowing.ca/wp-content/uploads/2026/12/wassi-about-fleet.webp"
+ },
+ "about-story.webp": {
+  "id": 132,
+  "url": "https://wassitowing.ca/wp-content/uploads/2026/12/wassi-about-story.webp"
  }
 }

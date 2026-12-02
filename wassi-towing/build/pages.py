@@ -571,7 +571,7 @@ def about():
             lead('Being new means we built everything around what drivers actually want: a real person on the phone, a '
                  'price before the truck moves, and a live link showing exactly where help is.', MUTED, 18, 1.65),
             flex_gap=gap(18), width=px(440), _flex_size='custom', _flex_grow=1, _flex_shrink=1, animation='fadeInUp'),
-        con(photo_placeholder('Photo: founder with the first Wassi truck [add real photo]'),
+        con(image('about-story.webp', width=px(100, '%'), image_border_radius=box(24), _css_classes='wt-about-photo'),
             width=px(440), _flex_size='custom', _flex_grow=1, _flex_shrink=1, animation='fadeInUp', animation_delay=150),
         bg=WHITE, dir='row', flex_wrap='wrap', flex_gap=gap(48), flex_gap_mobile=gap(32), flex_align_items='center')
 
@@ -636,7 +636,7 @@ def about():
     fleet = sec(
         con(eyebrow('OUR FLEET &amp; GEAR'), h2('The right truck for every job'), sheet,
             flex_gap=gap(20), width=px(440), _flex_size='custom', _flex_grow=1, _flex_shrink=1, animation='fadeInUp'),
-        con(photo_placeholder('Photo: Wassi flatbed in Calgary [add real photo]', 260),
+        con(image('about-fleet.webp', width=px(100, '%'), image_border_radius=box(24), _css_classes='wt-about-photo'),
             con(eyebrow('OUR DRIVERS'), h3('Trained, licensed and on your side'),
                 body("Every Wassi driver is licensed, background-checked and trained in safe roadside work. They'll "   # SAMPLE certification
                      "introduce themselves, explain what they're doing and keep you updated.", MUTED, 16, 1.6),
