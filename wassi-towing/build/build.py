@@ -231,7 +231,7 @@ def business_schema():
                        'containedInPlace': {'@type': 'AdministrativeArea', 'name': 'Alberta'}},
         'openingHoursSpecification': [{'@type': 'OpeningHoursSpecification',
             'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
-            'opens': '00:00', 'closes': '23:59'}],
+            'opens': '09:00', 'closes': '23:00'}],
         'hasOfferCatalog': {'@type': 'OfferCatalog', 'name': 'Towing & roadside services', 'itemListElement': [
             {'@type': 'Offer', 'itemOffered': {'@type': 'Service', 'name': _h.unescape(SERVICES[k]['h1']),
                                                'url': 'https://wassitowing.ca' + SERVICES[k]['url']}} for k in ORDER]},
@@ -266,7 +266,7 @@ def footer():
         col('Company', [('Home', '/'), ('About', '/about/'), ('FAQs', '/faqs/'), ('Services', '/services/')]),
         col('Contact', [('Call [PHONE]', PHONE_HREF), ('Text [SMS NUMBER]', SMS_HREF), ('[EMAIL]', 'mailto:[EMAIL]'),
                         ('120 Falshire Close NE, Calgary, AB', 'https://maps.google.com/?q=120+Falshire+Close+NE+Calgary+AB'),
-                        'Hours: [24/7, confirm]', 'All of Calgary: NW, NE, SW, SE']),
+                        'Hours: 9am–11pm daily', 'All of Calgary: NW, NE, SW, SE']),
         dir='row', flex_wrap='wrap', flex_justify_content='space-between', flex_gap=gap(40),
         flex_gap_mobile=gap(32))
     bottom = con(
@@ -520,7 +520,7 @@ def home(inline_band=False):
             background_background='classic', background_color=BG, **tile),
         con(con(icon('user', ORANGE_TXT, 34, 2),
                 heading('Real people answer', 'h3', NAVY, **typo(MONT, 800, 21, 'normal')),
-                body('A dispatcher, not a phone menu, [24/7, confirm].', MUTED, 16, 1.55),
+                body('A dispatcher, not a phone menu, 9am–11pm daily.', MUTED, 16, 1.55),
                 flex_gap=gap(8), width=px(420), _flex_size='custom', _flex_grow=0, _flex_shrink=1),
             heading('[PHONE]', 'span', NAVY, link=PHONE_HREF,
                     **typo(MONT, 900, 30, 'normal', style='italic')),

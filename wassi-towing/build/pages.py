@@ -658,7 +658,7 @@ FAQ_GROUPS = [
         ('Do you charge more at night or on holidays?', 'No. Whatever the time, the quote you approve is the price you pay.')]),  # SAMPLE
     ('Arrival and timing', [
         ('How fast can a tow truck get to me in Calgary?', 'Most Calgary calls are reached in 25–45 minutes. Your quote shows an estimated arrival, and we text you a live tracking link once the truck is on its way.'),  # SAMPLE
-        ('Are you open 24/7?', 'Yes, every day including holidays.'),  # SAMPLE
+        ('What are your hours?', "We're open every day from 9am to 11pm."),
         ('Do you cover my part of Calgary?', 'Yes. We cover every quadrant of Calgary: NW, NE, SW and SE, plus Downtown and the Beltline.'),
         ('Can I book a tow in advance?', 'Yes. For hauling, prestige vehicles or planned moves, book a pickup for a set date and time.')]),
     ('Your vehicle', [
