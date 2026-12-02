@@ -2,7 +2,7 @@ from lib import *
 from p_home import route_map
 
 def fc(icon, title, text, n=None, cls=''):
-    return C([RAW(f'<span><i class="fas fa-{icon}"></i></span>', 'j-ico'), RAW(f'<span>{n}</span>', 'j-fc-n') if n else None, H(title, 'h3', 'j-h3'), T(text if text.startswith('<') else f'<p>{text}</p>')], f'j-fc j-col rv {cls}')
+    return C([RAW(f'<span><i class="fas fa-{icon}"></i></span>', 'j-ico'), RAW(f'<span aria-hidden="true" data-n="{n}"></span>', 'j-fc-n') if n else None, H(title, 'h3', 'j-h3'), T(text if text.startswith('<') else f'<p>{text}</p>')], f'j-fc j-col rv {cls}')
 def ib(title, html, variant='', icon=None):
     return C([RAW(f'<span><i class="fas fa-{icon}"></i></span>', 'j-ico') if icon else None, H(title, 'h3', 'j-h3'), T(html)], f'j-ib j-col rv {variant}')
 def info(*blocks): return C(list(blocks), 'j-info')

@@ -196,7 +196,7 @@ def related(slugs, title='Related ' + hl('Services')):
             cards += f'<a class="j-rc rv" href="{surl(s)}"><img src="{iu(im, "med")}" alt="{esc(ia(im))}" loading="lazy" width="225" height="300"><span><b>{t}</b><small>Learn more</small></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>'
     for k, t, d in [('areas', 'Service Areas', 'Calgary &amp; Alberta')]:
         if k in slugs:
-            cards += f'<a class="j-rc rv" href="{PAGES[k]}"><img src="{iu("downtown" if k == "areas" else "logo_truck", "med")}" alt="" loading="lazy" width="225" height="300"><span><b>{t}</b><small>{d}</small></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>'
+            cards += f'<a class="j-rc rv" href="{PAGES[k]}"><img src="{iu("downtown" if k == "areas" else "logo_truck", "med")}" alt="{esc(ia("downtown" if k == "areas" else "logo_truck"))}" loading="lazy" width="225" height="300"><span><b>{t}</b><small>{d}</small></span><i class="fas fa-arrow-right" aria-hidden="true"></i></a>'
     return sec([head('Keep exploring', title), RAW(f'<div class="j-rel">{cards}</div>')], 'j-paper j-sec-tight')
 
 def gallery(keys=None, cls='j-dark j-grain', title='On The Job ' + hl('Across Calgary')):

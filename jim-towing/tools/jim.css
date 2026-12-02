@@ -886,3 +886,15 @@ body{padding-bottom:0}
 .j-hero .j-lead{max-width:680px!important}
 .j-card-form .elementor-form-fields-wrapper>.elementor-field-group{width:100%!important;max-width:100%!important;flex-basis:100%!important}
 }
+
+/* ===== colour contrast (WCAG AA 4.5:1) ===== */
+:root{--j-mute:#5F6574}
+.j-paper .j-eyebrow p,.j-white .j-eyebrow p,.j-post-nav .post-navigation__prev--label,.j-post-nav .post-navigation__next--label{color:#C01D14!important}
+.j-cta .j-t,.j-cta .j-t p,.j-quad-cta p,.j-sc-cta .j-sc-t,.j-sc-cta .j-sc-t p{color:#fff!important}
+.j-credit{color:#9AA1B0}
+.j-db-cols span{color:#8C93A4!important}
+.j-fc-n span:before{content:attr(data-n)}
+.j-root .j-sc.j-sc-cta .j-t,.j-root .j-sc.j-sc-cta .j-t p,.j-ib.red .j-t,.j-ib.red .j-t p{color:#fff!important}
+.j-nav .elementor-nav-menu--main .elementor-item:hover,.j-nav .elementor-nav-menu--main .elementor-item.elementor-item-active,.j-nav .elementor-nav-menu--dropdown a:hover,.j-nav .elementor-nav-menu--dropdown a.elementor-item-active{color:#B81B12!important}
+.j-sb-n span{color:#C01D14}
+.j-sb{opacity:1!important}.j-sb:not(.on){box-shadow:none}
