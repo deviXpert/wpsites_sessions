@@ -123,11 +123,11 @@ def services_hub():
     def tab(label, f, active=False):
         return button(label, '#', bg=NAVY if active else WHITE, color=WHITE if active else NAVY, font=INTER,
                       weight=700, size=15, height=46, padx=20, radius=999, border_w=1.5,
-                      border_c=NAVY if active else '#D5DBE3', attrs=f'data-wt-filter|{f}\nrole|tab',
+                      border_c=NAVY if active else '#D5DBE3', attrs=f'data-wt-filter|{f}',
                       classes='wt-ftab')
     tabs = con(tab('All services', 'all', True), tab('Emergencies', 'emergency'), tab('Towing', 'towing'),
                tab('Quick fixes', 'quick'), tab('Planned moves', 'planned'),
-               dir='row', flex_wrap='wrap', flex_gap=gap(10), _attributes='role|tablist\naria-label|Filter services')
+               dir='row', flex_wrap='wrap', flex_gap=gap(10), _attributes='role|group\naria-label|Filter services')
 
     f = S['flatbed']
     featured = con(
@@ -327,7 +327,7 @@ def mid_lockout(s_):
     steps = []
     for i, (ic, t, d) in enumerate(l['steps']):
         steps.append(con(
-            con(span(f'0{i+1}', ORANGE, 34, 900, MONT, 1, typography_font_style='italic'), icon(ic, NAVY, 26, 2.2),
+            con(span(f'0{i+1}', ORANGE_TXT, 34, 900, MONT, 1, typography_font_style='italic'), icon(ic, NAVY, 26, 2.2),
                 dir='row', flex_justify_content='space-between', flex_align_items='center', flex_wrap_mobile='nowrap'),
             h3(t, size=19), body(d, MUTED, 15, 1.55),
             flex_gap=gap(10), padding=box(22), border_radius=box(18), background_background='classic',
@@ -433,7 +433,7 @@ def mid_booking(s_):
     steps = []
     for i, (ic, t, d) in enumerate(b['steps']):
         steps.append(con(
-            con(span(f'0{i+1}', ORANGE, 40, 900, MONT, 1, typography_font_style='italic'),
+            con(span(f'0{i+1}', ORANGE_TXT, 40, 900, MONT, 1, typography_font_style='italic'),
                 icon_tile(ic, 48, 14, NAVY, ORANGE, 24, 2.2),
                 dir='row', flex_justify_content='space-between', flex_align_items='center', flex_wrap_mobile='nowrap'),
             h3(t, size=20), body(d, MUTED, 16, 1.55),

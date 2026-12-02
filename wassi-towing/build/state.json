@@ -15,5 +15,8 @@
  "page_moto": 100,
  "page_exotic": 101,
  "page_about": 22,
- "page_faqs": 103
+ "page_faqs": 103,
+ "page_privacy": 117,
+ "page_terms": 118,
+ "notfound": 119
 }

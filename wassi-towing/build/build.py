@@ -416,7 +416,7 @@ def home(inline_band=False):
         heading('CALGARY', 'div', '#F1F3F6', **typo(MONT, 900, 220, 1, -0.03, style='italic', size_m=150),
                 _position='absolute', _offset_orientation_h='start', _offset_x=px(-20),
                 _offset_orientation_v='end', _offset_y_end=px(-40), _z_index=0, _element_width='auto',
-                _css_classes='wt-nowrap wt-deco'),
+                _css_classes='wt-nowrap wt-deco', _attributes='aria-hidden|true'),
         con(eyebrow('TOWING IN CALGARY'),
             heading('Every quadrant.<br>One call.', 'p', NAVY,
                     **typo(MONT, 900, 'clamp(2rem, 3.6vw, 3rem)', 1.05, style='italic'),
@@ -446,7 +446,7 @@ def home(inline_band=False):
                         ('03', 'map', 'Track your driver', "A live link shows the truck on the map and your driver's name."),
                         ('04', 'check', 'Back on the road', 'Fixed on the spot, or delivered wherever you choose.')]:
         steps.append(con(
-            con(con(span(n, ORANGE, 34, 900, MONT, 1, typography_font_style='italic'),
+            con(con(span(n, ORANGE_TXT, 34, 900, MONT, 1, typography_font_style='italic'),
                     icon(ic, NAVY, 28, 2.2),
                     dir='row', flex_justify_content='space-between', flex_align_items='center'),
                 heading(t, 'h3', NAVY, **typo(MONT, 800, 19, 'normal')),

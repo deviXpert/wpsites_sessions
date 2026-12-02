@@ -184,7 +184,8 @@ def button(label, url, *, bg=None, color=NAVY, font=MONT, weight=800, size=15, h
     bw = border_w or 0
     pady = round((height - content_h) / 2, 2)   # design min-height is content-box: border adds on top
     d = {'text': label,
-         'link': {'url': url, 'is_external': '', 'nofollow': '', 'custom_attributes': attrs or ''},
+         # Elementor splits link custom attributes on commas ("key|value, key|value")
+         'link': {'url': url, 'is_external': '', 'nofollow': '', 'custom_attributes': (attrs or '').replace('\n', ', ')},
          'button_text_color': color, 'hover_color': color,
          'border_radius': box(radius), 'text_padding': box(pady, padx, pady, padx)}
     d.update(typo(font, weight, size, lh, lh_unit='px'))

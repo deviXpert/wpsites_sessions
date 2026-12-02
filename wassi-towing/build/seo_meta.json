@@ -76,5 +76,19 @@
   "title": "Calgary Towing FAQs: Cost, Arrival & Insurance | Wassi",
   "description": "How much does a tow cost in Calgary? How fast can you get here? Answers to common towing and roadside questions from Wassi Towing Ltd.",
   "focus_keyword": "towing cost Calgary,how much is a tow in Calgary,towing questions"
+ },
+ "privacy": {
+  "slug": "/privacy-policy/",
+  "title": "Privacy Policy | Wassi Towing Ltd.",
+  "description": "How Wassi Towing Ltd. collects, uses and protects your personal information when you call, text or use our towing quote tools in Calgary.",
+  "focus_keyword": "Wassi Towing privacy policy",
+  "noindex": true
+ },
+ "terms": {
+  "slug": "/terms/",
+  "title": "Terms of Service | Wassi Towing Ltd.",
+  "description": "The terms that apply when you book towing or roadside assistance with Wassi Towing Ltd. in Calgary: quotes, arrival times, payment and safety.",
+  "focus_keyword": "Wassi Towing terms",
+  "noindex": true
  }
 }

@@ -218,6 +218,21 @@ def deploy_all():
     print('home page', hid)
     clear_cache()
 
+def purge_litespeed():
+    """LiteSpeed Cache 'Purge All' (the toolbox button's own link and nonce)."""
+    import re
+    for i in range(5):
+        try:
+            with OPENER.open(urllib.request.Request(f'{BASE}/wp-admin/admin.php?page=litespeed-toolbox'), timeout=90) as r: t = r.read().decode()
+            m = re.search(r'(https?://[^"\'\s<>]*LSCWP_CTRL=purge[^"\'\s<>]*litespeed_type=purge_all)(?![_a-z])', t)
+            if m:
+                with OPENER.open(urllib.request.Request(m.group(1).replace('&#038;', '&').replace('&amp;', '&')), timeout=90) as r2: r2.read()
+                print('litespeed cache purged'); return True
+        except Exception:
+            pass
+        time.sleep(15)
+    print('litespeed purge link not found'); return False
+
 def clear_cache():
     for i in range(5):
         time.sleep(2)
@@ -228,7 +243,7 @@ def clear_cache():
             with OPENER.open(r, timeout=60) as resp:
                 body = resp.read().decode()
                 if 'One moment' not in body:
-                    print('elementor cache cleared'); return
+                    print('elementor cache cleared'); purge_litespeed(); return
         except urllib.error.HTTPError as e:
             if 'Imunify' not in e.read().decode():
                 raise
@@ -315,6 +330,8 @@ def apply_yoast(only=None):
             fields[n] = v.group(1) if v else ''
         fields.update({'yoast_wpseo_title': m['title'], 'yoast_wpseo_metadesc': m['description'],
                        'yoast_wpseo_focuskw': m['focus_keyword'].split(',')[0]})
+        if m.get('noindex'):
+            fields['yoast_wpseo_meta-robots-noindex'] = '1'
         mbl = re.search(r'meta-box-loader-nonce[\\"\s:=]+([a-f0-9]{10})', h).group(1)
         url = f'{BASE}/wp-admin/post.php?post={pid}&action=edit&meta-box-loader=1&meta-box-loader-nonce={mbl}&_locale=user'
         body = urllib.parse.urlencode(fields).encode()
