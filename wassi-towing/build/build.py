@@ -12,6 +12,7 @@ HANDOFF = os.path.join(HERE, '..', 'handoff', 'Wassi_Towing_Website_Handoff')
 
 def pill(*children, bg, pad=(8, 14), gap_=8, radius=999, **s):
     s.setdefault('_flex_align_self', 'flex-start')
+    s.setdefault('flex_wrap_mobile', 'nowrap')
     return con(*children, dir='row', flex_align_items='center', flex_gap=gap(gap_),
                padding=box(pad[0], pad[1]), border_radius=box(radius), width=px('auto'),
                width_mobile=px('auto'), background_background='classic', background_color=bg, **s)
