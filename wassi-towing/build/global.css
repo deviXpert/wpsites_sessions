@@ -14,6 +14,9 @@
 .wt-dark .wt-eyebrow{color:var(--wt-orange)}
 .wt-hazard{height:14px;background:var(--wt-hazard)}
 
+/* Never allow sideways panning on phones (decorative elements bleed by design) */
+html,body{overflow-x:clip}
+
 /* ---- Wassi helpers (classes set on Elementor elements under Advanced > CSS Classes) ---- */
 .wt-hazard{background:var(--wt-hazard)}
 .wt-road-dash{background:var(--wt-road-dash);opacity:.85}
@@ -95,3 +98,67 @@ body.wt-no-scroll{overflow:hidden}
 /* Astra scroll-to-top button in brand colours */
 #ast-scroll-top{background-color:#101D32!important;color:#FF6B00!important;border-radius:12px}
 #ast-scroll-top:hover{background-color:#FF6B00!important;color:#101D32!important}
+
+/* =================== Services hub =================== */
+.wt-o12{opacity:.12}
+.wt-card{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s}
+.wt-card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -24px rgba(16,29,50,.45);border-color:#C9D0DA}
+.wt-card:hover .wt-cta-sm .elementor-widget-icon{transform:translateX(4px)}
+.wt-cta-sm .elementor-widget-icon,.wt-featured .wt-cta .elementor-widget-icon{transition:transform .25s}
+.wt-featured:hover .wt-cta .elementor-widget-icon{transform:translateX(4px)}
+.wt-featured{grid-column:1/-1}
+.wt-tile{transition:background-color .2s,transform .2s}.wt-tile:hover{transform:translateY(-2px)}
+[data-wt-cats][hidden],[data-wt-faq-group][hidden],.e-n-accordion-item[hidden],#wt-faq-empty[hidden]{display:none!important}
+.wt-ftab .elementor-button{background:#fff!important;color:#101D32!important;border-color:#D5DBE3!important}
+.wt-ftab .elementor-button[aria-pressed=true]{background:#101D32!important;color:#fff!important;border-color:#101D32!important}
+.wt-ftab .elementor-button:focus-visible,.wt-chip .elementor-button:focus-visible{outline:2px solid #FF6B00;outline-offset:2px}
+
+/* =================== Service pages =================== */
+.wt-crumbs p span{color:#101D32;font-weight:600}
+.wt-crumbs a{text-decoration:underline;text-underline-offset:2px}
+.wt-vs{box-shadow:0 0 0 8px #F5F6F8}
+.wt-photo{background:repeating-linear-gradient(135deg,#F1F3F6 0 14px,#E9ECF1 14px 28px)}
+@media (max-width:767px){.wt-step-arrow .elementor-icon{transform:rotate(90deg)}}
+.elementor.elementor .e-con>.elementor-widget.wt-qq-col,.elementor.elementor .e-con>.e-con-inner>.elementor-widget.wt-qq-col{max-width:420px}
+.wtqq{--n:#101D32;--o:#FF6B00;--m:#5A6577;--l:#E2E6EC;background:#fff;border:2px solid var(--n);border-radius:24px;padding:26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);font-family:Inter,sans-serif;color:var(--n);display:flex;flex-direction:column;gap:14px;box-sizing:border-box;width:100%}
+.wtqq-title{margin:0;font:italic 900 22px/1.2 Montserrat,sans-serif;color:var(--n)}
+.wtqq-form,.wtqq-result{display:flex;flex-direction:column;gap:14px}
+.wtqq [hidden]{display:none!important}
+.wtqq label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--m)}
+.wtqq input,.wtqq select{width:100%;box-sizing:border-box;min-height:50px;padding:0 14px;border-radius:12px;border:1.5px solid var(--l);font:16px Inter,sans-serif;color:var(--n);background:#fff}
+.wtqq input:focus,.wtqq select:focus{outline:2px solid var(--o);outline-offset:1px;border-color:var(--o)}
+.wtqq-in{position:relative;display:block}.wtqq-in input{padding-right:48px}
+.wtqq-geo{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;border-radius:10px;background:#FFF1E6;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.wtqq-go{min-height:54px;border:0;border-radius:14px;background:var(--o);color:var(--n);font:800 16px Montserrat,sans-serif;cursor:pointer}
+.wtqq-go:hover{background:#ff7f22}
+.wtqq-note{font-size:13px;color:var(--m);text-align:center}
+.wtqq-sum{margin:0;font-size:14px;color:var(--m)}
+.wtqq-box{background:var(--n);border-radius:16px;padding:18px;display:grid;grid-template-columns:1fr 1fr;gap:12px;color:#fff}
+.wtqq-box span{display:block;font-size:12px;font-weight:600;letter-spacing:.08em;color:#AFC0D6}
+.wtqq-box strong{font:900 20px Montserrat,sans-serif}.wtqq-box div:first-child strong{color:var(--o)}
+.wtqq-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wtqq-btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;font:800 15px Montserrat,sans-serif;text-decoration:none}
+.wtqq-call{background:var(--o);color:var(--n)!important}.wtqq-sms{border:1.5px solid var(--n);color:var(--n)!important}
+.wtqq-back{align-self:flex-start;min-height:44px;border:0;background:none;color:var(--m);font:600 14px Inter,sans-serif;cursor:pointer;padding:0}
+@media (max-width:767px){.wtqq{padding:22px;border-radius:20px}}
+
+/* =================== FAQs =================== */
+.wt-faq-search{position:relative;display:block}
+.wt-faq-search svg{position:absolute;left:18px;top:50%;transform:translateY(-50%)}
+.wt-faq-search input{width:100%;box-sizing:border-box;min-height:62px;padding:0 18px 0 54px;border-radius:16px;border:0;font:17px Inter,sans-serif;color:#101D32;background:#fff}
+.wt-faq-search input:focus{outline:3px solid #FF6B00;outline-offset:2px}
+.wt-chip .elementor-button{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.35)!important}
+.wt-chip .elementor-button[aria-pressed=true]{background:#FF6B00!important;color:#101D32!important;border-color:#FF6B00!important}
+.wt-faq .e-n-accordion-item-title{min-height:68px;box-sizing:border-box}
+.wt-faq .e-n-accordion-item-title-icon{width:36px;height:36px;border-radius:10px;background:#EEF1F5;display:inline-flex!important;align-items:center;justify-content:center;flex-shrink:0;transition:background-color .2s}
+.wt-faq .e-n-accordion-item[open]>.e-n-accordion-item-title .e-n-accordion-item-title-icon{background:#FF6B00}
+.wt-faq .e-n-accordion-item-title-icon svg{width:16px;height:16px}
+
+/* =================== About =================== */
+.wt-leader{border-bottom:2px dotted #C9D0DA;transform:translateY(-6px);min-width:24px}
+@media (max-width:767px){.wt-leader{display:none}.wt-spec .elementor-heading-title{text-align:left}}
+
+/* Safety net: if Elementor's script can't load, entrance-animated content still appears */
+.elementor-invisible{animation:wt-reveal 0s linear 3s forwards}
+@keyframes wt-reveal{to{visibility:visible}}
+body.elementor-editor-active .elementor-invisible{animation:none}

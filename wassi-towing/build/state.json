@@ -3,5 +3,17 @@
  "header": 59,
  "footer": 60,
  "home": 19,
- "snippet": 61
+ "snippet": 61,
+ "page_services": 92,
+ "page_flatbed": 93,
+ "page_roadside": 94,
+ "page_tire": 95,
+ "page_fuel": 96,
+ "page_battery": 97,
+ "page_winch": 98,
+ "page_hauling": 99,
+ "page_moto": 100,
+ "page_exotic": 101,
+ "page_about": 22,
+ "page_faqs": 103
 }

@@ -72,3 +72,67 @@
   }
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
 })();
+
+/* Services hub filter (interactions/services-filter.js) */
+(function(){
+  var tabs=document.querySelectorAll("[data-wt-filter]"), cards=document.querySelectorAll("[data-wt-cats]");
+  if(!tabs.length) return;
+  function apply(f){
+    tabs.forEach(function(t){ t.setAttribute("aria-pressed", String(t.dataset.wtFilter===f)); });
+    cards.forEach(function(c){ c.hidden = !(f==="all" || (" "+c.dataset.wtCats+" ").indexOf(" "+f+" ")>-1); });
+  }
+  tabs.forEach(function(t){ t.addEventListener("click",function(e){ e.preventDefault(); apply(t.dataset.wtFilter); }); });
+  apply("all");
+})();
+
+/* FAQ search + category chips (interactions/faq-search.js), for Elementor's Nested Accordion */
+(function(){
+  var input=document.getElementById("wt-faq-search"); if(!input) return;
+  var chips=document.querySelectorAll("[data-wt-faq-cat]"), groups=document.querySelectorAll("[data-wt-faq-group]"), empty=document.getElementById("wt-faq-empty");
+  var cat="All";
+  function items(g){ return g.querySelectorAll(".e-n-accordion-item, details"); }
+  function apply(){
+    var q=input.value.trim().toLowerCase(), any=false;
+    groups.forEach(function(g){
+      var shown=0, catOk = cat==="All" || g.dataset.wtFaqGroup===cat;
+      items(g).forEach(function(it){
+        var ok = catOk && (!q || it.textContent.toLowerCase().indexOf(q)>-1);
+        it.hidden=!ok; if(ok){ shown++; if(q.length>1) it.setAttribute("open",""); }
+      });
+      g.hidden = shown===0; if(shown) any=true;
+    });
+    if(empty) empty.hidden=any;
+  }
+  input.addEventListener("input",apply);
+  chips.forEach(function(c){ c.addEventListener("click",function(e){ e.preventDefault(); cat=c.dataset.wtFaqCat;
+    chips.forEach(function(x){ x.setAttribute("aria-pressed", String(x===c)); }); apply(); }); });
+})();
+
+/* Service-page quick quote cards (.wtqq) */
+(function(){
+  function track(e,p){ (window.dataLayer=window.dataLayer||[]).push(Object.assign({event:e},p||{})); }
+  document.querySelectorAll(".wtqq").forEach(function(card){
+    var form=card.querySelector(".wtqq-form"), res=card.querySelector(".wtqq-result"), svc=card.dataset.service;
+    card.querySelectorAll(".wtqq-geo").forEach(function(b){ b.addEventListener("click",function(){
+      var inp=b.parentNode.querySelector("input"); if(!navigator.geolocation){ inp.focus(); return; }
+      inp.value="Finding you…";
+      navigator.geolocation.getCurrentPosition(function(p){ inp.value="My current location"; inp.dataset.coords=p.coords.latitude.toFixed(5)+","+p.coords.longitude.toFixed(5); },
+        function(){ inp.value=""; inp.focus(); }, {enableHighAccuracy:true,timeout:8000});
+    }); });
+    card.querySelector(".wtqq-go").addEventListener("click",function(){
+      var parts=[], vals=[], map="";
+      card.querySelectorAll("[data-f]").forEach(function(f){ var v=(f.value||"").trim(); if(!v) return;
+        if(f.dataset.coords){ map=" https://maps.google.com/?q="+f.dataset.coords; }
+        parts.push(f.dataset.f+": "+v); vals.push(v); });
+      card.querySelector("[data-wtqq-sum]").textContent=[svc].concat(vals).join(" · ");
+      card.querySelector("[data-wtqq-price]").textContent=card.dataset.price;
+      card.querySelector("[data-wtqq-eta]").textContent=card.dataset.eta;
+      var sms=card.querySelector("[data-wtqq-sms]"), base=sms.getAttribute("href").split("?")[0];
+      sms.href=base+"?&body="+encodeURIComponent("Hi Wassi, I need "+svc+". "+parts.join(". ")+"."+map);
+      form.hidden=true; res.hidden=false; res.querySelector("a").focus();
+      track("wt_quote_complete",{service:svc,source:"service_page"});
+    });
+    card.querySelector(".wtqq-back").addEventListener("click",function(){ res.hidden=true; form.hidden=false; });
+    card.querySelector("[data-wtqq-sms]").addEventListener("click",function(){ track("wt_sms_click",{source:"service_quote"}); });
+  });
+})();

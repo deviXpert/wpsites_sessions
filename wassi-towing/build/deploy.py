@@ -104,6 +104,30 @@ def media():
         json.dump(M, open(mfile, 'w'), indent=1)
     return M
 
+def upload_svgs(paths):
+    """Upload SVGs through Elementor's one-time media upload (core WP REST blocks SVG)."""
+    mfile = os.path.join(HERE, 'media.json')
+    M = json.load(open(mfile)) if os.path.exists(mfile) else {}
+    todo = [p for p in paths if os.path.basename(p) not in M]
+    if not todo:
+        return M
+    ups = []
+    for i in range(0, len(todo), 10):
+        tok = req('POST', 'wp-abilities/v1/abilities/elementor/request-media-upload/run',
+                  {'input': {'consent': True, 'count': len(todo[i:i + 10])}})
+        ups += tok['uploads']
+    for p, up in zip(todo, ups):
+        n = os.path.basename(p)
+        r = req('POST', up['upload_url'], raw=open(p, 'rb').read(),
+                headers={'Content-Type': 'image/svg+xml', up['token_header']: up['upload_token'],
+                         'X-Elementor-Mcp-Upload-Filename': 'wt-' + n if not n.startswith('Wassi') else n,
+                         'X-Elementor-Mcp-Upload-Alt': ''})
+        aid = r.get('attachment_id') or r.get('id')
+        M[n] = {'id': aid, 'url': r.get('url') or r.get('source_url')}
+        print('uploaded', n, aid)
+        json.dump(M, open(mfile, 'w'), indent=1)
+    return M
+
 # ---------------------------------------------------------------- kit / global settings
 def kit():
     kid = find_kit()
@@ -212,6 +236,48 @@ def clear_cache():
             pass
         time.sleep(15)
 
+def upsert_page(key, slug, title, content, parent=0, page_id=None):
+    b = load_build()
+    data = b.apply_samples(content)
+    data = json.loads(json.dumps(data).replace('{{CALLBAND_ID}}', str(STATE['callband'])))
+    body = {'title': title, 'slug': slug, 'status': 'publish', 'parent': parent, 'template': 'elementor_header_footer',
+            'meta': {'_elementor_edit_mode': 'builder', '_elementor_template_type': 'wp-page',
+                     '_elementor_data': json.dumps(data),
+                     '_elementor_page_settings': {'hide_title': 'yes', 'template': 'elementor_header_footer'},
+                     # Astra: full-width, no sidebar, no title/featured image (matches Home)
+                     'site-sidebar-layout': 'no-sidebar', 'ast-site-content-layout': 'full-width-container',
+                     'site-post-title': 'disabled', 'ast-featured-img': 'disabled'}}
+    pid = page_id or STATE.get('page_' + key)
+    if not pid:
+        found = req('GET', f'wp/v2/pages?slug={slug}&status=publish,draft&context=edit' + (f'&parent={parent}' if parent else ''))
+        pid = found[0]['id'] if found else None
+    r = req('POST', f'wp/v2/pages/{pid}' if pid else 'wp/v2/pages', body)
+    STATE['page_' + key] = r['id']; save_state()
+    print(f"{title:45s} -> {r['id']}  {r['link']}")
+    return r['id']
+
+def deploy_pages(only=None):
+    load_build()
+    import pages, importlib
+    importlib.reload(pages)
+    want = lambda k: (only is None) or (k in only)
+    if want('services') or not STATE.get('page_services'):
+        upsert_page('services', 'services', 'Services', pages.services_hub())
+    parent = STATE['page_services']
+    for k in pages.ORDER:
+        if want(k):
+            s_ = pages.SERVICES[k]
+            upsert_page(k, s_['slug'], _strip(s_['name']), pages.service_page(k), parent=parent)
+    if want('about'):
+        upsert_page('about', 'about', 'About', pages.about(), page_id=STATE.get('page_about') or 22)
+    if want('faqs'):
+        upsert_page('faqs', 'faqs', 'FAQs', pages.faqs())
+    clear_cache()
+
+def _strip(s):
+    import html
+    return html.unescape(s)
+
 if __name__ == '__main__':
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'check'
-    {'check': check, 'media': media, 'kit': kit, 'all': deploy_all}[cmd]()
+    {'check': check, 'media': media, 'kit': kit, 'all': deploy_all, 'pages': deploy_pages}[cmd]()

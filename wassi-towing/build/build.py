@@ -177,6 +177,7 @@ def footer():
                          ('Motorcycle Transport', S['moto']), ('Prestige &amp; Low-Clearance Towing', S['exotic'])]),
         col('Company', [('Home', '/'), ('About', '/about/'), ('FAQs', '/faqs/'), ('Services', '/services/')]),
         col('Contact', [('Call [PHONE]', PHONE_HREF), ('Text [SMS NUMBER]', SMS_HREF), ('[EMAIL]', 'mailto:[EMAIL]'),
+                        ('120 Falshire Close NE, Calgary, AB', 'https://maps.google.com/?q=120+Falshire+Close+NE+Calgary+AB'),
                         'Hours: [24/7, confirm]', 'All of Calgary: NW, NE, SW, SE']),
         dir='row', flex_wrap='wrap', flex_justify_content='space-between', flex_gap=gap(40),
         flex_gap_mobile=gap(32))
@@ -239,8 +240,7 @@ def home(inline_band=False):
                    attrs='data-wt-stranded|open'),
             dir='row', flex_wrap='wrap', flex_gap=gap(12)),
         trust,
-        flex_gap=gap(24), width=px(480), _flex_size='custom', _flex_grow=1, _flex_shrink=1,
-        animation='fadeInUp', animation_duration='normal')
+        flex_gap=gap(24), width=px(480), _flex_size='custom', _flex_grow=1, _flex_shrink=1)
     hero = section(
         image('hero-road.svg', width=px(640), opacity=px(0.16), _position='absolute',
               _offset_orientation_h='end', _offset_x_end=px(-40), _offset_orientation_v='end',
@@ -248,7 +248,7 @@ def home(inline_band=False):
               _css_classes='wt-deco'),
         hero_left,
         html(quote_widget(), _element_id='', _css_classes='wt-quote-col',
-             _animation='fadeInUp', _animation_delay=200, **flex_item(380, 1, 1)),
+             **flex_item(380, 1, 1)),
         bg=NAVY, pt=72, pb=80, pt_m=40, pb_m=56, dir='row', flex_wrap='wrap', flex_align_items='center',
         flex_gap=gap(48), flex_gap_mobile=gap(36), overflow='hidden')
 
@@ -297,7 +297,7 @@ def home(inline_band=False):
         background_background='classic', background_color=INK, border_radius=box(28),
         padding=box(36, 32, 20, 32), padding_mobile=box(28, 18, 12, 18),
         **shadow(0, 30, 60, -30, 'rgba(11,20,36,0.6)'))
-    dispatch = section(board, bg=BG, pt_m=56, pb_m=56)
+    dispatch = section(board, bg=BG, pt_m=56, pb_m=56, _element_id='finder')
 
     # ---------------- 3. INTRO / SEO COPY ----------------
     links = [('flatbed towing', 'flatbed'), ('roadside assistance and car lockouts', 'roadside'),
