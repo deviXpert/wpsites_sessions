@@ -215,6 +215,7 @@ SERVICES = {
           ('Should I keep trying to drive out?', 'No. Spinning the wheels digs you in deeper and can damage the transmission.')],
     related=['flatbed', 'roadside', 'tire'],
     cta='Pull me out', alt='Wassi tow truck winching a car out of a snowbank in Calgary',
+    photo='svc-winch.webp', photo_alt='Damaged red SUV strapped onto a flatbed after a collision',
     quote=dict(title='Recovery quote in 30 seconds', fields=[
         ('text', 'Where are you?', 'Use my location or type an address', True),
         ('select', 'Stuck in', ['Snow or ice', 'Mud', 'Ditch or embankment', 'Gravel or soft shoulder'], False),
@@ -317,6 +318,7 @@ SERVICES = {
           ("Can you tow an EV that won't power on?", 'Yes. We use skates or a winch to load it without turning the wheels.')],
     related=['flatbed', 'moto', 'hauling'],
     cta='Book prestige transport', alt='Low-clearance sports car loaded on a Wassi flat deck in Calgary',
+    photo='svc-exotic.webp', photo_alt='White luxury SUV secured on a flatbed tow truck',
     quote=dict(title='Prestige quote in 30 seconds', fields=[
         ('text', 'Pick-up location', 'Garage, dealer or address', True),
         ('text', 'Drop-off', 'Dealer, detailer, show or storage', False),

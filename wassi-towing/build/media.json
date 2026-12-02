@@ -234,5 +234,13 @@
  "svc-flatbed.webp": {
   "id": 122,
   "url": "https://wassitowing.ca/wp-content/uploads/2026/12/wassi-flatbed-tow.webp"
+ },
+ "svc-exotic.webp": {
+  "id": 123,
+  "url": "https://wassitowing.ca/wp-content/uploads/2026/12/wassi-exotic.webp"
+ },
+ "svc-winch.webp": {
+  "id": 124,
+  "url": "https://wassitowing.ca/wp-content/uploads/2026/12/wassi-winch.webp"
  }
 }
