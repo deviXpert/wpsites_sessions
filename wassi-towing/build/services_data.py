@@ -35,6 +35,7 @@ SERVICES = {
           ('Can you tow my car after an accident?', 'Yes. Make sure everyone is safe and call 911 if anyone is hurt, then call us.')],
     related=['winch', 'exotic', 'battery'],
     cta='Get my towing quote', alt='Wassi Towing flatbed loading a car in Calgary',
+    photo='svc-flatbed.webp', photo_alt='Pickup truck strapped onto a flatbed tow truck deck',
     quote=dict(title='Towing quote in 30 seconds', fields=[
         ('text', 'Pick-up location', 'Use my location or type an address', True),
         ('text', 'Drop-off', 'Shop, dealer, home or address', False),
