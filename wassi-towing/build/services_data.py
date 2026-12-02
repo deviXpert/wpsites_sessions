@@ -78,6 +78,7 @@ SERVICES = {
           ("What if you can't fix it on the spot?", 'We can tow it on the same call, priced before we start.')],
     related=['battery', 'tire', 'fuel'],
     cta='Send help to my location', alt='Wassi roadside technician unlocking a car in Calgary',
+    photo='svc-roadside.webp', photo_alt='SUV loaded on a flatbed tow truck at night in the city',
     quote=dict(title='Roadside quote in 30 seconds', fields=[
         ('text', 'Where are you?', 'Use my location or type an address', True),
         ('select', 'What do you need?', ['Locked out', 'Keys locked in a running car', 'Quick on-site fix', 'Not sure'], False),
@@ -251,6 +252,7 @@ SERVICES = {
           ("Can you move a car that doesn't run?", 'Yes. We winch non-running vehicles onto the deck.')],
     related=['moto', 'flatbed', 'exotic'],
     cta='Book a pickup', alt='Wassi flat deck truck hauling an ATV in Calgary',
+    photo='svc-hauling.webp', photo_alt='Hatchback loaded on a flatbed tow truck at a rural property',
     quote=dict(title='Hauling quote in 30 seconds', fields=[
         ('text', 'Pick-up address', 'Job site, storage or home', True),
         ('text', 'Drop-off address', 'Where should it go?', False),
@@ -318,7 +320,7 @@ SERVICES = {
           ("Can you tow an EV that won't power on?", 'Yes. We use skates or a winch to load it without turning the wheels.')],
     related=['flatbed', 'moto', 'hauling'],
     cta='Book prestige transport', alt='Low-clearance sports car loaded on a Wassi flat deck in Calgary',
-    photo='svc-exotic.webp', photo_alt='White luxury SUV secured on a flatbed tow truck',
+    photo='svc-exotic2.webp', photo_alt='Black sports coupe secured on a flatbed tow truck',
     quote=dict(title='Prestige quote in 30 seconds', fields=[
         ('text', 'Pick-up location', 'Garage, dealer or address', True),
         ('text', 'Drop-off', 'Dealer, detailer, show or storage', False),

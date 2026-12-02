@@ -242,5 +242,17 @@
  "svc-winch.webp": {
   "id": 124,
   "url": "https://wassitowing.ca/wp-content/uploads/2026/12/wassi-winch.webp"
+ },
+ "svc-roadside.webp": {
+  "id": 125,
+  "url": "https://wassitowing.ca/wp-content/uploads/2026/12/wassi-roadside.webp"
+ },
+ "svc-hauling.webp": {
+  "id": 126,
+  "url": "https://wassitowing.ca/wp-content/uploads/2026/12/wassi-hauling.webp"
+ },
+ "svc-exotic2.webp": {
+  "id": 127,
+  "url": "https://wassitowing.ca/wp-content/uploads/2026/12/wassi-exotic2.webp"
  }
 }

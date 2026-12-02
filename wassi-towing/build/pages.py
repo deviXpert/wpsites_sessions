@@ -517,12 +517,7 @@ def svc_faq_related(s_):
     related = con(heading('Related services', 'h2', NAVY, **typo(MONT, 800, 20, 'normal')),
                   con(*rel, flex_gap=gap(12), flex_align_items='flex-start'),
                   (image(s_['photo'], width=px(100, '%'), _css_classes='wt-svc-photo',
-                         image_border_radius=box(22)) if s_.get('photo') else
-                  con(icon('camera', MUTED, 22, 1.8),
-                      span(f'Photo: {s_["alt"]} [add real photo]', MUTED, 14, 600, lh=1.45, align='center'),
-                      flex_align_items='center', flex_justify_content='center', flex_gap=gap(10), min_height=px(220),
-                      padding=box(20), border_radius=box(22), border_border='dashed', border_width=box(2),
-                      border_color='#C9D0DA', css_classes='wt-photo', _attributes=f'role|img\naria-label|{s_["alt"]}')),
+                         image_border_radius=box(22)) if s_.get('photo') else None),
 
                   flex_gap=gap(14), width=px(340), _flex_size='custom', _flex_grow=1, _flex_shrink=1)
     return sec(faq, related, bg=WHITE, pt=72, pb=72, dir='row', flex_wrap='wrap', flex_gap=gap(56), flex_gap_mobile=gap(36))
