@@ -352,13 +352,13 @@ def home(inline_band=False):
         # real photo behind the hero, navy overlay keeps the white text at AAA contrast
         background_image=media('home-hero2.webp'), background_position='center center',
         background_repeat='no-repeat', background_size='cover',
-        background_image_mobile=media('home-hero2-m.webp'), background_position_mobile='center center',
-        background_overlay_background='gradient', background_overlay_color='rgba(16,29,50,0.95)',
-        background_overlay_color_stop=px(35, '%'), background_overlay_color_b='rgba(16,29,50,0.62)',
+        background_image_mobile=media('home-hero3-m.webp'), background_position_mobile='center center',
+        background_overlay_background='gradient', background_overlay_color='rgba(16,29,50,0.90)',
+        background_overlay_color_stop=px(20, '%'), background_overlay_color_b='rgba(16,29,50,0.45)',
         background_overlay_color_b_stop=px(100, '%'), background_overlay_gradient_type='linear',
         background_overlay_gradient_angle={'unit': 'deg', 'size': 90, 'sizes': []},
         background_overlay_gradient_angle_mobile={'unit': 'deg', 'size': 180, 'sizes': []},
-        background_overlay_color_stop_mobile=px(0, '%'), background_overlay_opacity={'unit': 'px', 'size': 1, 'sizes': []},
+        background_overlay_color_stop_mobile=px(0, '%'), background_overlay_color_b_mobile='rgba(16,29,50,0.62)', background_overlay_opacity={'unit': 'px', 'size': 1, 'sizes': []},
         css_classes='wt-hero-photo')
 
     # ---------------- 2. DISPATCH BOARD ----------------
