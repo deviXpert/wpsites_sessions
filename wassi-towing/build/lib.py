@@ -268,3 +268,52 @@ def apply_samples(obj):
     for k in sorted(SAMPLES, key=len, reverse=True):
         s = s.replace(k, SAMPLES[k])
     return json.loads(s)
+
+LEAD_EMAIL = 'info@wassitowing.ca'
+
+def lead_form(source, service='Not chosen yet'):
+    """Native Elementor Pro Form: emails each lead to LEAD_EMAIL and stores it in Elementor > Submissions.
+    global.js moves it into the quote card's result step and fills the hidden quote fields on submit."""
+    def f(cid, ftype, label, **kw):
+        return {'_id': uid(), 'custom_id': cid, 'field_type': ftype, 'field_label': label, 'width': '100', **kw}
+    fields = [
+        f('intro', 'html', 'Intro', field_html='<p class="wt-lead-h">Prefer a call back?</p>'
+          '<p class="wt-lead-p">Leave your name and number. A dispatcher calls you within minutes with this quote.</p>'),
+        f('name', 'text', 'Your name', placeholder='First name is fine', required='true'),
+        f('phone', 'tel', 'Phone number', placeholder='(403) 555-0123', required='true'),
+        f('service', 'hidden', 'Service', field_value=service),
+        f('details', 'hidden', 'Quote details'),
+        f('estimate', 'hidden', 'Estimate shown'),
+        f('maplink', 'hidden', 'Shared location'),
+        f('source', 'hidden', 'Form', field_value=source),
+        f('website', 'honeypot', 'Website'),
+    ]
+    return widget('form',
+        form_name=f'Quote lead: {source}', form_fields=fields, input_size='sm', show_labels='true',
+        mark_required='', button_text='Call me back', button_size='md', button_width='100',
+        form_validation='custom',
+        submit_actions=['save-to-database', 'email'],
+        email_to=LEAD_EMAIL,
+        email_subject='New quote request: [field id="service"] from [field id="name"]',
+        email_content='[all-fields]', email_content_type='html',
+        email_from='website@wassitowing.ca', email_from_name='Wassi Towing website',
+        custom_messages='yes',
+        success_message='Got it. A dispatcher will call you within a few minutes. Urgent? Call (403) 555-0199.',
+        error_message='Please check the highlighted fields and try again.',
+        server_message='Sorry, that did not send. Please call (403) 555-0199.',
+        invalid_message='Please check the highlighted fields.',
+        required_field_message='Please fill in this field.',
+        column_gap=px(8), row_gap=px(10), label_spacing=px(4),
+        label_color=NAVY, **typo(INTER, 600, 13, 1.3, prefix='label_typography'),
+        html_color=MUTED, **typo(INTER, 400, 14, 1.45, prefix='html_typography'),
+        field_text_color=NAVY, field_background_color=WHITE, field_border_color='#8792A2',
+        field_border_width=box(1), field_border_radius=box(12),
+        **typo(INTER, 400, 15, 1.4, prefix='field_typography'),
+        button_background_color=ORANGE, button_text_color=NAVY,
+        button_background_hover_color=NAVY, button_hover_color=WHITE,
+        __globals__={'button_background_color': '', 'button_text_color': '', 'button_background_hover_color': '', 'button_hover_color': ''},
+        button_border_radius=box(14), button_text_padding=box(15, 20),
+        **typo(MONT, 800, 15, 1.2, prefix='button_typography'),
+        success_message_color='#1E6B3A', error_message_color='#B3261E', inline_message_color='#B3261E',
+        **typo(INTER, 600, 14, 1.45, prefix='message_typography'),
+        _css_classes='wt-lead')

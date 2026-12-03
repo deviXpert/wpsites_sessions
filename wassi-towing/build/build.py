@@ -350,6 +350,7 @@ def home(inline_band=False):
         hero_left,
         html(quote_widget(), _element_id='', _css_classes='wt-quote-col',
              **flex_item(380, 1, 1)),
+        lead_form('Home quote'),
         bg=NAVY, pt=72, pb=80, pt_m=40, pb_m=56, dir='row', flex_wrap='wrap', flex_align_items='center',
         flex_gap=gap(48), flex_gap_mobile=gap(36), overflow='hidden')
 

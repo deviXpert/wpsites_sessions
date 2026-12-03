@@ -153,3 +153,30 @@
     if(p==="/" ? cur==="/" : cur.indexOf(p)===0) t.classList.add("wt-current");
   });
 })();
+
+/* Lead forms: place each native form in its quote card's result step; fill hidden quote fields on submit */
+(function(){
+  document.querySelectorAll(".elementor-widget-form.wt-lead").forEach(function(w){
+    var card=w.parentNode.querySelector(".wtqq, .wtq"); if(!card) return;
+    var host=card.querySelector(".wtqq-result, [data-wtq-pane='4']"); if(!host) return;
+    host.insertBefore(w, host.querySelector(".wtqq-back, [data-wtq-restart]"));
+  });
+  document.addEventListener("input",function(e){ var t=e.target; if(t.name==="form_fields[phone]" && t.value.replace(/\D/g,"").length>=10){ t.removeAttribute("aria-invalid"); var er=t.parentNode.querySelector(".wt-ph-err"); if(er) er.remove(); } });
+  document.addEventListener("submit",function(e){
+    var f=e.target, card=f.closest && f.closest(".wtqq, .wtq"); if(!card || !f.closest(".wt-lead")) return;
+    var ph=f.querySelector('[name="form_fields[phone]"]');
+    if(ph){ ph.value=ph.value.trim().replace(/\s+/g,"-");
+      var bad=ph.value.replace(/\D/g,"").length<10, er=ph.parentNode.querySelector(".wt-ph-err");
+      if(bad){ e.preventDefault(); e.stopImmediatePropagation(); ph.setAttribute("aria-invalid","true");
+        if(!er){ er=document.createElement("span"); er.className="elementor-message elementor-message-danger elementor-help-inline elementor-form-help-inline wt-ph-err"; er.setAttribute("role","alert"); ph.parentNode.appendChild(er); }
+        er.textContent="Please enter a 10-digit phone number."; ph.focus(); return; }
+      ph.removeAttribute("aria-invalid"); if(er) er.remove(); }
+    function txt(s){ var el=card.querySelector(s); return el ? el.textContent.trim() : ""; }
+    function set(id,v){ var i=f.querySelector('[name="form_fields['+id+']"]'); if(i) i.value=(v||"").slice(0,300); }
+    set("details", txt("[data-wtqq-sum], [data-wtq-summary]"));
+    set("estimate", txt("[data-wtqq-price], [data-wtq-price]")+" · arrival "+txt("[data-wtqq-eta], [data-wtq-eta]"));
+    var sms=card.querySelector("[data-wtqq-sms], [data-wtq-sms]"), m=sms && decodeURIComponent(sms.getAttribute("href")||"").match(/https:\/\/maps\.google\.com\/\?q=[-0-9.,]+/);
+    set("maplink", m ? m[0] : "");
+    (window.dataLayer=window.dataLayer||[]).push({event:"wt_lead_submit"});
+  }, true);
+})();

@@ -252,7 +252,8 @@ def svc_hero(s_):
             dir='row', flex_wrap='wrap', flex_gap=gap(12)),
         flex_gap=gap(22), width=px(480), _flex_size='custom', _flex_grow=1, _flex_shrink=1)
     card = html(quick_quote_html(s_), _css_classes='wt-qq-col', **flex_item(340, 1, 1))
-    return sec(crumbs, con(left, card, dir='row', flex_wrap='wrap', flex_gap=gap(48), flex_gap_mobile=gap(32),
+    lead_w = lead_form(f"{_html.unescape(s_['name'])} page", _html.unescape(s_['name']))
+    return sec(crumbs, con(left, card, lead_w, dir='row', flex_wrap='wrap', flex_gap=gap(48), flex_gap_mobile=gap(32),
                            flex_align_items='center'),
                pt=40, pb=80, pt_m=24, pb_m=56, flex_gap=gap(28), css_classes='wt-peach',
                background_background='gradient', background_color='#FFF3E8', background_color_b=WHITE,
