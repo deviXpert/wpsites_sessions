@@ -343,16 +343,23 @@ def home(inline_band=False):
         trust,
         flex_gap=gap(24), width=px(480), _flex_size='custom', _flex_grow=1, _flex_shrink=1)
     hero = section(
-        image('hero-road.svg', width=px(640), opacity=px(0.16), _position='absolute',
-              _offset_orientation_h='end', _offset_x_end=px(-40), _offset_orientation_v='end',
-              _offset_y_end=px(-30), _z_index=0, _element_width='auto', css_classes='',
-              _css_classes='wt-deco'),
         hero_left,
         html(quote_widget(), _element_id='', _css_classes='wt-quote-col',
              **flex_item(380, 1, 1)),
         lead_form('Home quote'),
         bg=NAVY, pt=72, pb=80, pt_m=40, pb_m=56, dir='row', flex_wrap='wrap', flex_align_items='center',
-        flex_gap=gap(48), flex_gap_mobile=gap(36), overflow='hidden')
+        flex_gap=gap(48), flex_gap_mobile=gap(36), overflow='hidden',
+        # real photo behind the hero, navy overlay keeps the white text at AAA contrast
+        background_image=media('home-hero2.webp'), background_position='center center',
+        background_repeat='no-repeat', background_size='cover',
+        background_image_mobile=media('home-hero2-m.webp'), background_position_mobile='center center',
+        background_overlay_background='gradient', background_overlay_color='rgba(16,29,50,0.95)',
+        background_overlay_color_stop=px(35, '%'), background_overlay_color_b='rgba(16,29,50,0.62)',
+        background_overlay_color_b_stop=px(100, '%'), background_overlay_gradient_type='linear',
+        background_overlay_gradient_angle={'unit': 'deg', 'size': 90, 'sizes': []},
+        background_overlay_gradient_angle_mobile={'unit': 'deg', 'size': 180, 'sizes': []},
+        background_overlay_color_stop_mobile=px(0, '%'), background_overlay_opacity={'unit': 'px', 'size': 1, 'sizes': []},
+        css_classes='wt-hero-photo')
 
     # ---------------- 2. DISPATCH BOARD ----------------
     rows = []
