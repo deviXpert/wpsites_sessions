@@ -419,6 +419,8 @@ def home(inline_band=False):
                     _padding=box(0, 0, 0, 22), _border_border='solid', _border_width=box(0, 0, 0, 6),
                     _border_color=ORANGE),
             con(badge('NW'), badge('NE'), badge('SW'), badge('SE'), dir='row', flex_gap=gap(8)),
+            image('svc-flatbed.webp', width=px(100, '%'), image_border_radius=box(20), _margin=box(10, 0, 0, 0),
+                  _css_classes='wt-home-photo'),
             flex_gap=gap(22), width=px(340), _flex_size='custom', _flex_grow=1, _flex_shrink=1),
         con(h2('A new kind of tow truck company in Calgary'),
             body('Wassi Towing Ltd. is a Calgary towing and roadside assistance company that covers every quadrant '
@@ -516,6 +518,8 @@ def home(inline_band=False):
         con(icon('shield', ORANGE_TXT, 36, 2),
             heading('Damage-free gear', 'h3', NAVY, **typo(MONT, 800, 21, 'normal')),
             body('Flatbeds, soft straps and wheel-lifts matched to your vehicle. Photos at every pickup.', MUTED, 16, 1.55),
+            image('svc-exotic2.webp', width=px(100, '%'), image_border_radius=box(16), _margin=box(6, 0, 0, 0),
+                  _css_classes='wt-home-photo'),
             width=px(280), _flex_size='custom', _flex_grow=1, _flex_shrink=1,
             background_background='classic', background_color=BG, **tile),
         con(con(icon('user', ORANGE_TXT, 34, 2),
