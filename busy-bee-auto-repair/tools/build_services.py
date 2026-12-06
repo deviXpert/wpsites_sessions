@@ -43,8 +43,8 @@ def yellow_btn(text, href, ic='arrow-up-right', **kw):
 
 
 def wa_btn(**kw):
-    return BTN('WhatsApp us', WA, S(13, 750, 16.9), color=PAPER, bg='#128C50', ic='whatsapp', ic_pos='before', ic_size=22, ic_gap=9,
-               pad=(12, 19), radius=30, border=(1, '#128C50'), hover_bg='#096D3C', hover_color=PAPER, name='WhatsApp us',
+    return BTN('WhatsApp us', WA, S(13, 750, 16.9), color=PAPER, bg='#0E7A45', ic='whatsapp', ic_pos='before', ic_size=22, ic_gap=9,
+               pad=(12, 19), radius=30, border=(1, '#0E7A45'), hover_bg='#096D3C', hover_color=PAPER, name='WhatsApp us',
                cls='bb-wa', **kw)
 
 
@@ -226,7 +226,7 @@ def book(heading='Need your car checked <em>today?</em>', photo_key='engine-repa
 def steps():
     def step(i, ic, t, p):
         kids = [ICON(ic, 28, color='#172024', bg='#FFF5A8', box=52, radius=12, name='Icon', w='auto', cls='bb-sw16'),
-                H(f'{i:02d}', 'span', '#939C98', S(12, 800, 18, 1.44), mar=(15, 0, 0, 0), name='Number'),
+                H(f'{i:02d}', 'span', '#5E6763', S(12, 800, 18, 1.44), mar=(15, 0, 0, 0), name='Number'),
                 H(t, 'h3', DK2, S(15, 800, 22.5, tt='uppercase'), mar=(12, 0, 12, 0), name='Title'),
                 H(p, 'p', '#667074', S(12, 400, 19.2), name='Text')]
         if i < 5:

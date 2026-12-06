@@ -32,4 +32,15 @@ if __name__ == '__main__':
         wp.req('PUT', f'elementor/v1/site-editor/templates-conditions/{d["id"]}',
                {'conditions': [{'type': 'include', 'name': 'general', 'sub_name': '', 'sub_id': ''}]})
         print(title, d['id'], len(d['meta']['_elementor_code']), 'chars')
+    # Resource hints (head, priority 1): the Google Fonts files come from fonts.gstatic.com — open that connection early (~170 ms)
+    hints = ('<!-- Busy Bee – performance hints: preconnect to the font file host used by Elementor\'s Google Fonts -->\n'
+             '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
+             '<link rel="preconnect" href="https://fonts.googleapis.com">')
+    body = {'title': 'Busy Bee – Performance hints', 'status': 'publish',
+            'meta': {'_elementor_location': 'elementor_head', '_elementor_priority': 1, '_elementor_code': hints}}
+    d = wp.post(f"wp/v2/elementor_snippet/{ids['snippet_hints']}", body) if 'snippet_hints' in ids else wp.post('wp/v2/elementor_snippet', body)
+    ids['snippet_hints'] = d['id']
+    wp.req('PUT', f'elementor/v1/site-editor/templates-conditions/{d["id"]}',
+           {'conditions': [{'type': 'include', 'name': 'general', 'sub_name': '', 'sub_id': ''}]})
+    print('Busy Bee – Performance hints', d['id'])
     json.dump(ids, open('ids.json', 'w'), indent=1)

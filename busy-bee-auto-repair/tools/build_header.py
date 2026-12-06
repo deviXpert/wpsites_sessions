@@ -51,7 +51,7 @@ def build():
     root = C('Header', [
         C('Desktop header', [topbar(), nav()], hide='m'),
         mobile_header(),
-    ], tag='header', cls='bb-header', pos={'x': 0, 'y': 0}, z=50, w=pct(100))
+    ], tag='div', cls='bb-header', pos={'x': 0, 'y': 0}, z=50, w=pct(100))
     return el.book_popup([root], json.load(open('ids.json'))['popup_book'])
 
 

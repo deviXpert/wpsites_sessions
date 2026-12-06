@@ -36,7 +36,7 @@ def build():
     about = C('About', [
         IMG('busy-bee-auto-repair-logo', w=151, alt='Busy Bee Auto Repair', name='Logo', href='/', cls='bb-foot-logo', align='left'),
         T('<p>You\'ll find us at 324 41 Ave NE, close to Deerfoot Trail and easy to reach from across the city. We see drivers from NE '
-          'Calgary, Downtown, Bridgeland, Renfrew, Mayland Heights, Marlborough, and Airdrie.</p>', wht(0.55), M(14, 400, 28),
+          'Calgary, Downtown, Bridgeland, Renfrew, Mayland Heights, Marlborough, and Airdrie.</p>', wht(0.7), M(14, 400, 28),
           mar=(20, 0, 0, 0), w=320, name='Text'),
         C('Social', [ICON('facebook', 16, color=PAPER, href=FACEBOOK, name='Facebook', cls='bb-social', w='auto'),
                      ICON('instagram', 16, color=PAPER, href=INSTAGRAM, name='Instagram', cls='bb-social', w='auto'),
@@ -71,7 +71,7 @@ def build():
              border=(dims(0, 0, 1, 0), wht(0.15)))
 
     form = W('form', 'Footer email form', form_name='Footer enquiry',
-             form_fields=[{'_id': 'email', 'custom_id': 'email', 'field_type': 'email', 'field_label': 'Your email address',
+             form_fields=[{'_id': 'footer_email', 'custom_id': 'footer_email', 'field_type': 'email', 'field_label': 'Your email address',
                            'placeholder': 'Your email address', 'width': '100', 'required': 'true'}],
              show_labels='', input_size='md', button_text='Send email', button_size='md', button_width='',
              selected_button_icon=icon('arrow-right'), button_icon_align='row-reverse', submit_actions=['email'], email_to=EMAIL,
@@ -85,21 +85,21 @@ def build():
              **{('button_' + k): v for k, v in M(14, 700, 20).items()}, cls='bb-foot-form')
     news = C('Email row', [
         C('Copy', [H('Questions about your vehicle?', 'p', PAPER, M(24, 800, 32, size_m=20, lh_m=28), name='Title'),
-                   T('<p>Enter your email and start a message to our shop.</p>', wht(0.5), M(14, 400, 20), mar=(8, 0, 0, 0), name='Text')]),
+                   T('<p>Enter your email and start a message to our shop.</p>', wht(0.7), M(14, 400, 20), mar=(8, 0, 0, 0), name='Text')]),
         form,
     ], grid='1fr 1.2fr', grid_mobile='1fr', rows='auto', rows_mobile='auto', ai='center', gap=24, pad=(40, 0),
         border=(dims(0, 0, 1, 0), wht(0.15)))
     legal = C('Legal', [
-        H('© 2026 Busy Bee Auto Repair', 'span', wht(0.35), M(10, 400, 15, 1.6, 'uppercase'), name='Copyright'),
-        H('Calgary, Alberta', 'span', wht(0.35), M(10, 400, 15, 1.6, 'uppercase'), name='City'),
-        H('Design &amp; developed by <a href="https://devixpert.com/" target="_blank" rel="noopener">DeviXpert</a>', 'span', wht(0.35),
+        H('© 2026 Busy Bee Auto Repair', 'span', wht(0.7), M(10, 400, 15, 1.6, 'uppercase'), name='Copyright'),
+        H('Calgary, Alberta', 'span', wht(0.7), M(10, 400, 15, 1.6, 'uppercase'), name='City'),
+        H('Design &amp; developed by <a href="https://devixpert.com/" target="_blank" rel="noopener">DeviXpert</a>', 'span', wht(0.7),
           M(10, 400, 15, 1.6, 'uppercase'), name='Credit', cls='bb-credit'),
     ], d='row', d_mobile='column', jc='space-between', ai='center', ai_mobile='flex-start', gap=12, pad=(28, 0, 0, 0))
 
     import build_inner
     root = C('Footer', [C('Inner', [cta, cols, news, legal], w=cu('min(1280px, 100%)'), mar=(0, 'auto'), z=1),
                         build_inner.callbar()],
-             tag='footer', pad=(80, 32, 32, 32), pad_mobile=(40, 20, 96, 20), bgimg='busy-bee-auto-repair-storefront-calgary',
+             tag='div', pad=(80, 32, 32, 32), pad_mobile=(40, 20, 96, 20), bgimg='busy-bee-auto-repair-storefront-calgary',
              bg=INK, ov=True, cls='bb-footer')
     return el.book_popup([root], json.load(open('ids.json'))['popup_book'])
 

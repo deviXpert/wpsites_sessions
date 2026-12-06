@@ -54,7 +54,7 @@ def sec_signs(head, items, photo, ic='triangle-alert'):
 
 def sec_steps(head, em, items):
     def step(i, t, p):
-        return C(t, [H(f'{i:02d}', 'span', '#939C98', S(12, 800, 18, 1.44), name='Number'),
+        return C(t, [H(f'{i:02d}', 'span', '#5E6763', S(12, 800, 18, 1.44), name='Number'),
                      H(t, 'h3', DK2, S(17, 800, 24, tt='uppercase'), mar=(10, 0, 10, 0), name='Title'),
                      H(p, 'p', '#667074', S(13, 400, 21), name='Text')], pad=(20, 0, 0, 0), border=(dims(2, 0, 0, 0), YEL))
     n = len(items)

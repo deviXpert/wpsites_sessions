@@ -54,8 +54,8 @@ HERO_P = ('Busy Bee Auto Repair &amp; Tire Shop is a family-owned auto repair sh
 
 
 def whatsapp_btn():
-    return BTN('WhatsApp us', WHATSAPP, S(13, 750, 16.9), color=PAPER, bg='#128C50', ic='whatsapp', ic_pos='before', ic_gap=9,
-               ic_size=22, pad=(12, 19), radius=30, border=(1, '#128C50'), hover_bg='#096D3C', hover_color=PAPER, name='WhatsApp us',
+    return BTN('WhatsApp us', WHATSAPP, S(13, 750, 16.9), color=PAPER, bg='#0E7A45', ic='whatsapp', ic_pos='before', ic_gap=9,
+               ic_size=22, pad=(12, 19), radius=30, border=(1, '#0E7A45'), hover_bg='#096D3C', hover_color=PAPER, name='WhatsApp us',
                cls='bb-wa')
 
 
@@ -65,7 +65,7 @@ def google_card():
 
 
 def google_card_content():
-    top = C('Top', [H('Google reviews', 'div', ink(0.55), M(10, 800, 15, tt='uppercase'), name='Label'),
+    top = C('Top', [H('Google reviews', 'div', ink(0.68), M(10, 800, 15, tt='uppercase'), name='Label'),
                     IMG('google-g-mark-hero', w=28, alt='Google', name='Google mark')], d='row', jc='space-between', ai='center', gap=8)
     stars = T('<span class="bb-gstars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></span>', None,
               S(18, 400, 28), name='Stars')
@@ -255,7 +255,7 @@ def suppliers():
     track = C('Track', [group(False), group(True)], d='row', ai='center', gap=80, gap_mobile=48, pad=(0, 80, 0, 0),
               pad_mobile=(0, 48, 0, 0), w=cu('max-content'), cls='bb-marquee-track')
     return C('Suppliers', [
-        H('Quality parts from proven suppliers', 'p', ink(0.45), M(11, 700, 16.5, 3.52, 'uppercase'), align='center',
+        H('Quality parts from proven suppliers', 'p', ink(0.68), M(11, 700, 16.5, 3.52, 'uppercase'), align='center',
           mar=(0, 0, 24, 0), name='Title'),
         C('Marquee', [track], ov=True, cls='bb-marquee'),
     ], tag='section', pad=(40, 0), pad_mobile=(32, 0), bg=PAPER, border=(dims(1, 0, 1, 0), ink(0.1)), cls='bb-suppliers')
@@ -274,7 +274,7 @@ SERVICES = [  # slug, category, eyebrow, title, description, price, badge, icon,
 ]
 
 
-def eyebrow_dot(text, color=ink(0.5), dot=BEE):
+def eyebrow_dot(text, color=ink(0.68), dot=BEE):
     return C('Eyebrow', [C('Dot', [], w=8, minh=8, bg=dot, radius=PILL),
                          H(text, 'p', color, M(11, 800, 16.5, 2.64, 'uppercase'), name='Eyebrow')],
              d='row', ai='center', gap=8)
@@ -352,7 +352,7 @@ def services():
         C('Intro', [eyebrow_dot('Services · NE Calgary'),
                     H('Car Repair Services in Calgary', 'h2', INK, M(48, 800, 1.05, tt='uppercase', size_m=28), mar=(12, 0, 0, 0),
                       name='Title'),
-                    T('<p>One shop for most of what your vehicle needs. Every service links to its own page with warning signs, what we check, and what to expect.</p>', ink(0.6),
+                    T('<p>One shop for most of what your vehicle needs. Every service links to its own page with warning signs, what we check, and what to expect.</p>', ink(0.68),
                       M(16, 400, 28, size_m=14), mar=(16, 0, 0, 0), w=576, w_mobile='full', name='Intro')],
           w=672, w_tablet=pct(100)),
         H('View all services ↗︎', 'span', INK, M(14, 700, 20, deco='underline'), href='/services/', name='View all services',
@@ -485,7 +485,7 @@ def brands():
         C('Left', [section_eyebrow('Domestic &amp; import specialists'),
                    H('Your car.<br>Our expertise.', 'h2', DK, S(cu('clamp(36px, 4vw, 52px)'), 800, 1.06, cu('-0.045em'), 'uppercase'),
                      mar=(25, 0, 0, 0), name='Title')], w='auto'),
-        C('Right', [T('<p>We repair domestic, Asian and European cars, SUVs and light trucks. Our mechanics work on Audi, BMW, Mercedes-Benz, Porsche, Toyota, Honda, Ford, GMC, Hyundai, Dodge and many more every day. Not sure we can work on your vehicle? Call <a href="tel:+14039305888">(403) 930-5888</a> and ask.</p>', '#748085', S(14, 400, 26.6),
+        C('Right', [T('<p>We repair domestic, Asian and European cars, SUVs and light trucks. Our mechanics work on Audi, BMW, Mercedes-Benz, Porsche, Toyota, Honda, Ford, GMC, Hyundai, Dodge and many more every day. Not sure we can work on your vehicle? Call <a href="tel:+14039305888">(403) 930-5888</a> and ask.</p>', '#5A6569', S(14, 400, 26.6),
                       name='Text'),
                     ILIST([('arrow-right', 'Talk to our team', TEL)], t=S(12, 800, 18), color=DK, ic_color=DK, ic_size=18, gap_=12,
                           mar=(20, 0, 0, 0), name='Talk to our team', cls='bb-icon-after')],
@@ -493,7 +493,7 @@ def brands():
     ], d='row', d_mobile='column', jc='space-between', ai='flex-end', ai_mobile='flex-start', gap=50, gap_mobile=0, mar=(0, 0, 42, 0))
     cells = [C('Brand – ' + n, [IMG(k, w=115, h=62, fit='contain', alt=n + ' logo', name='Logo', width_mobile=px(75),
                                     height_mobile=px(48)),
-                                H(n, 'span', '#7B8588', S(10, 600, 1.5, 0.6, size_m=9), name='Name')],
+                                H(n, 'span', '#5B6467', S(10, 600, 1.5, 0.6, size_m=9), name='Name')],
                ai='center', jc='center', gap=16, minh=155, minh_mobile=120, bg='#FBFCFB', cls='bb-brand-cell')
              for k, n in BRAND_LOGOS]
     gallery = C('Brand gallery', cells, grid='repeat(3, minmax(0, 1fr))', gap=0, rows='auto', radius=20, border=(1, '#E8EBEA'), ov=True,
@@ -503,7 +503,7 @@ def brands():
     bottom = C('Bottom', [
         ILIST([('badge-check', 'All makes. All models. One trusted shop.', None)], t=S(11, 400, 16.5), color='#343F42',
               ic_color='#343F42', ic_size=18, gap_=8, name='Promise'),
-        H('Dealer-sourced parts available', 'span', '#7B8588', S(11, 400, 16.5), name='Note'),
+        H('Dealer-sourced parts available', 'span', '#5B6467', S(11, 400, 16.5), name='Note'),
     ], d='row', d_mobile='column', jc='space-between', ai_mobile='flex-start', gap=20, gap_mobile=12)
     return C('Vehicle brands', [C('Wrap', [intro, gallery, alllist, bottom], w=cu('min(1152px, 100%)'), mar=(0, 'auto'))],
              tag='section', id_='vehicle-brands', pad=(90, 32, 60, 32), pad_mobile=(56, 20), bg=PAPER, cls='bb-brands bb-sys')
@@ -514,6 +514,8 @@ def form_field(fid, ftype, label, ph='', width='100', required=False, **extra):
     f = {'_id': fid, 'custom_id': fid, 'field_type': ftype, 'field_label': label, 'placeholder': ph, 'width': width,
          'width_tablet': width, 'width_mobile': width,
          'required': 'true' if required else ''}
+    if ftype in ('date', 'time'):  # native mobile/desktop pickers (Elementor's flatpickr isn't loaded → JS error, no picker)
+        f.setdefault('use_native_' + ftype, 'yes')
     f.update(extra)
     return f
 
@@ -527,20 +529,20 @@ def checker():
           S(14, 400, 25.2), w=315, mar_mobile=(20, 0, 0, 0), name='Intro'),
     ], d='row', d_mobile='column', jc='space-between', ai='flex-end', ai_mobile='flex-start', gap=60, gap_mobile=0, mar=(0, 0, 45, 0))
     studio = C('Vehicle studio', [
-        C('Top', [H('YOUR VEHICLE', 'span', '#7D8587', S(9, 700, 13.5, 1.08), name='Label'),
-                  H('01 / OVERVIEW', 'span', '#7D8587', S(9, 700, 13.5, 1.08), name='Step')], d='row', jc='space-between'),
+        C('Top', [H('YOUR VEHICLE', 'span', '#5B6366', S(9, 700, 13.5, 1.08), name='Label'),
+                  H('01 / OVERVIEW', 'span', '#5B6366', S(9, 700, 13.5, 1.08), name='Step')], d='row', jc='space-between'),
         H('Let’s meet your car.', 'h3', DK, S(32, 700, 48, -1.12), mar=(34, 0, 0, 0), name='Vehicle title', cls='bb-veh-title'),
-        H('<span class="bb-veh-year">Year</span><span class="bb-sep"> / </span><span class="bb-veh-km">Mileage</span>', 'p', '#7B8385',
+        H('<span class="bb-veh-year">Year</span><span class="bb-sep"> / </span><span class="bb-veh-km">Mileage</span>', 'p', '#5B6366',
           S(12, 400, 18), mar=(8, 0, 0, 0), name='Spec', cls='bb-veh-spec'),
         IMG('honda-civic-symptom-checker', w=cu('calc(100% + 60px)'), fit='contain', alt='Illustrative white Honda Civic studio render',
             name='Car render', mar=(12, -30, 0, -30), cls='bb-veh-img'),
-        C('Caption', [H('HONDA CIVIC · ILLUSTRATIVE PREVIEW', 'span', '#8A9294', S(8, 400, 12, 0.32), name='Caption', cls='bb-veh-cap'),
-                      H('Sample vehicle photo', 'span', '#8A9294', S(8, 400, 12, 0.32), name='Note',
+        C('Caption', [H('HONDA CIVIC · ILLUSTRATIVE PREVIEW', 'span', '#5F676A', S(8, 400, 12, 0.32), name='Caption', cls='bb-veh-cap'),
+                      H('Sample vehicle photo', 'span', '#5F676A', S(8, 400, 12, 0.32), name='Note',
                         cls='bb-veh-note')],
           d='row', wrap='wrap', jc='space-between', gap=10, mar=(8, 0, 0, 0)),
-        C('Bottom', [ICON('shield-check', 19, color='#6B7476', name='Shield', w='auto'),
+        C('Bottom', [ICON('shield-check', 19, color='#5A6365', name='Shield', w='auto'),
                      T('<p>Your description is the starting point.<br><strong>A technician confirms the diagnosis.</strong></p>',
-                       '#6B7476', S(11, 400, 19.8), name='Text', cls='bb-strong-dark')],
+                       '#5A6365', S(11, 400, 19.8), name='Text', cls='bb-strong-dark')],
           d='row', ai='center', gap=12, pad=(32, 0, 0, 0), cls='bb-push-bottom'),
     ], pad=30, pad_mobile=24, bg='#F6F7F7', ov=True, cls='bb-studio')
     fields = [
@@ -555,8 +557,8 @@ def checker():
                               '<button type="button" data-add="Warning light">Warning light +</button>'
                               '<button type="button" data-add="Trouble starting">Trouble starting +</button>'
                               '<button type="button" data-add="Vibration">Vibration +</button></div>'),
-        form_field('name', 'text', 'Your name', 'First and last name', '50', True),
-        form_field('phone', 'tel', 'Phone', '(403) 555-0123', '50', True),
+        form_field('sc_name', 'text', 'Your name', 'First and last name', '50', True),
+        form_field('sc_phone', 'tel', 'Phone', '(403) 555-0123', '50', True),
     ]
     form = W('form', 'Symptom form', form_name='Symptom check', form_fields=fields, input_size='sm', show_labels='yes',
              button_text='Check my symptoms', button_size='sm', button_width='100', selected_button_icon=icon('arrow-right'),
@@ -571,7 +573,7 @@ def checker():
              button_hover_color='#151C1E', button_border_radius=dims(7), button_text_padding=dims(17, 20),
              **{('button_' + k): v for k, v in S(13, 800, 19.5).items()}, cls='bb-checker-form')
     panel = C('Form panel', [
-        H('02 / THE DETAILS', 'span', '#8B9395', S(9, 700, 24, 1.08), name='Step'),
+        H('02 / THE DETAILS', 'span', '#5F676A', S(9, 700, 24, 1.08), name='Step'),
         H('What’s going on?', 'h3', DK, S(26, 700, 39, -0.91), mar=(12, 0, 27, 0), name='Title'),
         form,
         C('Instant guidance', [], cls='bb-result'),
@@ -665,7 +667,7 @@ def review_card(i, quote, name, service, initials):
         C('Author', [H(initials, 'div', '#1967D2' if blue else '#C5221F', M(10, 700, 15), align='center', name='Initials',
                        w=32, cls='bb-avatar', _background_background='classic', _background_color='#E8F0FE' if blue else '#FCE8E6',
                        _border_radius=dims(PILL)),
-                     C('Name', [H(name, 'p', INK, M(14, 600, 20), name='Name'), H(service, 'p', ink(0.45), M(12, 400, 16), name='Service')],
+                     C('Name', [H(name, 'p', INK, M(14, 600, 20), name='Name'), H(service, 'p', ink(0.68), M(12, 400, 16), name='Service')],
                        w='auto')],
           d='row', ai='center', gap=12, pad=(40, 0, 0, 0), cls='bb-push-bottom'),
     ], tag='figure', pad=24, bg=PAPER, radius=16, minh=285, border=(dims(3, 1, 1, 1), '#E5E8EC'),
@@ -691,7 +693,7 @@ def reviews():
           d='row', ai='center', gap=12, pad=(10, 32), bg=PAPER, radius=PILL, border=(1, '#E8EAED'), w='auto', mar=(0, 'auto')),
         H('What our customers say', 'h2', INK, M(48, 800, 1.05, tt='uppercase', size_m=28), align='center', mar=(12, 0, 0, 0),
           name='Title'),
-        T('<p>4.8 stars from Calgary drivers on Google.</p>', ink(0.6), M(16, 400, 24, size_m=14), align='center', mar=(16, 0, 0, 0),
+        T('<p>4.8 stars from Calgary drivers on Google.</p>', ink(0.68), M(16, 400, 24, size_m=14), align='center', mar=(16, 0, 0, 0),
           name='Intro'),
     ], w=cu('min(672px, 100%)'), mar=(0, 'auto'), cls='bb-reveal')
     # live Google reviews from the Trustindex "Widgets for Google Reviews" plugin (native Elementor Shortcode widget)
@@ -705,7 +707,7 @@ def reviews():
 
 # ================================================================ HOW IT WORKS
 def stage(n, inner, connector=True):
-    kids = [H(f'0 {n}', 'span', '#7A8284', S(12, 800, 18, 2), name='Number', pos={'x': 15, 'y': 15}, w='auto'), inner]
+    kids = [H(f'0 {n}', 'span', '#5B6366', S(12, 800, 18, 2), name='Number', pos={'x': 15, 'y': 15}, w='auto'), inner]
     return C('Stage', kids, ai='center', jc='center', minh=235, radius=13, ov=True, cls='bb-stage')
 
 
@@ -812,16 +814,16 @@ def price_card(i, ic, label, price, desc, items, popular):
                           _border_radius=dims(0, 8, 0, 10)))
     kids += [
         ICON(ic, 20 if popular else 19, color=INK, bg=BEE, box=40 if popular else 38, name='Icon', align='center'),
-        H(label, 'h3', ink(0.5), M(12, 800, 16, tt='uppercase'), align='center', mar=(20, 0, 0, 0), name='Label'),
+        H(label, 'h3', ink(0.68), M(12, 800, 16, tt='uppercase'), align='center', mar=(20, 0, 0, 0), name='Label'),
         H(price, 'p', INK, M(30, 800, 37.5, tt='uppercase', size_m=24, lh_m=30), align='center', mar=(24, 0, 0, 0), name='Price'),
-        T(f'<p>{desc}</p>', ink(0.45), M(12, 400, 20), align='center', mar=(8, 0, 0, 0), name='Description'),
+        T(f'<p>{desc}</p>', ink(0.68), M(12, 400, 20), align='center', mar=(8, 0, 0, 0), name='Description'),
         ILIST([('check', x, None) for x in items], t=M(14, 500, 20), color=INK, ic_color='#020618', ic_size=16 if popular else 15,
               gap_=8, space=12, name='Includes', pad=(20, 0, 0, 0), mar=(24, 0, 28, 0), cls='bb-price-list',
               _border_border='solid', _border_width=dims(1, 0, 0, 0), _border_color=ink(0.1)),
         BTN('Get your estimate', TEL, M(14, 700, 20), color=PAPER if popular else INK, bg=INK if popular else PAPER,
             pad=(12 if popular else 10.5, 16), radius=PILL if popular else 8, border=(1, INK if popular else '#E2E8F0'),
             sh=SH_INK if popular else SH_SM, align='justify', name='Get your estimate', cls='bb-push-bottom'),
-        T('<p>You always approve before work starts.</p>', ink(0.4), M(10, 400, 16), align='center', mar=(16, 0, 0, 0), name='Note'),
+        T('<p>You always approve before work starts.</p>', ink(0.68), M(10, 400, 16), align='center', mar=(16, 0, 0, 0), name='Note'),
     ]
     return C('Price – ' + label, kids, pad=28, bg=PAPER, radius=10, border=(2, INK) if popular else (1, ink(0.1)),
              shadow=shadow(0, 20, 25, -5, 'rgba(0,0,0,0.1)') if popular else None, minh=540 if popular else 470,
@@ -833,7 +835,7 @@ def pricing():
     head = C('Head', [
         H('Straightforward Pricing', 'h2', INK, M(48, 800, 1.05, tt='uppercase', size_m=28), align='center', name='Title'),
         T('<p>Most repairs are quoted after a quick diagnosis, because the right price depends on your vehicle. Here are our published '
-          'starting prices.</p>', ink(0.55), M(16, 400, 28, size_m=14), align='center', mar=(16, 0, 0, 0),
+          'starting prices.</p>', ink(0.68), M(16, 400, 28, size_m=14), align='center', mar=(16, 0, 0, 0),
           w=cu('min(672px, 100%)'), name='Intro'),
     ], w=cu('min(768px, 100%)'), mar=(0, 'auto'), ai='center')
     toggle = C('Approval toggle', [
@@ -845,7 +847,7 @@ def pricing():
               gap=0, gap_mobile=16, rows='auto', rows_mobile='auto', ai='center', cls='bb-price-grid')
     return C('Pricing', [C('Wrap', [head, toggle, cards,
                                     T('<p>Final pricing depends on your vehicle\'s make, model and condition. You always approve the '
-                                      'estimate before work starts. Prices last checked: November 2026.</p>', ink(0.5), M(12, 400, 24), align='center', mar=(32, 0, 0, 0),
+                                      'estimate before work starts. Prices last checked: November 2026.</p>', ink(0.68), M(12, 400, 24), align='center', mar=(32, 0, 0, 0),
                                       name='Footnote')],
                                    w=cu('min(1024px, 100%)'), mar=(0, 'auto'))],
              tag='section', id_='pricing', pad=(112, 32), pad_mobile=(40, 20), bg=PAPER, cls='bb-pricing')
@@ -935,7 +937,7 @@ FAQS = [
 
 def faq():
     left = C('Intro', [
-        H('Questions, answered', 'p', ink(0.5), M(11, 800, 16.5, 2.64, 'uppercase'), name='Eyebrow'),
+        H('Questions, answered', 'p', ink(0.68), M(11, 800, 16.5, 2.64, 'uppercase'), name='Eyebrow'),
         H('Frequently Asked Questions', 'h2', INK, M(48, 800, 1.05, tt='uppercase', size_m=28), mar=(12, 0, 0, 0), name='Title'),
         T("<p>If you have a different question, call the shop and we'll help you plan the next step.</p>", ink(0.65),
           M(16, 400, 28, size_m=14), mar=(16, 0, 0, 0), name='Intro'),
@@ -998,7 +1000,7 @@ def booking_card(**kw):
         H('<span>Book your visit.</span> Tell us what your vehicle needs.', 'h3', PAPER, M(30, 600, 36, tt='uppercase', size_m=24, lh_m=32),
           name='Title', cls='bb-book-title'),
         form,
-        T('<p>We usually call back within business hours. Walk-ins welcome Monday to Friday, 9 AM to 6 PM.</p>', wht(0.45),
+        T('<p>We usually call back within business hours. Walk-ins welcome Monday to Friday, 9 AM to 6 PM.</p>', wht(0.7),
           M(11, 400, 20), mar=(12, 0, 0, 0), name='Note'),
     ], pad=32, pad_mobile=24, bg=INK)
     return C('Booking card', [left, right], grid='0.9fr 1.1fr', grid_mobile='1fr', rows='auto', rows_mobile='auto', gap=0,

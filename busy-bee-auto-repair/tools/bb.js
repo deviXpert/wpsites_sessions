@@ -9,9 +9,9 @@
   /* ---------- typing word ("trust") ---------- */
   function typing(el) {
     var word = el.getAttribute('data-word') || el.textContent.trim();
-    el.setAttribute('aria-label', word);
-    el.innerHTML = '<span aria-hidden="true" class="bb-typed"></span><span aria-hidden="true" class="bb-caret"></span><span aria-hidden="true" class="bb-rest"></span>';
-    var typed = el.firstChild, rest = el.lastChild;
+    // screen readers get the whole word once (visually hidden text); the animated letters are aria-hidden
+    el.innerHTML = '<span class="bb-sr">' + word + '</span><span aria-hidden="true" class="bb-typed"></span><span aria-hidden="true" class="bb-caret"></span><span aria-hidden="true" class="bb-rest"></span>';
+    var typed = el.children[1], rest = el.lastChild;
     function show(n) { typed.textContent = word.slice(0, n); rest.textContent = word.slice(n); }
     show(word.length);
     if (reduce) return;
@@ -389,4 +389,37 @@
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+/* ===== Accessibility fixes for Elementor markup (Dec 2026) =====
+   - Accordion titles are role="button" but Elementor also toggles aria-selected (only valid on tabs) → drop it; aria-expanded stays.
+   - The scrolling ribbon/marquee duplicates its strip for a seamless loop; the copies are aria-hidden, so their links must not take
+     keyboard focus either (tabindex -1). */
+(function () {
+  function clean(root) {
+    (root || document).querySelectorAll('.elementor-tab-title[role="button"][aria-selected]').forEach(function (t) { t.removeAttribute('aria-selected'); });
+    // the question text is wrapped in an <a> with no href (not a link, an extra tab stop, flagged as an uncrawlable link) → plain span;
+    // the H3 itself stays the focusable toggle (role=button, tabindex=0, aria-expanded)
+    (root || document).querySelectorAll('.elementor-tab-title a.elementor-accordion-title:not([href])').forEach(function (a) {
+      var s = document.createElement('span'); s.className = a.className; s.innerHTML = a.innerHTML; a.replaceWith(s);
+    });
+    (root || document).querySelectorAll('[aria-hidden="true"] a[href], [aria-hidden="true"] button, [aria-hidden="true"] input, [aria-hidden="true"] select, [aria-hidden="true"] textarea')
+      .forEach(function (f) { if (f.getAttribute('tabindex') !== '-1') f.setAttribute('tabindex', '-1'); });
+  }
+  function init() {
+    clean();
+    document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.elementor-tab-title')) setTimeout(clean, 0);
+    });
+    setTimeout(clean, 1500);  // widgets that render late
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+/* ===== Landmarks (Dec 2026): the Astra theme wraps page content in div#content, so there is no <main> landmark.
+   Give it role="main" (lets screen-reader users jump straight to the content). Header/footer landmarks come from Elementor. */
+(function () {
+  if (document.querySelector('main, [role="main"]')) return;
+  var c = document.getElementById('content');
+  if (c) c.setAttribute('role', 'main');
 })();

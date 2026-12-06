@@ -5,7 +5,7 @@ Conventions
 - Responsive variants: pass `x_tablet=` / `x_mobile=` kwargs (same key + suffix).
 - Element IDs are deterministic per build (random seeded by page slug) so Elementor's per-post CSS stays valid.
 """
-import json, os, random
+import json, re, os, random
 
 import wp
 
@@ -519,8 +519,10 @@ def harden_forms(elements):
             st.setdefault('email_subject', 'Website enquiry – ' + st.get('form_name', 'form'))
             st.setdefault('email_content', '[all-fields]')
             st.setdefault('email_from_name', 'Busy Bee website')
-            if not any(f.get('field_type') == 'honeypot' for f in st.get('form_fields', [])):
-                st['form_fields'].append({'_id': 'hp', 'custom_id': 'hp', 'field_type': 'honeypot', 'field_label': '', 'width': '100'})
+            # honeypot with a per-form id (two forms on one page must not share id="form-field-hp")
+            hp = 'hp_' + re.sub(r'[^a-z0-9]+', '_', st.get('form_name', 'form').lower()).strip('_')[:20]
+            st['form_fields'] = [f for f in st.get('form_fields', []) if f.get('field_type') != 'honeypot']
+            st['form_fields'].append({'_id': hp, 'custom_id': hp, 'field_type': 'honeypot', 'field_label': '', 'width': '100'})
             if 'bb-guard' not in st.get('_css_classes', ''):
                 st['_css_classes'] = (st.get('_css_classes', '') + ' bb-guard').strip()
         harden_forms(x.get('elements', []))

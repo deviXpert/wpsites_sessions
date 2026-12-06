@@ -60,5 +60,7 @@
  "snippet_gtm_body": 712,
  "snippet_og_archive": 768,
  "snippet_meta_category": 769,
- "tpl_archive_category": 770
+ "tpl_archive_category": 770,
+ "tpl_404": 774,
+ "snippet_hints": 847
 }

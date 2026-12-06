@@ -154,9 +154,9 @@ body,html{overflow-x:hidden;overflow-x:clip;max-width:100%}
   .bb-svc-card{background-color:#fff!important;border-color:rgb(26 32 36/.1)!important}
   .bb-svc-card .bb-svc-top{position:static!important;width:100%!important}
   .bb-svc-card .bb-svc-icon .elementor-icon{background-color:rgb(247 215 16/.25)!important}
-  .bb-svc-card .bb-svc-eyebrow .elementor-heading-title{color:rgb(26 32 36/.5)!important}
+  .bb-svc-card .bb-svc-eyebrow .elementor-heading-title{color:rgb(26 32 36/.68)!important}
   .bb-svc-card .bb-svc-title .elementor-heading-title{color:var(--bb-ink)!important;text-shadow:none}
-  .bb-svc-card .bb-svc-text{color:rgb(26 32 36/.6)!important}
+  .bb-svc-card .bb-svc-text{color:rgb(26 32 36/.68)!important}
   .bb-svc-card .bb-svc-price .elementor-heading-title{color:var(--bb-ink)!important}
   .bb-svc-card .bb-svc-foot{border-top-color:rgb(26 32 36/.1)!important}
   .bb-svc-card .bb-svc-eyebrow{margin-top:24px!important}
@@ -247,7 +247,7 @@ body,html{overflow-x:hidden;overflow-x:clip;max-width:100%}
 /* ==========================================================================
    SYMPTOM CHECKER
    ========================================================================== */
-.bb-muted{color:#818687}
+.bb-muted{color:#626769}
 .bb-veh-spec .bb-sep{color:#c3c8c9;margin:0 10px}
 .bb-veh-img{width:calc(100% + 60px)!important;max-width:none!important}
 .bb-veh-img img{width:100%!important;max-width:none!important;aspect-ratio:1.5;object-fit:contain;mix-blend-mode:multiply}
@@ -258,7 +258,7 @@ body,html{overflow-x:hidden;overflow-x:clip;max-width:100%}
 .bb-checker-form .elementor-field-textual:focus{border-color:#8f8100!important;box-shadow:0 0 0 3px #ffe60020;outline:none}
 .bb-checker-form .elementor-field-type-html{margin-top:-7px}
 .bb-chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:6px}
-.bb-chips button{font:inherit;font-family:var(--bb-sys);color:#70797b;cursor:pointer;background:#fff;border:1px solid #e4e7e8;border-radius:4px;padding:6px 9px;font-size:9px;line-height:13.5px;font-weight:400}
+.bb-chips button{font:inherit;font-family:var(--bb-sys);color:#5A6365;cursor:pointer;background:#fff;border:1px solid #e4e7e8;border-radius:4px;padding:6px 9px;font-size:9px;line-height:13.5px;font-weight:400}
 .bb-chips button:hover{background:#fffbd5;border-color:#e2d652}
 .bb-checker-form .elementor-button{justify-content:space-between;width:100%}
 .bb-checker-form .elementor-button .elementor-button-content-wrapper{width:100%;justify-content:space-between}
@@ -348,7 +348,7 @@ body,html{overflow-x:hidden;overflow-x:clip;max-width:100%}
    ========================================================================== */
 .bb-ic-bee .elementor-button-icon{color:var(--bb-bee)}
 .bb-ic-bee .elementor-button-icon svg{stroke:var(--bb-bee)}
-.bb-tagline span{color:rgb(26 32 36/.45)}
+.bb-tagline span{color:rgb(26 32 36/.6)} /* 3.9:1 on white – AA for 48px large text */
 .bb-book-title span{color:rgb(255 255 255/.45)}
 .bb-book-form .elementor-field-type-radio{margin-top:24px}
 .bb-book-form .elementor-field-type-radio>label{display:block;margin-bottom:12px}
@@ -476,11 +476,11 @@ body,html{overflow-x:hidden;overflow-x:clip;max-width:100%}
 /* symptom checker v2: dropdowns + instant guidance */
 .bb-checker-form select.elementor-field-textual{padding:13px 32px 13px 13px!important;min-height:46px;background-color:#fff;cursor:pointer}
 .bb-checker-form select:disabled{background:#f6f7f7;color:#9aa0a2;cursor:not-allowed}
-.bb-checker-form .elementor-select-wrapper:before{font-size:11px;color:#7b8385}
+.bb-checker-form .elementor-select-wrapper:before{font-size:11px;color:#5B6366}
 .bb-veh-img img{transition:opacity .3s}
 .bb-result{display:none}
 .bb-result.is-shown{display:block;margin-top:24px;padding:22px;border:1px solid #e4e7e7;border-radius:10px;background:#fbfbf8;font-family:var(--bb-sys);color:#41494b;font-size:12.5px;line-height:1.65}
-.bb-res-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:9px;font-weight:700;letter-spacing:1.08px;color:#8b9395}
+.bb-res-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:9px;font-weight:700;letter-spacing:1.08px;color:#5F676A}
 .bb-res-urg{padding:3px 8px;border-radius:20px;letter-spacing:.2px;color:#1a2024}
 .bb-u1{background:#e3f4e6}.bb-u2{background:#fff3c4}.bb-u3{background:#fde0dc}
 .bb-result h4{margin:12px 0 10px;font-size:18px;line-height:1.3;font-weight:700;color:#1a2024;letter-spacing:-.4px}
@@ -489,7 +489,7 @@ body,html{overflow-x:hidden;overflow-x:clip;max-width:100%}
 .bb-res-block ul{margin:6px 0 8px;padding-left:18px}
 .bb-res-block p{margin:4px 0}
 .bb-res-block a{display:inline-block;margin-top:6px;color:#1a2024;font-weight:700;text-decoration:underline;text-decoration-color:#ffe600;text-underline-offset:3px}
-.bb-res-note{margin:12px 0 0;font-size:11px;color:#7b8385}
+.bb-res-note{margin:12px 0 0;font-size:11px;color:#5B6366}
 .bb-res-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .bb-res-cta a{flex:1 1 160px;text-align:center;padding:13px 16px;border-radius:7px;font-weight:800;font-size:13px;color:#151c1e}
 .bb-res-book{background:#ffe600}.bb-res-call{border:1px solid #dce1e2;background:#fff}
@@ -636,7 +636,7 @@ body,html{overflow-x:hidden;overflow-x:clip;max-width:100%}
 .bb-post-cards .elementor-post__title,.bb-post-cards .elementor-post__title a{font:850 19px/1.25 var(--bb-sys)!important;color:#192124!important;text-transform:uppercase;letter-spacing:-.3px}
 .bb-post-cards .elementor-post__excerpt p{font:400 14px/1.6 var(--bb-sys)!important;color:#667074!important}
 .bb-post-cards .elementor-post__read-more{font:800 12px/1 var(--bb-sys)!important;color:#192124!important;text-decoration:underline;text-decoration-color:#ffe600;text-underline-offset:4px}
-.bb-post-cards .elementor-post__meta-data{font:500 12px/1 var(--bb-sys)!important;color:#8c979b!important;border-top-color:#eef0ee!important}
+.bb-post-cards .elementor-post__meta-data{font:500 12px/1 var(--bb-sys)!important;color:#5F6A6E!important;border-top-color:#eef0ee!important}
 .bb-post-cards .elementor-pagination{margin-top:40px;font:700 14px var(--bb-sys)}
 .bb-post-cat .elementor-icon-list-icon{display:none}
 .bb-post-meta .elementor-icon-list-item:not(:last-child):after{border-color:#ffffff40!important}
@@ -833,3 +833,6 @@ body,html{overflow-x:hidden;overflow-x:clip;max-width:100%}
 /* Service-page FAQ heading = the doc's long "Frequently Asked Questions About …" heading → smaller type */
 .elementor .bb-faq-intro .elementor-heading-title:has(.bb-faq-long){font-size:30px!important;line-height:1.1!important}
 @media (max-width:767px){.elementor .bb-faq-intro .elementor-heading-title:has(.bb-faq-long){font-size:24px!important}}
+
+/* visually hidden, still read by screen readers (typing headline word) */
+.bb-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
