@@ -104,4 +104,4 @@ python3 yoast.py                                                        # push Y
 ## Business details update (Dec 8)
 - Address → **31 St Dennis Dr, North York, ON** (no postal code given by client – add it to `ADDRESS*`, `MAPS_URL` in el.py and the JSON-LD in build.py when known). Replaces 1 Deauville Ln everywhere (footer, estimate sections, Contact card + map, schema).
 - Email → **qualitywaterproofinginc@gmail.com** (display, mailto links, all form notifications via `EMAIL`).
-- Facebook/Instagram icons added to the header top bar (desktop/tablet); already in footer + Contact. Links: `FB`/`IG` in build.py.
+- Facebook/Instagram icons in header top bar (desktop/tablet), footer + Contact. Links (`FB`/`IG` in build.py, updated Dec 8 by client): facebook.com/profile.php?id=61574993967402, instagram.com/qualitywaterproofing/ – also in the LocalBusiness JSON-LD `sameAs`.

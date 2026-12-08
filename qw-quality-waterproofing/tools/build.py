@@ -11,8 +11,8 @@ from content import SERVICES, LOCATIONS
 MENU_SLUG = 'qw-main-menu'
 SVC_ORDER = ['exterior-waterproofing', 'interior-waterproofing', 'sump-pump-installation', 'foundation-crack-repair', 'underpinning', 'interlocking']
 LOC_ORDER = ['basement-waterproofing-toronto', 'basement-waterproofing-mississauga', 'basement-waterproofing-brampton', 'basement-waterproofing-st-catharines', 'basement-waterproofing-north-bay']
-FB = 'https://www.facebook.com/share/1E1EebBzXR/?mibextid=wwXIfr'
-IG = 'https://www.instagram.com/qualitywaterproofinginc'
+FB = 'https://www.facebook.com/profile.php?id=61574993967402'
+IG = 'https://www.instagram.com/qualitywaterproofing/'
 
 # ================= shared sections =================
 def hero(eyebrow, h1, lead, bg=None, video=None, form=True, trust=None, minh=640):
