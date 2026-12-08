@@ -19,10 +19,10 @@ def img_m(k):
 PAGES = json.load(open(os.path.join(D, 'pages.json')))
 U = wp.U
 PHONE, TEL = '(437) 264-2664', 'tel:+14372642664'
-EMAIL = 'waterproofingquality@gmail.com'
-ADDRESS = '1 Deauville Ln, North York, ON M3C 1Z6'          # one-line form for lists
-ADDRESS_HTML = '1 Deauville Ln<br>North York, ON M3C 1Z6<br>Canada'
-MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=1+Deauville+Ln+North+York+ON+M3C+1Z6'
+EMAIL = 'qualitywaterproofinginc@gmail.com'
+ADDRESS = '31 St Dennis Dr, North York, ON'          # one-line form for lists
+ADDRESS_HTML = '31 St Dennis Dr<br>North York, ON<br>Canada'
+MAPS_URL = 'https://www.google.com/maps/search/?api=1&query=31+St+Dennis+Dr+North+York+ON'
 TAGLINE = "Our company will help protect your home's basement from water damage"
 
 def seed(s): random.seed(zlib.crc32(s.encode()))  # stable element IDs per page

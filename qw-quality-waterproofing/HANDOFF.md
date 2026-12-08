@@ -100,3 +100,8 @@ python3 yoast.py                                                        # push Y
 - **404:** Theme Builder error-404 template ID 178 (`build.py error404`), condition include/singular/not_found404; kit CSS removes Astra's boxed wrapper on `.error404`.
 - **Speed:** `tools/speed.js` (desktop + throttled Moto G4 4G). After fixes: desktop LCP ~1.0–2.2s, mobile 4G LCP ~1.9–2.7s. Home video re-encoded 3.2 → 1.7 MB (`hero_general_lite`); mobile hero backgrounds use the 768px rendition (`img_m`, passed by URL – with an id Elementor re-resolves to full size); section images use `medium_large`.
 - **Exposure:** readme.html deleted (SG Security), REST user list 403, xmlrpc 403, folders 403. SG Security REST toggles return HTTP 500 – use its admin UI. User 2 author slug → `qw-editor`. User "admin" can't be edited via API (SG blocks the username) – create a new admin account and delete "admin".
+
+## Business details update (Dec 8)
+- Address → **31 St Dennis Dr, North York, ON** (no postal code given by client – add it to `ADDRESS*`, `MAPS_URL` in el.py and the JSON-LD in build.py when known). Replaces 1 Deauville Ln everywhere (footer, estimate sections, Contact card + map, schema).
+- Email → **qualitywaterproofinginc@gmail.com** (display, mailto links, all form notifications via `EMAIL`).
+- Facebook/Instagram icons added to the header top bar (desktop/tablet); already in footer + Contact. Links: `FB`/`IG` in build.py.

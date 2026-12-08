@@ -159,10 +159,14 @@ def form_section(title='Book Your <span class="qw-hl">Free Estimate</span>', tex
 def header():
     seed('header')
     top = C([
-        ILIST([('Serving the GTA, St. Catharines & North Bay', 'fas fa-map-marker-alt')], color='qwmuted', icon_color='secondary', inline=True, typo='qwsmall', size=13),
+        ILIST([('Serving the GTA, St. Catharines & North Bay', 'fas fa-map-marker-alt')], color='qwmuted', icon_color='secondary', inline=True, typo='qwsmall', size=13, _flex_size='grow'),
         ILIST([(EMAIL, 'fas fa-envelope', 'mailto:' + EMAIL), (PHONE, 'fas fa-phone-alt', TEL)], color='qwmuted', icon_color='secondary', inline=True, typo='qwsmall', size=13, gapv=26,
               g={'text_color_hover': col('secondary')}),
-    ], 'Top Bar', inner=False, content_width='boxed', row=True, flex_justify_content='space-between', flex_align_items='center',
+        W('social-icons', 'Top Bar Social', social_icon_list=[{'_id': uid(), 'social_icon': ico('fab fa-facebook-f', 'fa-brands'), 'link': link(FB, True), 'item_icon_color': 'default'},
+                                                                {'_id': uid(), 'social_icon': ico('fab fa-instagram', 'fa-brands'), 'link': link(IG, True)}],
+             shape='square', align='right', icon_size=px(12), icon_padding=px(0.55, 'em'), icon_spacing=px(6), icon_color='custom',
+             icon_primary_color='#2A3448', icon_secondary_color='#C9A24B', hover_primary_color='#C9A24B', hover_secondary_color='#0E1420', border_radius=dims(3)),
+    ], 'Top Bar', inner=False, content_width='boxed', row=True, flex_justify_content='space-between', flex_align_items='center', flex_gap=gap(24),
         padding=dims(9, 20), background_background='classic', hide_mobile='hidden-mobile', border_border='solid', border_width=dims(0, 0, 1, 0), border_color='#2A3448',
         g={'background_color': col('qwink2')})
     nav = W('nav-menu', 'Main Menu', menu=MENU_SLUG, layout='horizontal', align_items='center', pointer='underline', animation_line='grow', submenu_icon=ico('fas fa-chevron-down'),
@@ -185,7 +189,7 @@ def header():
         box_shadow_box_shadow_type='yes', box_shadow_box_shadow=shadow(6, 24, 'rgba(14,20,32,0.10)'))
     ld = {'@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', 'name': 'Quality Waterproofing', 'url': U + '/', 'telephone': '+1-437-264-2664',
           'email': EMAIL, 'hasMap': MAPS_URL,
-          'address': {'@type': 'PostalAddress', 'streetAddress': '1 Deauville Ln', 'addressLocality': 'North York', 'addressRegion': 'ON', 'postalCode': 'M3C 1Z6', 'addressCountry': 'CA'},
+          'address': {'@type': 'PostalAddress', 'streetAddress': '31 St Dennis Dr', 'addressLocality': 'North York', 'addressRegion': 'ON', 'addressCountry': 'CA'},
           'logo': MEDIA['logo']['url'], 'image': MEDIA['ext_trench_membrane']['url'], 'slogan': TAGLINE,
           'description': 'Basement waterproofing, sump pump installation, foundation crack repair and interlocking in Toronto, Mississauga, Brampton, St. Catharines and North Bay.',
           'areaServed': [{'@type': 'City', 'name': c} for c in ('Toronto', 'Mississauga', 'Brampton', 'St. Catharines', 'North Bay', 'Vaughan', 'Markham', 'Richmond Hill', 'Oakville')],
@@ -449,7 +453,7 @@ def contact():
                  'Serving Toronto, Mississauga, Brampton, St. Catharines, North Bay and the GTA. Call ' + PHONE + ' or send us a message below.', bg='int_n3', form=False, minh=440),
             SECTION([C([left, right], 'Contact Grid', grid=2, grid_t=1, grid_gaps=gap(56, 40))], 'Contact', bg='white'),
             SECTION(HEAD('Find Us', 'Visit <span class="qw-hl">Our Office</span>', ADDRESS + ', Canada', align='center')
-                    + [W('google_maps', 'Office Map', address='1 Deauville Ln, North York, ON M3C 1Z6, Canada', zoom=px(15), height=px(420), height_mobile=px(300),
+                    + [W('google_maps', 'Office Map', address='31 St Dennis Dr, North York, ON, Canada', zoom=px(15), height=px(420), height_mobile=px(300),
                          _border_radius=dims(6), _margin=dims(20, 0, 0, 0))], 'Office Map', bg='light'),
             areas_section(), faq_section(GEN_FAQ[:3])]
 
