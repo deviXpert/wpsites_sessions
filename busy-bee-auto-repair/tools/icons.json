@@ -170,5 +170,17 @@
  "plus": {
   "id": 465,
   "url": "https://papayawhip-ostrich-717285.hostingersite.com/wp-content/uploads/2026/10/lucide-plus.svg"
+ },
+ "building-2": {
+  "id": 972,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-building-2.svg"
+ },
+ "thermometer": {
+  "id": 973,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-thermometer.svg"
+ },
+ "triangle-alert": {
+  "id": 974,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-triangle-alert.svg"
  }
 }

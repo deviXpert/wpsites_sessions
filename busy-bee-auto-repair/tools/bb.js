@@ -271,7 +271,43 @@
      2) links: website addresses are not needed for a car-service request
      3) solicitation: SEO / guest-post / marketing / web-design / crypto pitches
      Server-side backup: Elementor's native honeypot field on every form (see el.harden_forms). */
-  var BB_SPAM = /\b(seo|search engine|guest ?post(s|ing)?|back ?links?|link ?building|outreach|digital marketing|marketing (agency|services|campaign)|social media (marketing|management)|lead generation|generate (more )?leads|web ?site (design|redesign|development)|web design|web developer|app development|first page (of|on) google|google (ranking|ads|my business optimi[sz]ation)|rank(ing)? (higher|your|on google)|domain authority|sponsored (post|article|content)|content writ(ing|er)|article submission|ppc|adwords|white ?label|virtual assistant|outsourc(e|ing)|crypto|bitcoin|forex|casino|betting|loan offer|business proposal|partnership opportunit(y|ies)|increase (your )?traffic|grow your business)\b/i;
+  // Pitch detection runs on a normalised copy of what was typed: lower-case, accents removed, and letters split by dots/spaces/dashes
+  // re-joined ("S.E.O", "s e o", "w-e-b-s-i-t-e" → "seo", "website") so the usual tricks don't slip through.
+  var BB_SPAM = new RegExp('\\b(' + [
+    // SEO / search
+    'seo', 'search engine', 'local search', 'keyword(s)? research', 'on-?page', 'off-?page', 'serp', 'organic (traffic|ranking|search|growth|leads)',
+    'rank(ing|ings)? (higher|better|your|you|on|in|#?1|number one|top)', '(first|1st|top) (page|position|spot|3|three) (of|on|in) google',
+    'google (ranking|ranks|ads|adwords|maps (ranking|optimi[sz]ation|listing)|business (profile|listing) optimi[sz]ation|my business optimi[sz]ation|listing)',
+    'back ?links?', 'link ?building', 'guest ?post(s|ing)?', 'domain (authority|rating)', '\\bda\\b ?\\d+', 'citations?',
+    // marketing / leads / ads
+    'digital marketing', 'online marketing', 'internet marketing', 'marketing (agency|services?|campaign|strategy|expert|specialist|team|package|plan)',
+    'social media (marketing|management|manager|ads|posts|growth|presence)', '(facebook|instagram|meta|tiktok|google|youtube) ads?',
+    'ppc', 'pay per click', 'adwords', 'paid ads', 'ad campaign', 'lead ?gen(eration)?', '(more|qualified|new|extra|steady) (leads|customers|calls|clients|bookings|appointments)',
+    'appointment setting', 'cold (calling|email)', 'email marketing', 'sms marketing', 'reputation management', '(more|5-?star|fake|positive) reviews',
+    'online (presence|visibility|reputation)', '(increase|boost|grow|drive|double|triple) (your )?(traffic|sales|revenue|business|visibility|leads|customers)',
+    'grow(ing)? your (business|brand)', 'branding', 'brand awareness', 'influencer',
+    // websites / software
+    'web ?site (design|redesign|development|developer|makeover|audit|speed|maintenance|builder)', '(new|modern|better|professional) (web ?site|site)',
+    'web ?(design|designer|designing|development|developer|dev|agency|services)', 'wordpress', 'shopify', 'wix', 'squarespace', 'landing page',
+    '(your|ur) (web ?site|site)( is| was|\'s|s)? (not|isn.?t|outdated|old|slow|broken|down|missing|losing|hard|difficult|lacking|not mobile)',
+    'mobile[- ]friendly', 'page speed', 'site speed', 'ui/?ux', '(mobile )?app development', 'software (development|company|solution)', 'saas', 'crm',
+    'chat ?bot', 'ai (agent|assistant|receptionist|chatbot|automation|calling)', 'automation (services|solution)', 'graphic design', 'logo design',
+    'video (editing|production)', 'content (writ(ing|er)|creation|marketing)', 'copywrit(ing|er)', 'article submission', 'sponsored (post|article|content)',
+    // outsourcing / finance / misc pitches
+    'white ?label', 'virtual assistant', 'outsourc(e|ing)', 'freelanc(e|er|ing)', '(digital|marketing|seo|web|creative|design|development|advertising|ad|media) agency', 'consultan(t|cy)', 'partnership opportunit(y|ies)',
+    'business (proposal|funding|loan|financing|opportunity)', 'merchant (services|account)', 'credit card processing', 'payment processing',
+    'bookkeeping', 'payroll services', 'crypto', 'bitcoin', 'forex', 'casino', 'betting', 'loan offer', 'investment opportunit(y|ies)',
+    'free (audit|consultation|analysis|website)', 'quick question about your (business|website)', 'i (noticed|came across|checked|was checking|went through|reviewed|audited|analy[sz]ed) your (web ?site|site|online|google|business listing|listing)',
+    '(build|rebuild|redesign|design|revamp|upgrade|improve|optimi[sz]e|fix|update) (your|a new|ur) (web ?site|site|online presence)',
+    'we (help|helped) (businesses|companies|shops|auto shops|local businesses)', 'are you (the|a) (business )?owner', 'decision ?maker'
+  ].join('|') + ')\\b', 'i');
+  function bbNorm(t) {
+    t = (t || '').toLowerCase();
+    try { t = t.normalize('NFKD').replace(/[̀-ͯ]/g, ''); } catch (e) {}
+    // re-join letters separated by single dots/spaces/dashes/underscores: "s.e.o" / "w e b s i t e" → "seo" / "website"
+    t = t.replace(/\b(?:[a-z][\s.\-_*]{1,2}){2,}[a-z]\b/g, function (m) { return m.replace(/[\s.\-_*]/g, ''); });
+    return t.replace(/\s+/g, ' ');
+  }
   function formGuard() {
     var started = new WeakMap();
     document.addEventListener('input', function (e) { var f = e.target.closest && e.target.closest('.bb-guard form'); if (f && !started.has(f)) started.set(f, Date.now()); }, true);
@@ -289,7 +325,7 @@
       if (!t0 || Date.now() - t0 < 3000) why = 'Please take a moment to fill in the form, then send it again.';
       else if (/(https?:\/\/|www\.|\b[a-z0-9-]+\.(com|net|org|io|co|biz|info|xyz|online|site|agency)\b)/i.test(text.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '')))
         why = 'Please remove website links – we only need your vehicle details.';
-      else if (BB_SPAM.test(text)) why = 'This form is for vehicle service requests only. For anything else, please call (403) 930-5888.';
+      else if (BB_SPAM.test(bbNorm(text))) why = 'This form is for vehicle service requests only. For anything else, please call (403) 930-5888.';
       if (why) { e.preventDefault(); e.stopImmediatePropagation(); say(form, why); }
       else { var b = form.querySelector('.bb-guard-msg'); if (b) b.remove(); }
     }, true);
@@ -422,4 +458,16 @@
   if (document.querySelector('main, [role="main"]')) return;
   var c = document.getElementById('content');
   if (c) c.setAttribute('role', 'main');
+})();
+
+/* ===== Home: process timeline lights up when it scrolls into view (Dec 2026) ===== */
+(function () {
+  function init() {
+    var t = document.querySelector('.bb-timeline'); if (!t) return;
+    if (!('IntersectionObserver' in window)) { t.classList.add('is-in'); return; }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { t.classList.add('is-in'); io.disconnect(); } }); },
+      { threshold: 0.35 });
+    io.observe(t);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

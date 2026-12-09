@@ -516,6 +516,13 @@ def harden_forms(elements):
             if 'email' not in acts:
                 acts.append('email')
             st['email_to'] = FORM_TO
+            # Elementor only shows our success/error texts when "Custom Messages" is on – otherwise it falls back to its generic
+            # "Your submission was successful." (dark text, unreadable on the dark booking card)
+            st['custom_messages'] = 'yes'
+            st.setdefault('success_message', "Thanks! Your request has been sent. We'll call you back within business hours.")
+            st.setdefault('error_message', 'Sorry, something went wrong. Please call us at (403) 930-5888.')
+            st.setdefault('required_field_message', 'Please fill in this field.')
+            st.setdefault('invalid_message', 'Please check this field and try again.')
             st.setdefault('email_subject', 'Website enquiry – ' + st.get('form_name', 'form'))
             st.setdefault('email_content', '[all-fields]')
             st.setdefault('email_from_name', 'Busy Bee website')
