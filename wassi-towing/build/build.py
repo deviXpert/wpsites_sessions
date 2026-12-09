@@ -352,19 +352,12 @@ def home(inline_band=False):
         html(quote_widget(), _element_id='', _css_classes='wt-quote-col',
              **flex_item(380, 1, 1)),
         lead_form('Home quote'),
+        image('home-hero-wide.webp', width=px(100, '%'), height=px(440), height_tablet=px(340), height_mobile=px(210),
+              object_fit='cover', object_position='center center', image_border_radius=box(24),
+              image_border_radius_mobile=box(16), _element_width='initial', _element_custom_width=px(100, '%'), _margin=box(8, 0, 0, 0),
+              _css_classes='wt-hero-banner'),
         bg=NAVY, pt=72, pb=80, pt_m=40, pb_m=56, dir='row', flex_wrap='wrap', flex_align_items='center',
-        flex_gap=gap(48), flex_gap_mobile=gap(36), overflow='hidden',
-        # real photo behind the hero, navy overlay keeps the white text at AAA contrast
-        background_image=media('home-hero2.webp'), background_position='center center',
-        background_repeat='no-repeat', background_size='cover',
-        background_image_mobile=media('home-hero3-m.webp'), background_position_mobile='center center',
-        background_overlay_background='gradient', background_overlay_color='rgba(16,29,50,0.90)',
-        background_overlay_color_stop=px(20, '%'), background_overlay_color_b='rgba(16,29,50,0.45)',
-        background_overlay_color_b_stop=px(100, '%'), background_overlay_gradient_type='linear',
-        background_overlay_gradient_angle={'unit': 'deg', 'size': 90, 'sizes': []},
-        background_overlay_gradient_angle_mobile={'unit': 'deg', 'size': 180, 'sizes': []},
-        background_overlay_color_stop_mobile=px(0, '%'), background_overlay_color_b_mobile='rgba(16,29,50,0.62)', background_overlay_opacity={'unit': 'px', 'size': 1, 'sizes': []},
-        css_classes='wt-hero-photo')
+        flex_gap=gap(48), flex_gap_mobile=gap(36), overflow='hidden')
 
     # ---------------- 2. DISPATCH BOARD ----------------
     rows = []
@@ -432,7 +425,7 @@ def home(inline_band=False):
                     _padding=box(0, 0, 0, 22), _border_border='solid', _border_width=box(0, 0, 0, 6),
                     _border_color=ORANGE),
             con(badge('NW'), badge('NE'), badge('SW'), badge('SE'), dir='row', flex_gap=gap(8)),
-            image('svc-flatbed.webp', width=px(100, '%'), image_border_radius=box(20), _margin=box(10, 0, 0, 0),
+            image('svc-hauling.webp', width=px(100, '%'), image_border_radius=box(20), _margin=box(10, 0, 0, 0),
                   _css_classes='wt-home-photo'),
             flex_gap=gap(22), width=px(340), _flex_size='custom', _flex_grow=1, _flex_shrink=1),
         con(h2('A new kind of tow truck company in Calgary'),
