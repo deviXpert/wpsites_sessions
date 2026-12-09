@@ -898,3 +898,23 @@ body{padding-bottom:0}
 .j-nav .elementor-nav-menu--main .elementor-item:hover,.j-nav .elementor-nav-menu--main .elementor-item.elementor-item-active,.j-nav .elementor-nav-menu--dropdown a:hover,.j-nav .elementor-nav-menu--dropdown a.elementor-item-active{color:#B81B12!important}
 .j-sb-n span{color:#C01D14}
 .j-sb{opacity:1!important}.j-sb:not(.on){box-shadow:none}
+
+/* roadside page: sub-headings + comparison table */
+.j-h4{font-family:var(--j-hd);font-size:18px;font-weight:800;color:var(--j-ink);margin:14px 0 8px;letter-spacing:-.01em}
+.j-tbl-w{overflow-x:auto;border-radius:20px;border:1px solid var(--j-line);background:#fff;margin:8px 0 18px}
+.j-tbl{width:100%;border-collapse:collapse;font-size:16px;min-width:520px}
+.j-tbl th{background:var(--j-ink);color:#fff;text-align:left;font-family:var(--j-hd);font-weight:700;padding:16px 20px}
+.j-tbl td{padding:14px 20px;border-top:1px solid var(--j-line);color:var(--j-ink)}
+.j-tbl tbody tr:nth-child(even) td{background:var(--j-paper)}
+.j-tbl td:first-child{font-weight:700}
+
+/* WhatsApp sticky (desktop fab stacked above Call; mobile bar 3 columns) */
+.j-fab-wa{bottom:94px;background:#0F7B3F;box-shadow:0 18px 36px -12px rgba(15,123,63,.7)}
+.j-fab-wa:hover{background:#0B6232}
+.j-fab-wa span{color:#0F7B3F}
+.j-fab-wa span:after{display:none}
+.j-fab-wa .j-bi svg{width:24px;height:24px}
+.j-mbar{grid-template-columns:1fr 1.25fr 1fr!important}
+.j-mbar a.wa{background:#0F7B3F}
+.j-mbar a .j-bi svg{width:18px;height:18px}
+.j-mbar a{font-size:14.5px!important;padding:14px 6px!important}

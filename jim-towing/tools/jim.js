@@ -6,10 +6,10 @@ d.documentElement.classList.add('j-js');d.body.classList.add('j-page');
 var editor=d.body.classList.contains('elementor-editor-active');
 /* progress bar + header + floating buttons */
 var bar=d.createElement('div');bar.className='j-progress';d.body.appendChild(bar);
-var h=d.querySelector('.j-header'),fab=d.querySelector('.j-fab'),mbar=d.querySelector('.j-mbar'),top=d.querySelector('.j-totop'),ring=top&&top.querySelector('circle'),last=0;
+var h=d.querySelector('.j-header'),fab=d.querySelectorAll('.j-fab'),mbar=d.querySelector('.j-mbar'),top=d.querySelector('.j-totop'),ring=top&&top.querySelector('circle'),last=0;
 function onScroll(){var y=scrollY,max=d.documentElement.scrollHeight-innerHeight,p=max>0?y/max:0;bar.style.transform='scaleX('+p+')';
 if(h){h.classList.toggle('is-scrolled',y>40);if(!editor)h.classList.toggle('is-hidden',y>500&&y>last+4&&!h.matches(':hover,:focus-within'));if(y<last-4)h.classList.remove('is-hidden')}
-var show=y>innerHeight*.6;if(fab)fab.classList.toggle('on',show);if(mbar)mbar.classList.toggle('on',y>200);if(top)top.classList.toggle('on',show);if(ring)ring.style.strokeDashoffset=138-138*p;
+var show=y>innerHeight*.6;fab.forEach(function(f){f.classList.toggle('on',show)});if(mbar)mbar.classList.toggle('on',y>200);if(top)top.classList.toggle('on',show);if(ring)ring.style.strokeDashoffset=138-138*p;
 last=y;road()}
 addEventListener('scroll',onScroll,{passive:true});
 if(top)top.addEventListener('click',function(){scrollTo({top:0,behavior:RM?'auto':'smooth'})});
