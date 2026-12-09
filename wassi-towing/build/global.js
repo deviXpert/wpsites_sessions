@@ -161,10 +161,21 @@
     var host=card.querySelector(".wtqq-result, [data-wtq-pane='4']"); if(!host) return;
     host.insertBefore(w, host.querySelector(".wtqq-back, [data-wtq-restart]"));
   });
-  document.addEventListener("input",function(e){ var t=e.target; if(t.name==="form_fields[phone]" && t.value.replace(/\D/g,"").length>=10){ t.removeAttribute("aria-invalid"); var er=t.parentNode.querySelector(".wt-ph-err"); if(er) er.remove(); } });
+  document.addEventListener("input",function(e){ var t=e.target; if(t.name==="form_fields[name]" || (t.name==="form_fields[phone]" && t.value.replace(/\D/g,"").length>=10)){ t.removeAttribute("aria-invalid"); var er=t.parentNode.querySelector(".wt-ph-err"); if(er) er.remove(); } });
   document.addEventListener("submit",function(e){
     var f=e.target, card=f.closest && f.closest(".wtqq, .wtq"); if(!card || !f.closest(".wt-lead")) return;
+    // Towing requests only: block sales pitches, links and non-NANP numbers (server checks the same).
+    var nm=f.querySelector('[name="form_fields[name]"]'), locIn=card.querySelector("[data-required], #wtq-addr");
+    var typed=((nm&&nm.value)||"")+" "+((locIn&&locIn.value)||"");
+    var PITCH=/\b(seo|search engine|backlinks?|link building|web ?sites?|web ?design|web ?develop\w*|developers?|app develop\w*|wordpress|shopify|wix|digital marketing|marketing|social media|smm|ppc|google ads|facebook ads|adwords|advertis\w*|agency|leads? generation|lead gen|more leads|website traffic|ranking|rank (?:on|your|higher)|first page|page one|outsourc\w*|virtual assistant|freelanc\w*|guest post\w*|sponsor\w*|partnership|collaborat\w*|crypto|bitcoin|forex|investment|business loan|funding|free (?:audit|quote|consultation)|redesign|graphic design|logo design|content writing|copywriting|reviews? management|gmb|google business profile|local citations?)\b/i;
+    function stop(el,msg){ e.preventDefault(); e.stopImmediatePropagation(); el.setAttribute("aria-invalid","true");
+      var er=el.parentNode.querySelector(".wt-ph-err"); if(!er){ er=document.createElement("span"); er.className="elementor-message elementor-message-danger elementor-help-inline elementor-form-help-inline wt-ph-err"; er.setAttribute("role","alert"); el.parentNode.appendChild(er); }
+      er.textContent=msg; el.focus(); }
+    if(nm && (PITCH.test(typed) || /https?:\/\/|www\.|\.(com|net|org|io|co|in|pk|ca)\b/i.test(typed))){ stop(nm,"This form is only for towing and roadside requests. Sales and marketing offers are not accepted."); return; }
+    if(nm && nm.value.trim() && (!/^[\p{L}][\p{L} .'\-]{1,39}$/u.test(nm.value.trim()) || nm.value.trim().split(/\s+/).length>4)){ stop(nm,"Please enter just your name (letters only)."); return; }
     var ph=f.querySelector('[name="form_fields[phone]"]');
+    if(ph){ var dg=ph.value.replace(/\D/g,""); if(dg.length===11&&dg[0]==="1") dg=dg.slice(1);
+      if(dg.length>=10 && !/^[2-9]\d{2}[2-9]\d{6}$/.test(dg)){ stop(ph,"Please enter a 10-digit Canadian or US phone number."); return; } }
     if(ph){ ph.value=ph.value.trim().replace(/\s+/g,"-");
       var bad=ph.value.replace(/\D/g,"").length<10, er=ph.parentNode.querySelector(".wt-ph-err");
       if(bad){ e.preventDefault(); e.stopImmediatePropagation(); ph.setAttribute("aria-invalid","true");

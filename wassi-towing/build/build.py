@@ -352,12 +352,18 @@ def home(inline_band=False):
         html(quote_widget(), _element_id='', _css_classes='wt-quote-col',
              **flex_item(380, 1, 1)),
         lead_form('Home quote'),
-        image('home-hero-wide.webp', width=px(100, '%'), height=px(440), height_tablet=px(340), height_mobile=px(210),
-              object_fit='cover', object_position='center center', image_border_radius=box(24),
-              image_border_radius_mobile=box(16), _element_width='initial', _element_custom_width=px(100, '%'), _margin=box(8, 0, 0, 0),
-              _css_classes='wt-hero-banner'),
         bg=NAVY, pt=72, pb=80, pt_m=40, pb_m=56, dir='row', flex_wrap='wrap', flex_align_items='center',
-        flex_gap=gap(48), flex_gap_mobile=gap(36), overflow='hidden')
+        flex_gap=gap(48), flex_gap_mobile=gap(36), overflow='hidden',
+        # tow-truck photo behind the hero; navy overlay keeps the text readable
+        background_image=media('home-bg-suv.webp'), background_position='center center',
+        background_repeat='no-repeat', background_size='cover',
+        background_image_mobile=media('home-bg-suv-m.webp'), background_position_mobile='center center',
+        background_overlay_background='gradient', background_overlay_color='rgba(16,29,50,0.90)',
+        background_overlay_color_stop=px(25, '%'), background_overlay_color_b='rgba(16,29,50,0.68)',
+        background_overlay_color_b_stop=px(100, '%'), background_overlay_gradient_type='linear',
+        background_overlay_gradient_angle={'unit': 'deg', 'size': 90, 'sizes': []},
+        background_overlay_opacity={'unit': 'px', 'size': 1, 'sizes': []},
+        css_classes='wt-hero-photo')
 
     # ---------------- 2. DISPATCH BOARD ----------------
     rows = []
