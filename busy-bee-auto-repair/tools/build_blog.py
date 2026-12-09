@@ -153,7 +153,7 @@ def single():
                                     cards_meta_data=['date'], cards_read_more_text='Read more »', cards_show_badge='yes',
                                     cards_badge_taxonomy='category', cards_show_avatar='', cards_thumbnail_size_size='medium_large',
                                     cls='bb-post-cards')])
-    return el.book_popup([hero, content, more, tpl('request')],
+    return el.book_popup([hero, content, more, tpl('gallery'), tpl('request')],
                          json.load(open('ids.json'))['popup_book'])
 
 
@@ -180,7 +180,7 @@ def archive(hero_copy=BLOG_HERO, seed='blog-archive'):
                                 pagination_type='numbers_and_prev_next',
                                 nothing_found_message='New car care articles are on the way. Call (403) 930-5888 with any question.',
                                 cls='bb-post-cards')], pad=(56, 32))
-    return el.book_popup([hero, posts, tpl('request')], json.load(open('ids.json'))['popup_book'])
+    return el.book_popup([hero, posts, tpl('gallery'), tpl('request')], json.load(open('ids.json'))['popup_book'])
 
 
 if __name__ == '__main__':

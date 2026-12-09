@@ -11,6 +11,7 @@ and is embedded with Elementor's native Template widget, so editing it in one pl
   faq            general FAQ – services, contact
   suppliers      parts-supplier logo marquee – home, services
   services_grid  service cards grid – services, about
+  gallery        'Our work' photo gallery (real shop photos) – every page
 
 Pages call tpl('<key>'); run this file (or build_all.py) after changing a section's builder."""
 import json
@@ -41,6 +42,7 @@ def sections():
         'faq': ('General FAQ', lambda: svc.faq()),
         'suppliers': ('Parts suppliers marquee', lambda: home.suppliers()),
         'services_grid': ('Service cards grid', lambda: svc.services_grid()),
+        'gallery': ('Work gallery', lambda: __import__('gallery').section()),
     }
 
 

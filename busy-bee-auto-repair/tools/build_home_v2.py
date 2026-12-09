@@ -153,7 +153,9 @@ def hero():
         h1='Car Mechanic in Calgary for Reliable Auto Repair – All Makes &amp; Models',
         intro=HERO_LEAD,
         eyebrow='Family-Owned Auto Repair Shop | All Makes &amp; Models | NE Calgary',
-        slides=[('busy-bee-auto-repair-calgary-workshop-hero', ''), ('busy-bee-service-bays-calgary', '')],
+        slides=[('busy-bee-auto-repair-storefront-calgary', 'Busy Bee Auto Repair & Tire Shop storefront at 324 41 Ave NE, Calgary'),
+                ('busy-bee-auto-repair-calgary-workshop-hero', ''), ('busy-bee-service-bays-calgary', '')],
+        labels=('Our shop', 'Workshop', 'Service bays'),
         actions=[svc.yellow_btn('Book an Appointment', BOOK, ic='calendar-days', name='Button · Book an Appointment'),
                  BTN('Call ' + PHONE, TEL, S(13, 800, 19.5), color=PAPER, bg='rgba(0,0,0,0)', ic='phone', ic_pos='before', ic_size=16,
                      pad=(14, 22), radius=6, border=(1, 'rgba(255,255,255,0.5)'), hover_bg=PAPER, hover_color=INK,
@@ -759,7 +761,7 @@ def final_cta():
 # ================================================================ PAGE
 def build():
     el.seed('home-v2')
-    body = [hero(), C('Spacer below hero', [], minh=40, minh_mobile=32), tpl('suppliers'), services(), brands(), old.checker(), why(), tpl('reviews'), process(), pricing(), signs(),
+    body = [hero(), C('Spacer below hero', [], minh=40, minh_mobile=32), tpl('suppliers'), services(), brands(), old.checker(), why(), tpl('gallery'), tpl('reviews'), process(), pricing(), signs(),
             winter(), dealer(), faq(), location(), final_cta()]
     # Navigator labels for the reused blocks
     for b, name in ((body[2], '— Parts suppliers (global block, edit in Templates)'), (body[5], '04 · Symptom checker (tool, no SEO text)'),

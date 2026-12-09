@@ -65,7 +65,8 @@ TRUST = [('wrench', 'Hands-on repair'), ('clipboard-check', 'Upfront estimates')
 def hero(h1='Car repair &amp; maintenance services in <em>Calgary.</em>',
          intro='From routine oil changes to complex engine and electrical repairs, Busy Bee Auto Repair handles it all at one NE '
                'Calgary shop. Choose a service below to see what’s included, common warning signs, and how we work.',
-         eyebrow='YOUR LOCAL WORKSHOP · NE CALGARY', slides=HERO_SLIDES, actions=None, aside=None, trust=TRUST, select=True):
+         eyebrow='YOUR LOCAL WORKSHOP · NE CALGARY', slides=HERO_SLIDES, actions=None, aside=None, trust=TRUST, select=True,
+         labels=('Workshop', 'Service bays')):
     """Dark photo hero shared by every inner page.  The global inner header (pill + mega menu) floats over its top."""
     slides_ = [IMG(k, w=pct(100), h=cu('100%'), fit='cover', posn='center 40%', alt=alt, name='Slide ' + str(i + 1),
                    cls='bb-sm-slide' + (' is-active' if i == 0 else ''))
@@ -89,7 +90,7 @@ def hero(h1='Car repair &amp; maintenance services in <em>Calgary.</em>',
         kids.append(C('Photo select', [
             BTN(t, '#', S(11, 400, 16.5), color=PAPER, bg='rgba(23,32,36,0.44)', pad=(8, 16), radius=25,
                 border=(1, 'rgba(255,255,255,0.5)'), name=t, cls='bb-sm-sel' + (' is-active' if i == 0 else ''), attrs={'data-slide': i})
-            for i, t in enumerate(['Workshop', 'Service bays'][:len(slides)])], d='row', jc='flex-end', gap=8, pad=(0, 0, 25, 0),
+            for i, t in enumerate(list(labels)[:len(slides)])], d='row', jc='flex-end', gap=8, pad=(0, 0, 25, 0),
             mar_mobile=(24, 0, 0, 0)))
     if trust:
         kids.append(C('Trust strip', [
@@ -292,7 +293,7 @@ def location():
 def build():
     el.seed('services')
     return el.book_popup([hero(), tpl('services_grid'), brands(), tpl('reasons'), tpl('request'), steps(), tpl('faq'),
-                          tpl('location'), tpl('reviews'), tpl('suppliers')], json.load(open('ids.json'))['popup_book'])
+                          tpl('gallery'), tpl('location'), tpl('reviews'), tpl('suppliers')], json.load(open('ids.json'))['popup_book'])
 
 
 PAGE_SETTINGS = {'hide_title': 'yes', 'template': 'elementor_header_footer', 'background_background': 'classic',

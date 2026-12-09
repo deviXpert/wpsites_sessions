@@ -301,7 +301,7 @@ def build(key):
     body += [kinds[s[0]](s) for s in dress(key, c['sections'])]
     body += [tpl('reasons'), tpl('booking'),
              svc.faq(c['faqs'], eyebrow=m['label'].upper().replace('&', '&amp;') + ' FAQS', heading=faq_heading(c)),
-             related(c['related']), tpl('location'), tpl('reviews')]
+             related(c['related']), tpl('gallery'), tpl('location'), tpl('reviews')]
     return el.book_popup(body, json.load(open('ids.json'))['popup_book'])
 
 
