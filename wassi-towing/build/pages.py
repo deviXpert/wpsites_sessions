@@ -767,7 +767,7 @@ def not_found():
 # =============================================================================
 LEGAL = {
  'privacy': ('privacy-policy', 'Privacy Policy', 'How Wassi Towing Ltd. collects, uses and protects your personal information.', [
-   ('Who we are', 'Wassi Towing Ltd. provides towing and roadside assistance in Calgary, Alberta. Our office is at 120 Falshire Close NE, Calgary, AB. Questions about privacy can go to info@wassitowing.ca or (403) 555-0199.'),
+   ('Who we are', 'Wassi Towing Ltd. provides towing and roadside assistance in Calgary, Alberta. Our office is at 120 Falshire Close NE, Calgary, AB. Questions about privacy can go to info@wassitowing.ca or (587) 434-1462.'),
    ('What we collect', 'When you call, text or use our quote tools we may collect your name, phone number, the location of your vehicle, your drop-off address, and details about your vehicle and the problem. If you share your location from your phone, we receive its map coordinates only for that request.'),
    ('How we use it', 'We use your information to quote, dispatch and complete your job, to send you arrival updates and receipts, and to keep records required for insurance, accounting and the law. We do not sell your personal information.'),
    ('Who we share it with', 'We share only what is needed: with the driver assigned to your job, your insurer or roadside plan if you ask us to, payment processors, and authorities when the law requires it.'),
@@ -783,7 +783,7 @@ LEGAL = {
    ('Payment', 'Payment is due when the job is complete unless your insurer or roadside plan has agreed to pay us directly.'),
    ('Safety', 'If anyone is hurt or in danger, call 911 first. Our drivers may decline or pause work if conditions are unsafe.'),
    ('Website use', 'Information on this website is general and may change. Prices shown on the website are estimates; your confirmed quote is what applies.'),
-   ('Contact', 'Wassi Towing Ltd., 120 Falshire Close NE, Calgary, AB · (403) 555-0199 · info@wassitowing.ca')]),
+   ('Contact', 'Wassi Towing Ltd., 120 Falshire Close NE, Calgary, AB · (587) 434-1462 · info@wassitowing.ca')]),
 }
 
 def legal_page(key):

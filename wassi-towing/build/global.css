@@ -209,3 +209,6 @@ body.elementor-editor-active .elementor-invisible{animation:none}
 .wt-lead input.elementor-field:focus{outline:2px solid #FF6B00;outline-offset:1px}
 .wt-lead .elementor-button{min-height:52px}
 .wt-lead .elementor-message{margin-top:10px}
+/* Footer contact icons: stroke icons take the brand orange */
+.wt-fcol .elementor-icon-list-icon svg{color:#FF6B00;stroke:#FF6B00;fill:none;width:17px;height:17px}
+.wt-fcol .elementor-icon-list-icon svg *{stroke:#FF6B00}

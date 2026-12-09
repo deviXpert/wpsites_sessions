@@ -19,8 +19,8 @@ ORANGE, ORANGE_TXT, ORANGE_TINT = '#FF6B00', '#B84D00', '#FFF1E6'
 BG, LINE, MUTED, ON_DARK, WHITE = '#F5F6F8', '#E2E6EC', '#5A6577', '#C5CEDB', '#FFFFFF'
 MONT, INTER = 'Montserrat', 'Inter'
 
-PHONE_HREF = 'tel:+14035550199'      # sample, replace with the real [PHONE]
-SMS_HREF = 'sms:+14035550199'        # sample, replace with the real [SMS NUMBER]
+PHONE_HREF = 'tel:+15874341462'    
+SMS_HREF = 'sms:+15874341462'
 
 SERVICE_URL = {
     'flatbed': '/services/flatbed-towing/',
@@ -242,8 +242,8 @@ def save(path, content, title, ttype='page', page_settings=None):
 # ---- sample content for unconfirmed facts ------------------------------------
 # The client hasn't confirmed these yet. Edit here and redeploy to swap in real values.
 SAMPLES = {
-    '[PHONE]': '(403) 555-0199',
-    '[SMS NUMBER]': '(403) 555-0199',
+    '[PHONE]': '(587) 434-1462',
+    '[SMS NUMBER]': '(587) 434-1462',
     '[EMAIL]': 'info@wassitowing.ca',
     '[24/7, confirm]': '9am–11pm daily',
     '[24/7 — confirm]': '9am–11pm daily',
@@ -252,7 +252,7 @@ SAMPLES = {
     '[X–Y] min': '20–40 min',
     '[PLATE]': 'CKX 4821',
     '[Founder name]': 'A. Wassi',
-    '+10000000000': '+14035550199',
+    '+10000000000': '+15874341462',
     'mailto:[EMAIL]': 'mailto:info@wassitowing.ca',
 }
 QUOTE_PRICES = {
@@ -298,9 +298,9 @@ def lead_form(source, service='Not chosen yet'):
         email_content='[all-fields]', email_content_type='html',
         email_from='website@wassitowing.ca', email_from_name='Wassi Towing website',
         custom_messages='yes',
-        success_message='Got it. A dispatcher will call you within a few minutes. Urgent? Call (403) 555-0199.',
+        success_message='Got it. A dispatcher will call you within a few minutes. Urgent? Call (587) 434-1462.',
         error_message='Please check the highlighted fields and try again.',
-        server_message='Sorry, that did not send. Please call (403) 555-0199.',
+        server_message='Sorry, that did not send. Please call (587) 434-1462.',
         invalid_message='Please check the highlighted fields.',
         required_field_message='Please fill in this field.',
         column_gap=px(8), row_gap=px(10), label_spacing=px(4),

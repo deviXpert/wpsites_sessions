@@ -8,7 +8,7 @@
    - "Text my exact location" link: give it attribute data-wt-sms-location.
    Enqueue in the footer (child theme functions.php or a code-snippets plugin). */
 (function(){
-  var SMS = "+14035550199"; // sample: replace with the real [SMS NUMBER]
+  var SMS = "+15874341462";
   var css = ".wt-stranded{position:fixed;inset:0;z-index:99999;overflow:auto;background:#0B1424;display:none}" +
             ".wt-stranded.is-open{display:block}body.wt-no-scroll{overflow:hidden}" +
             ".wt-check[aria-pressed=true]{color:#8FA0B8}.wt-check[aria-pressed=true] .wt-box{background:#FF6B00;border-color:#FF6B00}";

@@ -224,7 +224,7 @@ def business_schema():
         '@context': 'https://schema.org', '@type': 'AutomotiveBusiness', '@id': 'https://wassitowing.ca/#business',
         'name': 'Wassi Towing Ltd.', 'url': 'https://wassitowing.ca/',
         'logo': MEDIA.get('favicon-512.png', {}).get('url', 'https://wassitowing.ca/'),
-        'telephone': '+1-403-555-0199', 'email': 'info@wassitowing.ca', 'priceRange': '$$',
+        'telephone': '+1-587-434-1462', 'email': 'info@wassitowing.ca', 'priceRange': '$$',
         'address': {'@type': 'PostalAddress', 'streetAddress': '120 Falshire Close NE', 'addressLocality': 'Calgary',
                     'addressRegion': 'AB', 'addressCountry': 'CA'},
         'areaServed': {'@type': 'City', 'name': 'Calgary',
@@ -240,17 +240,21 @@ def business_schema():
 
 def footer():
     def col(title, items, links=True):
+        icons = any(isinstance(it, tuple) and len(it) > 2 for it in items)
         lst = []
         for it in items:
-            label, url = it if isinstance(it, tuple) else (it, None)
-            d = {'_id': uid(), 'text': label, 'selected_icon': {'value': '', 'library': ''}}
+            it = it if isinstance(it, tuple) else (it, None)
+            label, url, ic = (it + (None,))[:3]
+            d = {'_id': uid(), 'text': label,
+                 'selected_icon': icon_value(ic, 2) if ic else {'value': '', 'library': ''}}
             if url:
                 d['link'] = {'url': url, 'is_external': '', 'nofollow': ''}
             lst.append(d)
         return con(
             heading(title, 'span', ORANGE, **typo(MONT, 800, 13, 'normal', 0.12, transform='uppercase')),
             widget('icon-list', icon_list=lst, space_between=px(10), text_color=ON_DARK,
-                   text_color_hover=WHITE, text_indent=px(0), **typo(INTER, 400, 14, 'normal', prefix='icon_typography')),
+                   text_color_hover=WHITE, text_indent=px(10 if icons else 0), icon_color=ORANGE,
+                   icon_size=px(17), icon_self_vertical_align='center', **typo(INTER, 400, 14, 'normal', prefix='icon_typography')),
             flex_gap=gap(10), width=px('auto'), css_classes='wt-fcol')
     S = SERVICE_URL
     top = con(
@@ -264,9 +268,10 @@ def footer():
                          ('Ditch &amp; Snow Recovery', S['winch']), ('Trailer &amp; Equipment Hauling', S['hauling']),
                          ('Motorcycle Transport', S['moto']), ('Prestige &amp; Low-Clearance Towing', S['exotic'])]),
         col('Company', [('Home', '/'), ('About', '/about/'), ('FAQs', '/faqs/'), ('Services', '/services/')]),
-        col('Contact', [('Call [PHONE]', PHONE_HREF), ('Text [SMS NUMBER]', SMS_HREF), ('[EMAIL]', 'mailto:[EMAIL]'),
-                        ('120 Falshire Close NE, Calgary, AB', 'https://maps.google.com/?q=120+Falshire+Close+NE+Calgary+AB'),
-                        'Hours: 9am–11pm daily', 'All of Calgary: NW, NE, SW, SE']),
+        col('Contact', [('Call [PHONE]', PHONE_HREF, 'phone'), ('Text [SMS NUMBER]', SMS_HREF, 'message'),
+                        ('[EMAIL]', 'mailto:[EMAIL]', 'mail'),
+                        ('120 Falshire Close NE, Calgary, AB', 'https://maps.google.com/?q=120+Falshire+Close+NE+Calgary+AB', 'pin'),
+                        ('Hours: 9am–11pm daily', None, 'clock'), ('All of Calgary: NW, NE, SW, SE', None, 'map')]),
         dir='row', flex_wrap='wrap', flex_justify_content='space-between', flex_gap=gap(40),
         flex_gap_mobile=gap(32))
     bottom = con(
