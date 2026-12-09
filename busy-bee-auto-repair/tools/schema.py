@@ -12,7 +12,14 @@ BASE = 'https://busybeeautorepair.ca'  # live domain; the staging host rewrites 
 DATA = {
     '@context': 'https://schema.org', '@type': 'AutoRepair', '@id': BASE + '/#business',
     'name': 'Busy Bee Auto Repair & Tire Shop', 'url': BASE + '/', 'telephone': '+1-403-930-5888',
-    'email': 'busybeeautocalgary@gmail.com', 'priceRange': '$$',
+    'email': 'busybeeautocalgary@gmail.com', 'priceRange': '$$', 'currenciesAccepted': 'CAD', 'paymentAccepted': 'Cash, Credit Card',
+    'description': 'Busy Bee Auto Repair & Tire Shop is a family-owned auto repair shop in NE Calgary, Alberta. We provide professional '
+                   'car repair, brake repair, oil changes, tire services, engine repair, vehicle diagnostics, battery testing, suspension '
+                   'repair and maintenance for domestic, Asian and European vehicles.',
+    'knowsAbout': ['Auto Repair Calgary', 'Brake Repair', 'Oil Change', 'Mobil 1 Synthetic Oil Change', 'Tire Repair',
+                   'Winter Tire Installation', 'Wheel Alignment', 'Engine Repair', 'Car Battery Testing', 'Alternator Repair',
+                   'Vehicle Diagnostics', 'Electrical Diagnostics', 'Suspension Repair', 'Transmission Repair', 'Radiator Repair',
+                   'Car Maintenance'],
     'image': BASE + LOGO,
     'address': {'@type': 'PostalAddress', 'streetAddress': '324 41 Ave NE', 'addressLocality': 'Calgary', 'addressRegion': 'AB',
                 'postalCode': 'T2E 2N3', 'addressCountry': 'CA'},
