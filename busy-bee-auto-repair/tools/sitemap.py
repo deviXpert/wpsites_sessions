@@ -26,6 +26,8 @@ SERVICE_PAGES = [
     ('maintenance', 'Car Maintenance', '/car-maintenance-calgary/', 'clipboard-check',
      'Scheduled service, tune-ups and seasonal inspections.', 'busy-bee-repair-bay-calgary'),
 ]
+from photo_plan import PLAN as _PLAN
+SERVICE_PAGES = [(k, l, u, ic, sm, _PLAN[k]['card']) for k, l, u, ic, sm, _ in SERVICE_PAGES]  # real photos (photo_plan.py)
 SVC_URL = {k: url for k, _, url, *_ in SERVICE_PAGES}
 
 PAGES = [('Home', '/'), ('Services', '/services/'), ('About', '/about-us/'), ('Blog', '/blog/'), ('Contact', '/contact-us/')]

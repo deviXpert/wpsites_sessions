@@ -160,21 +160,8 @@ def sec_why(head, html, eyebrow):
 GENERIC = ['busy-bee-repair-bay-calgary', 'busy-bee-service-bays-calgary', 'engine-repair-audi-calgary', 'pickup-truck-repair-calgary',
            'bmw-repair-calgary', 'mercedes-repair-calgary', 'busy-bee-auto-repair-storefront-calgary',
            'busy-bee-auto-repair-calgary-workshop-hero']
-PHOTO_POOL = {  # library photos per page, best match first (then the generic workshop shots); hero + intro photos are skipped so
-    # nothing repeats on a page.  Topic stock photos go at the front of these lists when they are added.
-    'tires': ['busy-bee-auto-repair-storefront-calgary', 'winter-tire-change-calgary', 'pickup-truck-repair-calgary'] + GENERIC,
-    'alignment': ['busy-bee-repair-bay-calgary', 'winter-tire-change-calgary', 'bmw-repair-calgary'] + GENERIC,
-    'battery': ['engine-repair-audi-calgary', 'computer-diagnostics-calgary', 'busy-bee-auto-repair-storefront-calgary'] + GENERIC,
-    'electrical': ['engine-repair-audi-calgary', 'battery-alternator-service-calgary', 'bmw-repair-calgary'] + GENERIC,
-    'suspension': ['pickup-truck-repair-calgary', 'brake-repair-calgary', 'bmw-repair-calgary'] + GENERIC,
-    'transmission': ['pickup-truck-repair-calgary', 'computer-diagnostics-calgary', 'mercedes-repair-calgary'] + GENERIC,
-    'cooling': ['busy-bee-repair-bay-calgary', 'computer-diagnostics-calgary', 'bmw-repair-calgary'] + GENERIC,
-    'maintenance': ['battery-alternator-service-calgary', 'brake-repair-calgary', 'mobil-1-synthetic-oil-change-calgary',
-                    'winter-tire-change-calgary', 'computer-diagnostics-calgary'] + GENERIC,
-    'engine': ['computer-diagnostics-calgary', 'pickup-truck-repair-calgary'] + GENERIC,
-    'brakes': ['busy-bee-repair-bay-calgary', 'pickup-truck-repair-calgary'] + GENERIC,
-    'oil': ['busy-bee-repair-bay-calgary', 'engine-repair-audi-calgary'] + GENERIC,
-}
+from photo_plan import PLAN as _PLAN, SHOP as _SHOP
+PHOTO_POOL = {k: v['pool'] + _SHOP for k, v in _PLAN.items()}  # service photos first, then shop shots; no repeats per page
 
 
 def dress(key, sections):

@@ -330,3 +330,12 @@ from docs_copy2 import OVERRIDES as _O2
 _O = {**_O, **_O2}
 for _k, _v in _O.items():
     PAGES[_k].update(_v)
+
+
+# Real Busy Bee photos per service (photo_plan.py): hero + intro photo
+from photo_plan import PLAN as _PLAN
+for _k, _p in _PLAN.items():
+    PAGES[_k]['photos'] = [_p['hero'], _p['lead']]
+    _seq = iter([_p['lead']] + _p['pool'])  # sections that carry their own photo get lead, then pool photos in order
+    PAGES[_k]['sections'] = [(s_[:3] + (next(_seq),) + s_[4:]) if s_[0] == 'rich' and len(s_) > 3 and s_[3] else s_
+                             for s_ in PAGES[_k]['sections']]

@@ -293,7 +293,12 @@ def tabs(name, items, cls, vertical=True):
         '_css_classes': cls}}
 
 
+HOME_TAB_PHOTO = ['oil', 'brakes', 'tires', 'engine', 'electrical', 'battery', 'suspension', 'transmission', 'cooling', 'maintenance']
+
+
 def service_panel(n, img, title, html, cta, href):
+    from photo_plan import PLAN
+    img = PLAN[HOME_TAB_PHOTO[n - 1]]['home']
     return C('Panel', [
         C('Photo', [IMG(img, w=pct(100), h=cu('100%'), fit='cover', radius=18, name='Image')], minh=360, minh_tablet=300,
           minh_mobile=220, cls='bb-tab-photo bb-photo-fill'),
@@ -338,20 +343,20 @@ MAKE_GROUPS = [
        'diagnostic equipment to investigate vehicle faults and determine the appropriate repair approach.',
        'When a vehicle requires specific components, dealer-sourced parts can be arranged where necessary.'),
      [('audi-logo', 'Audi'), ('bmw-logo', 'BMW'), ('mercedes-benz-logo', 'Mercedes-Benz'), ('porsche-logo', 'Porsche')],
-     'engine-repair-audi-calgary'),
+     'mercedes-glk-service-calgary'),
     ('Domestic', 'Domestic Vehicle Repair',
      P('We also work on a range of North American vehicle brands, including:'),
      ['Ford', 'GMC', 'Chevrolet', 'Dodge', 'RAM'],
      P('From routine maintenance to mechanical inspections, our team can help address common vehicle repair requirements.'),
      [('ford-logo', 'Ford'), ('gmc-logo', 'GMC'), ('dodge-logo', 'Dodge')],
-     'pickup-truck-repair-calgary'),
+     'ford-f150-service-calgary'),
     ('Asian', 'Asian Vehicle Repair',
      P('Our automotive services also cover popular Asian manufacturers, including:'),
      ['Toyota', 'Honda', 'Hyundai', 'Kia', 'Nissan', 'Subaru'],
      P('Whether you drive a daily commuter, family SUV or light truck, contact our team to confirm service availability for your '
        'particular model.'),
      [('toyota-logo', 'Toyota'), ('hyundai-logo', 'Hyundai')],
-     'busy-bee-service-bays-calgary'),
+     'mechanic-honda-on-lift-calgary'),
 ]
 
 

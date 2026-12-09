@@ -65,6 +65,20 @@ KEEP = {'In the shop': [1049, 1050, 1143, 1221], 'Engine & repairs': [1033, 1036
         'Our shop': [1021, 1127, 1104, 1356]}
 
 
+# Full-size real photos (real_photos.py keys) – 4 per tab
+GALLERY_KEYS = {
+    'In the shop': ['transmission-removal-calgary', 'mechanic-honda-on-lift-calgary', 'mechanic-under-hood-calgary',
+                    'busy-bee-technician-workshop-calgary'],
+    'Engine & repairs': ['engine-cylinder-head-repair-calgary', 'engine-timing-chain-repair-calgary', 'engine-removal-engine-stand-calgary',
+                         'audi-q7-engine-bay-calgary'],
+    'Tires & brakes': ['new-winter-tires-calgary', 'tire-storage-racks-calgary', 'tire-mounting-machine-calgary',
+                       'brake-rotor-caliper-replacement-calgary'],
+    'Vehicles we service': ['mercedes-glk-service-calgary', 'volvo-xc40-service-calgary', 'bmw-x7-service-calgary', 'ford-f150-service-calgary'],
+    'Our shop': ['busy-bee-shop-lot-calgary', 'busy-bee-storefront-parking-calgary', 'busy-bee-shop-gmc-calgary',
+                 'busy-bee-auto-repair-sign-calgary'],
+}
+
+
 def items(ids_alts):
     out = []
     for mid, _ in ids_alts:
@@ -84,8 +98,10 @@ def section():
     """Global 'Our work' section: centred heading + native Gallery widget (filter tabs, masonry, lightbox)."""
     import build_home as home
     from common import C, H, T, W, M, INK, BEE, PAPER, ink, cu, px, uid
-    galleries = [{'_id': uid(), 'gallery_title': tab, 'multiple_gallery': items([x for x in imgs if x[0] in KEEP[tab]])}
-                 for tab, imgs in GALLERIES.items()]
+    import json as _j
+    media = _j.load(open('media.json'))
+    galleries = [{'_id': uid(), 'gallery_title': tab, 'multiple_gallery': [{'id': media[k]['id'], 'url': media[k]['url']} for k in keys]}
+                 for tab, keys in GALLERY_KEYS.items()]
     gal = W('gallery', 'Work gallery (edit images here)', gallery_type='multiple', galleries=galleries,
             gallery_layout='grid', aspect_ratio='1:1', columns=5, columns_tablet=4, columns_mobile=3, gap=px(12), gap_mobile=px(6),
             link_to='file', open_lightbox='yes', lazyload='yes', thumbnail_image_size='full',

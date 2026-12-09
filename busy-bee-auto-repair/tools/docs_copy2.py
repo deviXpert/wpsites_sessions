@@ -24,7 +24,9 @@ DOCS = {
 
 
 def load(key):
-    _, lead, photo = DOCS[key]
+    from photo_plan import PLAN
+    _, lead, _ = DOCS[key]
+    photo = PLAN[key]['lead']
     with open(os.path.join(HERE, '..', 'design', 'gdocs', key + '.html'), encoding='utf-8') as f:
         return docs_parse.parse(f.read(), lead, photo)
 
