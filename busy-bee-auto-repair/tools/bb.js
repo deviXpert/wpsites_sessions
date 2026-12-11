@@ -506,3 +506,40 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
 })();
+
+/* Auto-sticky (desktop ≥1025px): in any two-column section layout where one column is much shorter than the other
+   (e.g. heading + button beside a long FAQ / checklist / article), the short column stays in view while the long one scrolls.
+   Columns already marked .bb-sticky-col in Elementor are kept. Skips the hero, header, footer, popups, sliders and cards. */
+(function () {
+  var MQ = window.matchMedia('(min-width: 1025px)'), TOP = 120;
+  function cols(row) {
+    return Array.prototype.filter.call(row.children, function (c) {
+      return c.classList.contains('e-con') && c.offsetParent !== null && getComputedStyle(c).position !== 'absolute';
+    });
+  }
+  function sideBySide(a, b) {
+    var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+    return Math.abs(ra.top - rb.top) < 40 && (ra.right <= rb.left + 2 || rb.right <= ra.left + 2);
+  }
+  function run() {
+    document.querySelectorAll('.bb-auto-sticky').forEach(function (c) { c.classList.remove('bb-auto-sticky'); });
+    if (!MQ.matches) return;
+    var vh = window.innerHeight;
+    document.querySelectorAll('.elementor-location-single .e-con, .elementor-location-archive .e-con, [data-elementor-type="wp-page"] .e-con, [data-elementor-type="container"] .e-con, [data-elementor-type="single-post"] .e-con')
+      .forEach(function (row) {
+        if (row.closest('.bb-hero, .bb-mhero, header, footer, .elementor-location-header, .elementor-location-footer, .elementor-popup-modal, .swiper, .bb-contact-card, .bb-cta-bar')) return;
+        var c = cols(row);
+        if (c.length !== 2 || !sideBySide(c[0], c[1])) return;
+        if (c[0].classList.contains('bb-sticky-col') || c[1].classList.contains('bb-sticky-col')) return;
+        c.forEach(function (x) { x.style.alignSelf = 'flex-start'; });
+        var h0 = c[0].offsetHeight, h1 = c[1].offsetHeight;
+        c.forEach(function (x) { x.style.alignSelf = ''; });
+        var shortC = h0 < h1 ? c[0] : c[1], s = Math.min(h0, h1), l = Math.max(h0, h1);
+        if (l > vh * 0.9 && l > s * 1.5 && s < vh - TOP - 20) shortC.classList.add('bb-auto-sticky');
+      });
+  }
+  var t; function later() { clearTimeout(t); t = setTimeout(run, 250); }
+  window.addEventListener('load', run);
+  window.addEventListener('resize', later);
+  if (MQ.addEventListener) MQ.addEventListener('change', later);
+})();

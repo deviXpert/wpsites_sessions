@@ -1045,3 +1045,5 @@ body,html{overflow-x:hidden;overflow-x:clip;max-width:100%}
 .bb-contact-card .bb-tile-wide{grid-column:1/-1}
 .bb-contact-val a{word-break:normal!important;overflow-wrap:anywhere}
 .bb-contact-val a[href^="tel"]{white-space:nowrap;overflow-wrap:normal}
+/* Auto-sticky column chosen by bb.js (desktop only) */
+@media (min-width:1025px){.bb-auto-sticky{position:sticky!important;top:120px;align-self:flex-start!important}}
