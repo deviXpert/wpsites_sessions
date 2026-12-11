@@ -210,4 +210,4 @@ MCP-Protocol-Version header (wp.py). Still OPEN: Settings → Reading "Discourag
   (dress() in build_service_pages.py); on tablet/mobile the heading column always comes first.
 - Topic icons come from ICON_RULES (keyword → Lucide icon). Nested Tabs CSS now loads site-wide from the Styles snippet.
 - Brand logos: simple-icons (CC0) monochrome SVGs uploaded as icons "brand-<slug>"; Dodge/GMC use the library logo files;
-  Buick, Genesis, Lexus, Lincoln have no free logo and show their name only.
+  Buick, Genesis, Lexus and Lincoln come from car-makes-icons (MIT).

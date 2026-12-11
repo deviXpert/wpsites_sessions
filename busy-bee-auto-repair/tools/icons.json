@@ -362,5 +362,21 @@
  "zap": {
   "id": 2024,
   "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-zap.svg"
+ },
+ "brand-buick": {
+  "id": 2089,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-buick.svg"
+ },
+ "brand-genesis": {
+  "id": 2090,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-genesis.svg"
+ },
+ "brand-lexus": {
+  "id": 2091,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-lexus.svg"
+ },
+ "brand-lincoln": {
+  "id": 2092,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-lincoln.svg"
  }
 }

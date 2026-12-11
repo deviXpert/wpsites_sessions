@@ -186,8 +186,8 @@ for name, slug, group, phrase, models, notes, call_first in B:
 BY_SLUG = {b['slug']: b for b in BRANDS}
 URL = {b['name']: f"/brands/{b['slug']}/" for b in BRANDS}
 
-# Logos: monochrome brand marks (simple-icons, CC0 SVGs, uploaded as icons "brand-<slug>"); Dodge and GMC use the colour logo
-# files already in the Media Library; makes without a free logo (Buick, Genesis, Lexus, Lincoln) show their name only.
+# Logos: monochrome brand marks uploaded as icons "brand-<slug>" – simple-icons (CC0) for most makes, car-makes-icons (MIT) for
+# Buick, Genesis, Lexus and Lincoln; Dodge and GMC use the logo files already in the Media Library.
 import os as _os
 _HERE = _os.path.dirname(_os.path.abspath(__file__))
 for _b in BRANDS:
