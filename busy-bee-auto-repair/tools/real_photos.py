@@ -109,6 +109,20 @@ REAL = {
     'toyota-rav4-busy-bee-calgary': (299, 'Toyota RAV4 parked outside Busy Bee Auto Repair'),
     'volkswagen-jetta-busy-bee-calgary': (206, 'Volkswagen Jetta parked outside Busy Bee Auto Repair'),
     'volkswagen-tiguan-on-lift-calgary': (10, 'Volkswagen Tiguan raised on a lift at Busy Bee Auto Repair'),
+    # service pages, round 2 (Dec 2026) – more job-specific shots so each page has its own photos
+    'engine-valve-cover-off-calgary': (92, 'Engine with the valve cover off, camshafts exposed for repair at Busy Bee Auto Repair'),
+    'engine-timing-cover-repair-calgary': (131, 'Engine top end opened up for timing and valve work in the Busy Bee workshop'),
+    'mercedes-engine-service-calgary': (368, 'Mercedes-Benz CLS with the hood open for engine service at Busy Bee Auto Repair'),
+    'engine-top-end-rebuild-calgary': (151, 'Engine top end exposed during a rebuild at Busy Bee Auto Repair'),
+    'new-performance-brake-rotors-calgary': (279, 'New drilled and slotted brake rotors and ceramic pads ready to install'),
+    'technician-under-car-calgary': (307, 'Busy Bee technician inspecting the underside of a car on a lift'),
+    'busy-bee-technician-calgary': (366, 'Busy Bee technician in the service bay next to a vehicle on a lift'),
+    'wheel-removed-hub-inspection-calgary': (290, 'Wheel removed for a brake and hub inspection at Busy Bee Auto Repair'),
+    'tire-tread-close-up-calgary': (358, 'Close-up of tire tread checked during a tire inspection'),
+    'winter-tire-on-lift-calgary': (255, 'Winter tire and wheel on a vehicle raised on the lift'),
+    'strut-assembly-replacement-calgary': (286, 'Front strut assembly and knuckle removed during a suspension repair'),
+    'steering-knuckle-suspension-calgary': (125, 'Steering knuckle and control arm exposed during suspension work'),
+    'suspension-control-arm-repair-calgary': (326, 'Wheel well with the suspension apart for control arm repair'),
 }
 
 # original (illustrative) key → real key
