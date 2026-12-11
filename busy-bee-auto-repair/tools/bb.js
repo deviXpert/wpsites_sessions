@@ -156,6 +156,21 @@
       if (title) title.textContent = md || 'Let’s meet your car.';
       if (year) year.textContent = y || 'Year';
       if (km) km.textContent = m ? Number(m).toLocaleString('en-CA') + ' km' : 'Mileage';
+      photo();
+    }
+    /* real Busy Bee customer photo for the chosen make/model (window.BB_VEH from tools/veh_photos.py) */
+    var V = window.BB_VEH, img = $('.bb-veh-img img', sec), cap = $('.bb-veh-cap .elementor-heading-title', sec),
+      note = $('.bb-veh-note .elementor-heading-title', sec), cur = V ? V.d : '';
+    function photo() {
+      if (!V || !img) return;
+      var mk = make ? make.value : '', md = model ? model.value : '', key = V.md[md] || V.mk[mk] || V.d, p = V.ph[key];
+      var exact = !!(V.md[md] || V.mk[mk]);
+      if (cap) cap.textContent = exact ? 'REAL ' + (mk || '').toUpperCase() + ' WE SERVICED' : 'REAL BUSY BEE CUSTOMER VEHICLE';
+      if (note) note.textContent = exact ? p.l : (mk ? 'We service ' + mk + ' too – call to confirm' : 'Photographed at our NE Calgary shop');
+      if (key === cur || !p) return;
+      cur = key; img.style.opacity = 0;
+      setTimeout(function () { img.removeAttribute('srcset'); img.removeAttribute('sizes'); img.src = p.u; img.alt = p.l + ' at Busy Bee Auto Repair, Calgary';
+        img.onload = function () { img.style.opacity = 1; }; }, 220);
     }
     if (make) make.addEventListener('change', function () { filterModels(); upd(); });
     if (model) model.addEventListener('change', upd);
