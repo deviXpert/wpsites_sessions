@@ -526,6 +526,9 @@ def harden_forms(elements):
             st.setdefault('email_subject', 'Website enquiry – ' + st.get('form_name', 'form'))
             st.setdefault('email_content', '[all-fields]')
             st.setdefault('email_from_name', 'Busy Bee website')
+            # email footer: keep date, time, page and IP; drop the browser user-agent and the "Powered by: Elementor" line
+            st['form_metadata'] = ['date', 'time', 'page_url', 'remote_ip']
+            st['form_metadata_2'] = ['date', 'time', 'page_url', 'remote_ip']
             # honeypot with a per-form id (two forms on one page must not share id="form-field-hp")
             hp = 'hp_' + re.sub(r'[^a-z0-9]+', '_', st.get('form_name', 'form').lower()).strip('_')[:20]
             st['form_fields'] = [f for f in st.get('form_fields', []) if f.get('field_type') != 'honeypot']

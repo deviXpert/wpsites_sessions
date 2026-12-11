@@ -375,7 +375,7 @@ body,html{overflow-x:hidden;overflow-x:clip;max-width:100%}
    ========================================================================== */
 .bb-footer{isolation:isolate}
 .bb-footer:before{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(#1a2024 0%,rgb(26 32 36/.92) 50%,#010101 100%)}
-.bb-foot-logo img{height:56px!important;width:auto!important;background:#fff;border-radius:6px;padding:4px 8px;box-sizing:border-box}
+.bb-foot-logo img{height:56px!important;width:auto!important}  /* light logo version (white text) – no white box needed on the dark footer */
 .bb-social .elementor-icon{width:40px;height:40px;border:1px solid rgb(255 255 255/.2);border-radius:9999px;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s,color .2s}
 .bb-social .elementor-icon:hover{background:var(--bb-bee);border-color:var(--bb-bee);color:var(--bb-ink)}
 .bb-social .elementor-icon:hover svg{stroke:var(--bb-ink)}

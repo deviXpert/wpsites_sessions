@@ -34,7 +34,7 @@ def build():
         pad=(0, 0, 56, 0), pad_mobile=(0, 0, 32, 0), border=(dims(0, 0, 1, 0), wht(0.15)))
 
     about = C('About', [
-        IMG('busy-bee-auto-repair-logo', w=151, alt='Busy Bee Auto Repair', name='Logo', href='/', cls='bb-foot-logo', align='left'),
+        IMG('busy-bee-auto-repair-logo-light', w=151, alt='Busy Bee Auto Repair', name='Logo', href='/', cls='bb-foot-logo', align='left'),
         T('<p>You\'ll find us at 324 41 Ave NE, close to Deerfoot Trail and easy to reach from across the city. We see drivers from NE '
           'Calgary, Downtown, Bridgeland, Renfrew, Mayland Heights, Marlborough, and Airdrie.</p>', wht(0.7), M(14, 400, 28),
           mar=(20, 0, 0, 0), w=320, name='Text'),
