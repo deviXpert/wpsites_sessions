@@ -182,5 +182,17 @@
  "triangle-alert": {
   "id": 974,
   "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-triangle-alert.svg"
+ },
+ "car": {
+  "id": 1969,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-car.svg"
+ },
+ "globe": {
+  "id": 1970,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-globe.svg"
+ },
+ "truck": {
+  "id": 1971,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-truck.svg"
  }
 }

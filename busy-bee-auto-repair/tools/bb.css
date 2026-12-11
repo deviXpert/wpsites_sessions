@@ -1049,3 +1049,38 @@ body,html{overflow-x:hidden;overflow-x:clip;max-width:100%}
 @media (min-width:1025px){.bb-auto-sticky{position:sticky!important;top:120px;align-self:flex-start!important}}
 /* Why board: capped at 1440px and centred, as in the reference design (was full-bleed on wide screens) */
 .bb-why-board{max-width:1440px!important;margin-left:auto!important;margin-right:auto!important;width:100%}
+
+/* ===== Brand pages (/brands/…) ===== */
+.bb-make-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.bb-make-links li{margin:0}
+.bb-make-links a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border:1px solid #DCE0DD;border-radius:10px;background:#fff;color:#192124!important;font-weight:700;text-decoration:none!important;transition:background .2s,border-color .2s,transform .2s}
+.bb-make-links a::after{content:"↗";font-weight:800;color:#9AA5A8;transition:color .2s}
+.bb-make-links a:hover{background:#F7D710;border-color:#F7D710;transform:translateY(-2px)}
+.bb-make-links a:hover::after{color:#192124}
+@media (max-width:1023px){.bb-make-links{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:767px){.bb-make-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bb-brand-tile{transition:transform .2s,box-shadow .2s,border-color .2s}
+.bb-brand-tile:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgb(25 33 36/.1);border-color:#F7D710!important}
+.bb-brand-tile .elementor-widget-image img{object-position:left center}
+.bb-owner-board{position:relative;overflow:hidden}
+.bb-owner-board::after{content:"";position:absolute;right:-90px;top:-90px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgb(247 215 16/.16),transparent 70%);pointer-events:none}
+.bb-owner-card{transition:transform .2s,border-color .2s}
+.bb-owner-card:hover{transform:translateY(-3px);border-color:rgb(247 215 16/.5)!important}
+.bb-visit-card{background-color:#F7D710!important}
+.bb-visit-card .bb-hl{color:#192124!important;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.bb-visit-map,.bb-visit-map iframe{border-radius:20px;overflow:hidden;height:100%!important;min-height:300px}
+.bb-chiplinks a{color:inherit!important;text-decoration:none!important}
+.bb-chiplinks li:has(a):hover{background:#F7D710;border-color:#F7D710}
+.bb-brand-cell,.bb-sm-brand{transition:background .2s}
+a.bb-brand-cell:hover,.bb-brand-cell:hover{background:#FFF8C7!important}
+/* Brands mega menu */
+.bb-mega-brands .bb-mega-brand{transition:background .15s}
+.bb-mega-brands .bb-mega-brand:hover{background:#FFF8C7}
+@media (max-width:1023px){
+  .bb-mega-brands .bb-mega-brandcol .e-con:first-child{border:0!important;padding:10px 10px 4px!important;margin:0!important}
+  .bb-mega-brands .bb-mega-brandcol .e-con:first-child .elementor-widget-heading:last-child{display:none}
+  .bb-mega-brands .bb-mega-brand{padding:6px 8px!important}
+}
+/* Home: doc reasons list under the Why board – same 1440px cap as the board */
+.bb-why-reasons{max-width:1440px!important;margin-left:auto!important;margin-right:auto!important;width:100%!important}
+@media (max-width:1023px){.bb-mega-panel .bb-mega-link.bb-mega-brand .elementor-widget-heading:last-child{display:block!important}}

@@ -193,3 +193,11 @@ MCP-Protocol-Version header (wp.py). Still OPEN: Settings → Reading "Discourag
 - Elementor Custom Code "Google Tag Manager (head/body)" and "LocalBusiness schema" are DRAFT – do not republish (would double-load).
   code.py no longer pushes the schema snippet; schema.py is kept only as the source of the JSON-LD text.
 - Elementor Custom Code still holds the site's own design CSS/JS (Styles, Scripts, Performance hints, tabs stylesheet, meta for archives).
+
+## Brand pages (Dec 11 2026)
+- Hub /brands/ (page_brands) + 34 child pages /brands/<make>/ (ids.json page_brand_<slug>), built by tools/build_brand_pages.py
+  from tools/brands.py (models, owner notes, real photo per make where we have one, call-first flag).
+- Yoast title "<Make> Repair Calgary | Busy Bee Auto Repair" + unique meta description per page; hub is cornerstone.
+- Linked from: header "Brands" mega menu (tools/build_inner.py brands_panel), homepage brand logos + group chips,
+  Services page brand strip, footer Company column, and every brand page's "Explore other makes" grid.
+- Rebuild: python3 build_brand_pages.py [hub] [slug …]

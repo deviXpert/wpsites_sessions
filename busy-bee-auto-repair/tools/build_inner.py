@@ -36,12 +36,51 @@ def mega_panel():
              cls='bb-mega-panel')
 
 
+GROUP_ICON = {'European': 'car-front', 'Asian': 'car', 'Domestic': 'truck'}
+
+
+def brand_link(b):
+    return C(b['name'], [ICON(GROUP_ICON[b['group']], 16, color=DK2, bg='#FFF5A8', box=32, radius=8, name='Icon', w='auto',
+                              cls='bb-sw16'),
+                         H(b['name'], 'span', DK2, S(13.5, 750, 18), name='Name')],
+             d='row', ai='center', gap=10, pad=(6, 8), radius=8, href=f"/brands/{b['slug']}/", cls='bb-mega-link bb-mega-brand')
+
+
+def brands_panel():
+    from brands import BRANDS
+    cols = []
+    for g, lead in (('European', 'German, Swedish, Italian &amp; British'), ('Asian', 'Japanese &amp; Korean'),
+                    ('Domestic', 'Trucks, SUVs &amp; family cars')):
+        items = [b for b in BRANDS if b['group'] == g]
+        cols.append(C(g + ' makes', [
+            C('Head', [ICON(GROUP_ICON[g], 18, color=PAPER, bg=DK2, box=36, radius=10, name='Icon', w='auto'),
+                       C('Text', [H(g + ' makes', 'span', DK2, S(13, 850, 18, 0.4, 'uppercase'), name='Title'),
+                                  H(lead, 'span', '#667074', S(11.5, 400, 16), name='Lead')], w='auto')],
+              d='row', ai='center', gap=10, pad=(0, 8, 10, 8), border=(dims(0, 0, 1, 0), '#EEF0EE'), mar=(0, 0, 6, 0)),
+            C('Links', [brand_link(b) for b in items], grid='repeat(2, minmax(0, 1fr))', rows='auto', gap=2),
+        ], cls='bb-mega-brandcol'))
+    grid = C('Brand columns', cols, grid='repeat(3, minmax(0, 1fr))', grid_tablet='1fr', grid_mobile='1fr', rows='auto',
+             rows_tablet='auto', rows_mobile='auto', gap=18)
+    feature = C('Help card', [
+        ICON('globe', 22, color=DK2, bg=YEL, box=44, radius=12, name='Icon', w='auto'),
+        H('34 MAKES. ONE SHOP.', 'p', YEL, S(10, 800, 15, 1.6), mar=(14, 0, 0, 0), name='Eyebrow'),
+        H('Don’t see your make? Just ask.', 'p', PAPER, S(20, 800, 24, -0.4, 'uppercase'), mar=(10, 0, 14, 0), name='Title'),
+        BTN('Call ' + PHONE, TEL, S(13, 800, 19.5), color=DK2, bg=YEL, ic='phone', ic_pos='before', ic_size=16, pad=(12, 18),
+            radius=6, name='Call'),
+        H('All vehicle brands ↗︎', 'p', YEL, S(12, 750, 18), href='/brands/', mar=(18, 0, 0, 0), name='All brands'),
+    ], pad=24, bg=DK2, radius=12, hide='tm')
+    return C('Brands mega panel', [grid, feature], grid='minmax(0, 1fr) 240px', grid_tablet='1fr', grid_mobile='1fr', rows='auto',
+             rows_tablet='auto', rows_mobile='auto', gap=16, pad=18, pad_tablet=(4, 0), pad_mobile=(4, 0), bg=PAPER, radius=16,
+             cls='bb-mega-panel bb-mega-brands')
+
+
 def mega_menu(dark=False):
-    items = [('Home', URL['home'], False), ('Services', URL['services'], True), ('About', URL['about'], False),
-             ('Blog', URL['blog'], False), ('Contact', URL['contact'], False)]
+    items = [('Home', URL['home'], False), ('Services', URL['services'], 'services'), ('Brands', '/brands/', 'brands'),
+             ('About', URL['about'], False), ('Blog', URL['blog'], False), ('Contact', URL['contact'], False)]
+    panels = {'services': mega_panel, 'brands': brands_panel}
     kids = []
     for title, url, drop in items:
-        kids.append({'id': uid(), 'elType': 'container', 'isInner': True, 'elements': [mega_panel()] if drop else [],
+        kids.append({'id': uid(), 'elType': 'container', 'isInner': True, 'elements': [panels[drop]()] if drop else [],
                      'settings': {'content_width': 'full', '_title': title + ' dropdown'}})
     return {'id': uid(), 'elType': 'widget', 'widgetType': 'mega-menu', 'elements': kids, 'settings': {
         '_title': 'Main menu (mega)', 'menu_name': 'Main menu',

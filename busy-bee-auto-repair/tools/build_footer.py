@@ -50,7 +50,7 @@ def build():
     ])
     company = C('Company', [
         eyebrow('Company'),
-        ILIST([('arrow-right', t, u) for t, u in PAGES] + [('arrow-right', 'Book an appointment', '/#book')], t=M(14, 400, 20),
+        ILIST([('arrow-right', t, u) for t, u in PAGES] + [('arrow-right', 'Vehicle brands', '/brands/'), ('arrow-right', 'Book an appointment', '/#book')], t=M(14, 400, 20),
               color=wht(0.65), ic_color=BEE, ic_size=14, gap_=12, mar=(20, 0, 0, 0), name='Company links', cls='bb-foot-links bb-foot-1col'),
     ])
     contact = C('Contact', [

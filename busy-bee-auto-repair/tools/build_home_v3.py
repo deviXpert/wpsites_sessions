@@ -416,6 +416,9 @@ GROUPS = [
 ]
 
 
+from brands import URL as BRAND_URL
+
+
 def brands():
     intro = C('Intro', [
         C('Left', [section_eyebrow('Domestic &amp; import specialists'),
@@ -431,7 +434,7 @@ def brands():
     cells = [C('Brand – ' + n, [IMG(k, w=115, h=62, fit='contain', alt=n + ' logo', name='Logo', width_mobile=px(75),
                                     height_mobile=px(48)),
                                 H(n, 'span', '#5B6467', S(10, 600, 1.5, 0.6, size_m=9), name='Name')],
-               ai='center', jc='center', gap=16, minh=155, minh_mobile=120, bg='#FBFCFB', cls='bb-brand-cell')
+               ai='center', jc='center', gap=16, minh=155, minh_mobile=120, bg='#FBFCFB', href=BRAND_URL[n], cls='bb-brand-cell')
              for k, n in old.BRAND_LOGOS]
     gallery = C('Brand logos', cells, grid='repeat(3, minmax(0, 1fr))', gap=0, rows='auto', radius=20, border=(1, '#E8EBEA'), ov=True,
                 cls='bb-brand-gallery')
@@ -442,7 +445,9 @@ def brands():
             C('Body', [
                 H(title, 'h3', DK, S(18, 800, 23.4, -0.54, 'uppercase'), name='Title'),
                 T(P(lead), '#5A6569', S(13, 400, 22), mar=(10, 0, 0, 0), name='Lead'),
-                T('<ul class="bb-chiplist bb-chiplist-light">' + ''.join(f'<li>{b}</li>' for b in brands_) + '</ul>', DK, S(12, 600, 16),
+                T('<ul class="bb-chiplist bb-chiplist-light bb-chiplinks">' + ''.join(
+                    f'<li><a href="{BRAND_URL[b]}">{b}</a></li>' if b in BRAND_URL else f'<li>{b}</li>' for b in brands_) + '</ul>',
+                  DK, S(12, 600, 16),
                   mar=(14, 0, 14, 0), name='Brands'),
                 T(P(*after), '#5A6569', S(13, 400, 22), name='Text'),
             ], pad=(22, 22, 24, 22)),
@@ -503,7 +508,7 @@ def why():
                                         cls='bb-shrink')], d='row', ai='flex-start', gap=14)
                                 for t, d in WHY_POINTS],
                 grid='repeat(3, minmax(0, 1fr))', grid_tablet='repeat(2, minmax(0, 1fr))', grid_mobile='1fr', rows='auto',
-                rows_tablet='auto', rows_mobile='auto', gap=(28, 32), mar=(40, 0, 0, 0), pad=(0, 8))
+                rows_tablet='auto', rows_mobile='auto', gap=(28, 32), mar=(40, 0, 0, 0), pad=(0, 8), cls='bb-why-reasons')
     sec['elements'] = [board, reasons]
     sec['settings']['_title'] = '04 · Why Busy Bee'
     return sec

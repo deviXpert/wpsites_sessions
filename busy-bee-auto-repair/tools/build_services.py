@@ -148,14 +148,16 @@ def services_grid():
 
 # ---------------------------------------------------------------- brands marquee
 def brands():
+    from brands import URL as BRAND_URL
     logos = dict((name, key) for key, name in home.BRAND_LOGOS)
 
     def cell(b):
         if b in logos:
             return C(b, [IMG(logos[b], w=90, h=40, fit='contain', alt=b, name='Logo'),
                          H(b, 'span', '#273034', S(11, 800, 16.5), align='center', name='Name')],
-                     ai='center', jc='center', gap=12, w=150, minh=83, cls='bb-sm-brand')
-        return C(b, [H(b, 'span', '#273034', S(18, 800, 27), align='center', name='Name')], ai='center', jc='center', w=150, minh=83, cls='bb-sm-brand')
+                     ai='center', jc='center', gap=12, w=150, minh=83, href=BRAND_URL[b], cls='bb-sm-brand')
+        return C(b, [H(b, 'span', '#273034', S(18, 800, 27), align='center', name='Name')], ai='center', jc='center', w=150, minh=83,
+                 href=BRAND_URL[b], cls='bb-sm-brand')
     group = C('Brand group', [cell(b) for b in home.ALL_BRANDS], d='row', gap=20, pad=(0, 20, 0, 0), w=cu('max-content'))
     return C('Brands', [
         C('Title wrap', [title('All makes.', 'Expert care.', mar=(0, 0, 0, 0))], w=cu('min(1236px, 100%)'), mar=(0, 'auto'),

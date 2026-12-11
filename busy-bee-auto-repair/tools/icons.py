@@ -16,7 +16,8 @@ def collect():
     for k in build_service_pages.PAGES: build_service_pages.build(k)
     build_pages.about(); build_pages.contact(); build_blog.single(); build_blog.archive()
     build_header.build(); build_footer.build(); build_home.build(); build_services.build()
-    import build_home_v2, build_404; build_home_v2.build(); build_404.build()
+    import build_home_v3, build_404, build_brand_pages; build_home_v3.build(); build_404.build(); build_brand_pages.build_hub()
+    build_brand_pages.build_brand(build_brand_pages.BRANDS[0])
     for p in build_popups.POPUPS:
         build_popups.popup(*p)
     return sorted(el.USED_ICONS)
