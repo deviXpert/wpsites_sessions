@@ -380,6 +380,40 @@ def review_buttons(dark=True, write='#write-review'):
                         text_padding_mobile=dims(16, 20), link={'url': GOOGLE_REVIEW_URL, 'is_external': 'on', 'nofollow': ''}))
     return C(btns, 'Review Buttons', row=True, flex_wrap='wrap', flex_gap=gap(14), flex_direction_mobile='row')
 
+RV_CAROUSEL_JS = """<div class="qw-rv-nav" role="group" aria-label="Customer reviews carousel">
+<button type="button" class="qw-rv-prev" aria-label="Previous reviews"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+<div class="qw-rv-dots"></div>
+<button type="button" class="qw-rv-next" aria-label="Next reviews"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+</div>
+<script>
+(function(){
+  function init(){
+    var track = document.querySelector('.qw-rv-carousel .glsr-reviews'), nav = document.querySelector('.qw-rv-nav');
+    if (!track || !nav) return;
+    var items = track.querySelectorAll('.glsr-review'), dotsBox = nav.querySelector('.qw-rv-dots'), page = 0, pages = 1, per = 1, timer = null, paused = false;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function layout(){
+      per = Math.max(1, Math.round(track.clientWidth / (items[0].getBoundingClientRect().width + 16)));
+      pages = Math.ceil(items.length / per);
+      nav.style.display = pages > 1 ? '' : 'none';
+      dotsBox.innerHTML = '';
+      for (var i = 0; i < pages; i++) { var d = document.createElement('button'); d.type = 'button'; d.setAttribute('aria-label', 'Show reviews ' + (i + 1) + ' of ' + pages); d.onclick = (function(n){ return function(){ go(n); }; })(i); dotsBox.appendChild(d); }
+      mark();
+    }
+    function go(n){ page = (n + pages) % pages; var t = items[Math.min(page * per, items.length - 1)]; track.scrollTo({ left: t.offsetLeft - track.offsetLeft, behavior: still ? 'auto' : 'smooth' }); mark(); }
+    function mark(){ [].forEach.call(dotsBox.children, function(d, i){ d.setAttribute('aria-current', i === page ? 'true' : 'false'); }); }
+    track.addEventListener('scroll', function(){ var w = items[0].getBoundingClientRect().width + 16; var n = Math.round((track.scrollLeft) / (w * per)); if (n !== page && n < pages) { page = n; mark(); } }, { passive: true });
+    nav.querySelector('.qw-rv-prev').onclick = function(){ go(page - 1); };
+    nav.querySelector('.qw-rv-next').onclick = function(){ go(page + 1); };
+    [track, nav].forEach(function(el){ el.addEventListener('mouseenter', function(){ paused = true; }); el.addEventListener('mouseleave', function(){ paused = false; }); el.addEventListener('focusin', function(){ paused = true; }); el.addEventListener('focusout', function(){ paused = false; }); el.addEventListener('touchstart', function(){ paused = true; }, { passive: true }); });
+    if (!still) timer = setInterval(function(){ if (!paused && !document.hidden) go(page + 1); }, 6000);
+    var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(layout, 200); });
+    layout();
+  }
+  if (document.readyState !== 'loading') init(); else document.addEventListener('DOMContentLoaded', init);
+})();
+</script>"""
+
 def home_reviews():
     """Home page block: latest approved reviews + invitation to write one (Site Reviews widgets)."""
     head = HEAD('Customer Reviews', 'What Our <span class="qw-hl">Customers Say</span>',
@@ -387,8 +421,9 @@ def home_reviews():
     btns = C([BTN('Write a Review', page_url('reviews') + '#write-review', 'gold', 'fas fa-pen', align_mobile='justify', _element_width_mobile='inherit'),
               BTN('Read All Reviews', page_url('reviews'), 'outline', 'fas fa-arrow-right', align_mobile='justify', _element_width_mobile='inherit')],
              'Review Buttons', row=True, flex_wrap='wrap', flex_gap=gap(14), flex_direction_mobile='row', flex_justify_content='center')
-    body = C([review_list(3, pagination=False), btns], 'Reviews Body', width=px(960), width_tablet=px(100, '%'), flex_gap=gap(24), _margin=dims(24, 0, 0, 0))
-    return SECTION(head + [body], 'Home Reviews', bg='white', flex_align_items='center')
+    car = review_list(12, pagination=False); car['settings']['_css_classes'] = 'qw-rv-carousel'
+    body = C([car, W('html', 'Review Carousel Controls', html=RV_CAROUSEL_JS), btns], 'Reviews Body', flex_gap=gap(20), _margin=dims(24, 0, 0, 0))
+    return SECTION(head + [body], 'Home Reviews', bg='white', flex_align_items='stretch')
 
 def reviews():
     seed('reviews')

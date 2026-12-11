@@ -4,6 +4,12 @@
 Old live site being replaced: https://qualitywaterproofinginc.ca · Client reference (for structure only): https://rccwaterproofing.com
 Cloud environment: "Quality WaterProofing" (allowlist has the staging host, the old site and the reference site).
 
+## ⚠️⚠️ Since Dec 9: another admin edits the live site in Elementor
+User 2 ("Quality Waterproofing Team", login awais) has edited **every page, header, footer and 404** directly in Elementor (Dec 9–10, e.g. a new "Cost" section on Home).
+**Do not rebuild pages from build.py any more.** `el.put()` now refuses to push to anything whose newest revision is by another user (override only with `QW_FORCE=1` after agreeing it with the user).
+Make changes by fetching the live `_elementor_data`, patching the specific widget/section, and saving it back.
+On Dec 11 my Home rebuild accidentally overwrote their Dec 10 version for a few minutes; it was restored from revision 559 and only the reviews section was patched (backup: `tools/backups/home_rev559_awais_2026-12-10.json`).
+
 ## ⚠️ Before doing anything in a new session
 1. Credentials come from env vars only: `WP_URL`, `WP_USER`, `WP_APP_PASSWORD`. Never paste them in chat.
 2. `tools/wp.py` and `tools/mcp.sh` **refuse to run unless the host is `meteoric-cornflowerblue-pheasant-37.hostingersite.com`** (override with `QW_EXPECTED_HOST` only if the site really moved). Other clients live in this repo.
@@ -105,3 +111,7 @@ python3 yoast.py                                                        # push Y
 - Address → **31 St Dennis Dr, North York, ON** (no postal code given by client – add it to `ADDRESS*`, `MAPS_URL` in el.py and the JSON-LD in build.py when known). Replaces 1 Deauville Ln everywhere (footer, estimate sections, Contact card + map, schema).
 - Email → **qualitywaterproofinginc@gmail.com** (display, mailto links, all form notifications via `EMAIL`).
 - Facebook/Instagram icons in header top bar (desktop/tablet), footer + Contact. Links (`FB`/`IG` in build.py, updated Dec 8 by client): facebook.com/profile.php?id=61574993967402, instagram.com/qualitywaterproofing/ – also in the LocalBusiness JSON-LD `sameAs`.
+
+## Home review carousel (Dec 11)
+- The Site Reviews list in Home's "What Our Customers Say" section is a CSS scroll-snap carousel: widget class `qw-rv-carousel` (display 12, no pagination) + HTML widget "Review Carousel Controls" (`RV_CAROUSEL_JS` in build.py: arrows, dots, 6s autoplay that pauses on hover/focus/touch, off for reduced-motion). Styles in kit Custom CSS. 3 per slide desktop, 2 tablet, 1 (88% + peek) mobile.
+- Stays dynamic: newly approved reviews appear automatically. Patched into the live page (not rebuilt).

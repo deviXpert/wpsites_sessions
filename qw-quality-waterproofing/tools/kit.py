@@ -54,6 +54,30 @@ S={
 .qw-dark .qw-hl{color:#D9B661}
 .qw-dark .qw-light .qw-hl{color:#A9822F}
 .qw-light .qw-hl{color:#86651C}  /* small headings inside light cards need the darker gold for AA contrast */
+/* Home review carousel – Site Reviews list turned into a scroll-snap slider (stays dynamic: newly approved reviews appear automatically) */
+.qw-rv-carousel .glsr-reviews{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:6px 2px 18px}
+.qw-rv-carousel .glsr-reviews::-webkit-scrollbar{display:none}
+.qw-rv-carousel .glsr-review{flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start;background:#fff;border:1px solid #E3E6EC;border-top:4px solid #C9A24B;border-radius:6px;padding:26px 26px 22px;box-shadow:0 14px 34px rgba(14,20,32,.07);margin:0!important;
+  display:grid!important;grid-template-columns:40px 1fr;grid-template-rows:auto auto auto 1fr auto;grid-template-areas:none!important;column-gap:12px;row-gap:10px;align-items:start}
+.qw-rv-carousel .glsr-review>*{margin:0!important}
+.qw-rv-carousel .glsr-review-title{grid-area:1/1/2/3!important}
+.qw-rv-carousel .glsr-review-rating{grid-area:2/1/3/3!important}
+.qw-rv-carousel .glsr-review-date{grid-area:3/1/4/3!important}
+.qw-rv-carousel .glsr-review-content{grid-area:4/1/5/3!important}
+.qw-rv-carousel .glsr-review-avatar{grid-area:5/1/6/2!important}
+.qw-rv-carousel .glsr-review-author{grid-area:5/2/6/3!important;align-self:center;font-weight:600;color:#0E1420}
+.qw-rv-carousel .glsr-review-rating,.qw-rv-carousel .glsr-star-rating{justify-content:flex-start!important;text-align:left}
+.qw-rv-carousel .glsr-review-title h4{font-family:Sora,sans-serif;font-size:19px;line-height:1.3;margin:0;color:#0E1420}
+.qw-rv-carousel .glsr-review-date{font-size:14px;color:#4B5565}
+.qw-rv-carousel .glsr-review-content p{margin:0}
+@media(max-width:1024px){.qw-rv-carousel .glsr-review{flex-basis:calc((100% - 24px)/2)}}
+@media(max-width:767px){.qw-rv-carousel .glsr-reviews{gap:16px}.qw-rv-carousel .glsr-review{flex-basis:88%;padding:22px}}
+.qw-rv-nav{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:6px}
+.qw-rv-nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid #0E1420;background:#fff;color:#0E1420;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background .2s,color .2s}
+.qw-rv-nav button:hover,.qw-rv-nav button:focus-visible{background:#0E1420;color:#fff}
+.qw-rv-dots{display:flex;gap:8px}
+.qw-rv-dots button{width:10px;height:10px;min-width:10px;border:0;padding:0;border-radius:5px;background:#D7DCE4;transition:width .25s,background .25s}
+.qw-rv-dots button[aria-current="true"]{width:26px;background:#C9A24B}
 /* 404 page (Theme Builder) – remove Astra's boxed wrapper */
 .error404 .site-content .ast-container{max-width:100%;padding-left:0!important;padding-right:0!important;display:block}
 .error404 #primary{margin:0;padding:0;width:100%}

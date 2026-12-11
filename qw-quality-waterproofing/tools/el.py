@@ -249,7 +249,18 @@ def FORM(name='Free Estimate Request', compact=False, service_default=None):
 def SPACER(h): return W('spacer', 'Spacer', space=px(h))
 
 # ---------- write / regenerate ----------
+def edited_by_others(post_id, kind='pages'):
+    """True if the newest revision of this page/template was made by a different WordPress user than the API user
+    (someone edited it in the Elementor editor) – pushing a rebuild would wipe their work."""
+    me = wp.req('wp/v2/users/me?_fields=id')['id']
+    rv = wp.req(f'wp/v2/{kind}/{post_id}/revisions?context=edit&per_page=1&_fields=id,author,modified')
+    return rv[0] if isinstance(rv, list) and rv and rv[0]['author'] != me else None
+
 def put(post_id, elements, kind='pages', extra=None, settings=None):
+    who = None if os.environ.get('QW_FORCE') else edited_by_others(post_id, kind)
+    if who:
+        print(f"{post_id} SKIPPED – last edited in WordPress by user {who['author']} at {who['modified']}. Patch the live data instead, or set QW_FORCE=1 to overwrite.")
+        return {}
     body = {'meta': {'_elementor_data': json.dumps(elements), '_elementor_edit_mode': 'builder', '_elementor_template_type': 'wp-page' if kind == 'pages' else extra.pop('_ttype')}}
     if settings is not None: body['meta']['_elementor_page_settings'] = settings
     if extra: body.update(extra)
