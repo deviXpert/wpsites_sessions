@@ -1047,3 +1047,5 @@ body,html{overflow-x:hidden;overflow-x:clip;max-width:100%}
 .bb-contact-val a[href^="tel"]{white-space:nowrap;overflow-wrap:normal}
 /* Auto-sticky column chosen by bb.js (desktop only) */
 @media (min-width:1025px){.bb-auto-sticky{position:sticky!important;top:120px;align-self:flex-start!important}}
+/* Why board: capped at 1440px and centred, as in the reference design (was full-bleed on wide screens) */
+.bb-why-board{max-width:1440px!important;margin-left:auto!important;margin-right:auto!important;width:100%}
