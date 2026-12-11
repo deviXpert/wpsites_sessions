@@ -219,7 +219,7 @@ def book(heading='Need your car checked <em>today?</em>', photo_key='engine-repa
     ], pad=32, pad_mobile=(32, 28))
     return C('Request', [C('Card', [photo, right], grid='1fr 1fr', grid_tablet='1fr', grid_mobile='1fr', rows='auto', rows_tablet='auto',
                            rows_mobile='auto', gap=0, bg=DK2, radius=12, ov=True)],
-             tag='section', id_='service-book', pad=(0, 32), pad_tablet=(0, 24), pad_mobile=(0, 24), w=cu('min(1300px, 100%)'),
+             tag='section', id_='service-book', pad=(0, 32, 80, 32), pad_tablet=(0, 24, 64, 24), pad_mobile=(0, 24, 48, 24), w=cu('min(1300px, 100%)'),
              mar=(0, 'auto'), cls='bb-sys')
 
 
