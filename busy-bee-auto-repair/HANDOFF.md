@@ -186,3 +186,10 @@ MCP-Protocol-Version header (wp.py). Still OPEN: Settings → Reading "Discourag
 - Category archives have their own template ("Busy Bee – Category archive") so their H1 differs from /blog/.
 - QA: `node tools/seo_deep.js tools/seo_urls.txt` (head tags, uniqueness, outline, images, links, schema) and
   `node tools/seo_outline.js tools/seo_urls.txt -v` (full heading outline per page). Dec 2026: 20 URLs, 0 issues.
+
+## Tracking & schema snippets live in Header Footer Code Manager (Dec 11 2026)
+- Client keeps all tracking/schema snippets in HFCM: #1 "head codes" (standard GTM-MSPTD7SX head code + LocalBusiness JSON-LD),
+  #2 "gtm body" (GTM noscript). GA4 G-FRP6S09Y9B fires only via GTM – verified 1 page_view per page load.
+- Elementor Custom Code "Google Tag Manager (head/body)" and "LocalBusiness schema" are DRAFT – do not republish (would double-load).
+  code.py no longer pushes the schema snippet; schema.py is kept only as the source of the JSON-LD text.
+- Elementor Custom Code still holds the site's own design CSS/JS (Styles, Scripts, Performance hints, tabs stylesheet, meta for archives).
