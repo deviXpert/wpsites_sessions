@@ -65,13 +65,7 @@ ARCHIVE_SNIPPETS = {
         f'<meta property="og:image" content="{_img}">\n<meta property="og:image:width" content="{_media["w"]}">\n'
         f'<meta property="og:image:height" content="{_media["h"]}">\n<meta property="og:image:type" content="image/webp">\n'
         f'<meta name="twitter:image" content="{_img}">'),
-    'snippet_meta_category': ('Busy Bee – Meta: category archives', ('include', 'archive', 'category'),
-        '<!-- Busy Bee – description for category archives (Yoast term descriptions are not writable over the API) -->\n'
-        + '\n'.join(f'<meta {a}="{k}" content="{_h.escape(v, quote=True)}">' for a, k, v in (
-            ('name', 'description', 'All car care articles from Busy Bee Auto Repair in NE Calgary: warning lights, winter tires, '
-                                    'oil changes, brakes and routine maintenance.'),
-            ('property', 'og:description', 'All car care articles from Busy Bee Auto Repair in NE Calgary: warning lights, winter '
-                                           'tires, oil changes, brakes and routine maintenance.')))),
+    # 'Meta: category archives' removed Dec 11 2026 – category pages are noindex and kept out of the sitemap.
 }
 for key, (title, (t, n, sub), code) in ARCHIVE_SNIPPETS.items():
     if DRY:
