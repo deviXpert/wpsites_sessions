@@ -108,8 +108,10 @@ def section():
             show_all_galleries='yes', show_all_galleries_label='All work', image_border_radius={'unit': 'px', 'top': 14, 'right': 14,
                                                                                                  'bottom': 14, 'left': 14, 'isLinked': True},
             overlay_background='yes', image_hover_animation='grow', cls='bb-work-gallery')
+    eyebrow = home.eyebrow_dot('Our work')
+    eyebrow['settings']['flex_justify_content'] = 'center'   # centred like the heading and intro under it
     head = C('Gallery heading', [
-        home.eyebrow_dot('Our work'),
+        eyebrow,
         H('Real Repairs from Our Calgary Workshop', 'h2', INK, M(44, 800, 1.06, tt='uppercase', size_m=28), align='center',
           mar=(12, 0, 0, 0), name='Heading (H2)'),
         T('<p>A look inside Busy Bee Auto Repair &amp; Tire Shop: engines, brakes, tires and the vehicles Calgary drivers trust us with '
