@@ -185,3 +185,11 @@ for name, slug, group, phrase, models, notes, call_first in B:
                        hero=hero, intro_photo=intro, real_make=slug in REAL))
 BY_SLUG = {b['slug']: b for b in BRANDS}
 URL = {b['name']: f"/brands/{b['slug']}/" for b in BRANDS}
+
+# Logos: monochrome brand marks (simple-icons, CC0 SVGs, uploaded as icons "brand-<slug>"); Dodge and GMC use the colour logo
+# files already in the Media Library; makes without a free logo (Buick, Genesis, Lexus, Lincoln) show their name only.
+import os as _os
+_HERE = _os.path.dirname(_os.path.abspath(__file__))
+for _b in BRANDS:
+    _b['logo_icon'] = 'brand-' + _b['slug'] if _os.path.exists(_os.path.join(_HERE, 'lucide', f"brand-{_b['slug']}.svg")) else None
+    _b['logo_img'] = {'dodge': 'dodge-logo', 'gmc': 'gmc-logo'}.get(_b['slug'])

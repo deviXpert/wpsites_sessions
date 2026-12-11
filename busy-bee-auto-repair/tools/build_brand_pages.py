@@ -199,7 +199,9 @@ GROUP_INTRO = {
 
 
 def brand_tile(b):
-    kids = [H(b['name'], 'h3', DK2, S(17, 850, 22, -0.2, 'uppercase'), name='Name'),
+    from build_inner import brand_logo
+    logo = brand_logo(b, size=26, box=48)
+    kids = ([logo] if logo else []) + [H(b['name'], 'h3', DK2, S(17, 850, 22, -0.2, 'uppercase'), name='Name'),
              H(' · '.join(b['models']), 'p', '#667074', S(12, 500, 18), name='Models'),
              C('Link', [H(f'{b["name"]} repair', 'span', DK2, S(11, 800, 16), name='Label'),
                         ICON('arrow-up-right', 14, color=DK2, name='Arrow', w='auto')], d='row', ai='center', gap=8, mar=(6, 0, 0, 0))]

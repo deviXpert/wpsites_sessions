@@ -194,5 +194,173 @@
  "truck": {
   "id": 1971,
   "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-truck.svg"
+ },
+ "brand-acura": {
+  "id": 1977,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-acura.svg"
+ },
+ "brand-alfa-romeo": {
+  "id": 1978,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-alfa-romeo.svg"
+ },
+ "brand-audi": {
+  "id": 1979,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-audi.svg"
+ },
+ "brand-bmw": {
+  "id": 1980,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-bmw.svg"
+ },
+ "brand-cadillac": {
+  "id": 1981,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-cadillac.svg"
+ },
+ "brand-chevrolet": {
+  "id": 1982,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-chevrolet.svg"
+ },
+ "brand-chrysler": {
+  "id": 1983,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-chrysler.svg"
+ },
+ "brand-fiat": {
+  "id": 1984,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-fiat.svg"
+ },
+ "brand-ford": {
+  "id": 1985,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-ford.svg"
+ },
+ "brand-honda": {
+  "id": 1986,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-honda.svg"
+ },
+ "brand-hyundai": {
+  "id": 1987,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-hyundai.svg"
+ },
+ "brand-infiniti": {
+  "id": 1988,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-infiniti.svg"
+ },
+ "brand-jeep": {
+  "id": 1989,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-jeep.svg"
+ },
+ "brand-kia": {
+  "id": 1990,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-kia.svg"
+ },
+ "brand-land-rover": {
+  "id": 1991,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-land-rover.svg"
+ },
+ "brand-mazda": {
+  "id": 1992,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-mazda.svg"
+ },
+ "brand-mercedes-benz": {
+  "id": 1993,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-mercedes-benz.svg"
+ },
+ "brand-mitsubishi": {
+  "id": 1994,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-mitsubishi.svg"
+ },
+ "brand-nissan": {
+  "id": 1995,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-nissan.svg"
+ },
+ "brand-porsche": {
+  "id": 1996,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-porsche.svg"
+ },
+ "brand-ram": {
+  "id": 1997,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-ram.svg"
+ },
+ "brand-skoda": {
+  "id": 1998,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-skoda.svg"
+ },
+ "brand-smart": {
+  "id": 1999,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-smart.svg"
+ },
+ "brand-subaru": {
+  "id": 2000,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-subaru.svg"
+ },
+ "brand-suzuki": {
+  "id": 2001,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-suzuki.svg"
+ },
+ "brand-toyota": {
+  "id": 2002,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-toyota.svg"
+ },
+ "brand-volkswagen": {
+  "id": 2003,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-volkswagen.svg"
+ },
+ "brand-volvo": {
+  "id": 2004,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-brand-volvo.svg"
+ },
+ "activity": {
+  "id": 2011,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-activity.svg"
+ },
+ "arrow-down-up": {
+  "id": 2012,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-arrow-down-up.svg"
+ },
+ "audio-lines": {
+  "id": 2013,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-audio-lines.svg"
+ },
+ "cloud": {
+  "id": 2014,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-cloud.svg"
+ },
+ "construction": {
+  "id": 2015,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-construction.svg"
+ },
+ "droplet": {
+  "id": 2016,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-droplet.svg"
+ },
+ "fan": {
+  "id": 2017,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-fan.svg"
+ },
+ "filter": {
+  "id": 2018,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-filter.svg"
+ },
+ "key-round": {
+  "id": 2019,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-key-round.svg"
+ },
+ "lightbulb": {
+  "id": 2020,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-lightbulb.svg"
+ },
+ "move-horizontal": {
+  "id": 2021,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-move-horizontal.svg"
+ },
+ "plug-zap": {
+  "id": 2022,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-plug-zap.svg"
+ },
+ "radar": {
+  "id": 2023,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-radar.svg"
+ },
+ "zap": {
+  "id": 2024,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lucide-zap.svg"
  }
 }

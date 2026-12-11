@@ -10,6 +10,7 @@ import build_services as svc
 from common import *
 from sitemap import SERVICE_PAGES
 from service_content import PAGES
+import svc_layouts as L
 
 DK2 = svc.DK2
 META = {k: dict(label=l, url=u, icon=ic, summary=sm, photo=ph) for k, l, u, ic, sm, ph in SERVICE_PAGES}
@@ -33,7 +34,7 @@ def sec_list(head, em, items):
                          rows='auto', rows_tablet='auto', rows_mobile='auto', gap=14)])
 
 
-def sec_signs(head, items, photo, ic='triangle-alert'):
+def sec_signs(head, items, photo, ic='triangle-alert', flip=False):
     left = C('Photo', [
         IMG(photo, w=pct(100), h=cu('100%'), fit='cover', alt='', name='Photo', cls='bb-sm-card-img'),
         C('Copy', [H('KNOW THE SIGNS' if ic != 'check' else 'WHAT YOU GET', 'p', YEL, S(11, 800, 16.5, 1.76), name='Eyebrow'),
@@ -48,8 +49,7 @@ def sec_signs(head, items, photo, ic='triangle-alert'):
         for t in items] + [BTN('Book an inspection', '#book', S(13, 800, 19.5), color=DK2, bg=YEL, ic='arrow-up-right', ic_size=16,
                                pad=(14, 22), radius=6, mar=(24, 0, 0, 0), name='Book')],
         pad=(30, 34), pad_mobile=(20, 22), bg='#F3F3E7', radius=12, jc='center')
-    return wrap(head, [C('Grid', [left, lst], grid='0.9fr 1.1fr', grid_tablet='1fr', grid_mobile='1fr', rows='auto', rows_tablet='auto',
-                         rows_mobile='auto', gap=20)])
+    return wrap(head, [L._grid2(left, lst, flip, ratio=('0.9fr', '1.1fr'), gap=20, ai='stretch')])
 
 
 def sec_steps(head, em, items):
@@ -64,8 +64,8 @@ def sec_steps(head, em, items):
                          rows_mobile='auto', gap=24)])
 
 
-def sec_text(head, paras, photo):
-    return wrap(head, [C('Grid', [
+def sec_text(head, paras, photo, flip=False):
+    return wrap(head, [L._grid2(*[
         C('Copy', [H(head, 'h2', DK2, S(34, 850, 1.08, -1.2, 'uppercase', size_m=28, ls_m=-0.8), name='Title')] +
           [T(f'<p>{p}</p>', '#4B5558', S(15, 400, 26), mar=(16, 0, 0, 0), name='Text') for p in paras] +
           [C('Actions', [svc.yellow_btn('Call ' + PHONE, TEL, ic='phone', name='Call'),
@@ -74,8 +74,7 @@ def sec_text(head, paras, photo):
              d='row', wrap='wrap', gap=12, mar=(24, 0, 0, 0))],
           jc='center', pad=(10, 0)),
         IMG(photo, w=pct(100), h=cu('100%'), fit='cover', alt='', radius=12, name='Photo', cls='bb-fill-img'),
-    ], grid='1fr 1fr', grid_tablet='1fr', grid_mobile='1fr', rows='auto', rows_tablet='auto', rows_mobile='auto', gap=40, gap_mobile=24,
-        ai='stretch')])
+    ], flip, ratio=('1fr', '1fr'), gap=40, ai='stretch')])
 
 
 def sec_rich(head, html, photo=None):
@@ -113,7 +112,7 @@ def _eyebrow(txt):
     return H(txt, 'p', '#7A6A00', S(11, 800, 16.5, 1.76), name='Eyebrow', cls='bb-nowrap')
 
 
-def sec_feature(head, html, ic, eyebrow):
+def sec_feature(head, html, ic, eyebrow, flip=False, tint=False):
     """Editorial split: sticky icon + heading on the left, copy in a white card on the right."""
     side = C('Side', [_badge(ic), _eyebrow(eyebrow),
                       H(head, 'h2', DK2, S(34, 850, 1.1, -1.1, 'uppercase', size_m=26, ls_m=-0.6), name='Title'),
@@ -121,10 +120,9 @@ def sec_feature(head, html, ic, eyebrow):
                         mar=(6, 0, 0, 0), name='Ask', cls='bb-ask')],
              gap=14, cls='bb-sticky-side')
     card = C('Card', [T(html, '#3F4A4D', S(16, 400, 27, size_m=15, lh_m=25), name='Text', cls='bb-rich')],
-             pad=(34, 38), pad_mobile=(24, 20), bg=PAPER, radius=18, border=(1, '#E4E7E3'), cls='bb-feature-card')
-    return wrap(head, [C('Grid', [side, card], grid='0.82fr 1.18fr', grid_tablet='1fr', grid_mobile='1fr', rows='auto',
-                         rows_tablet='auto', rows_mobile='auto', gap=48, gap_tablet=22, gap_mobile=18, ai='start')],
-                pad=(44, 32), pad_mobile=(30, 22))
+             pad=(34, 38), pad_mobile=(24, 20), bg='#F3F4EE' if tint else PAPER, radius=18,
+             **({} if tint else {'border': (1, '#E4E7E3')}), cls='bb-feature-card' + (' bb-feature-tint' if tint else ''))
+    return wrap(head, [L._grid2(side, card, flip, gap=48)], pad=(44, 32), pad_mobile=(30, 22))
 
 
 def sec_photo(head, html, photo, ic, eyebrow, left=False):
@@ -165,35 +163,58 @@ PHOTO_POOL = {k: v['pool'] + _SHOP for k, v in _PLAN.items()}  # service photos 
 
 
 def dress(key, sections):
-    """Give plain 'rich' sections a look: why-us band, photo (alternating sides) or editorial split, in rotation."""
+    """Plan the page: give plain 'rich' sections a look, pick a layout for every 'cards' block (never the same twice in a row)
+    and alternate the heading side of every two-column section (L, R, L, R …).  Returns [(section tuple, render options)]."""
     c, m = PAGES[key], META[key]
     hero = c['photos'][0]
     used = {hero} | {s[3] for s in sections if s[0] == 'rich' and len(s) > 3 and s[3]}
     pool = list(dict.fromkeys(p for p in PHOTO_POOL.get(key, []) if p not in used))
     eyebrow = m['label'].upper().replace('&', '&amp;')
-    out, n, left = [], 0, False
+    out, n, feats = [], 0, 0
     for s in sections:
         if s[0] != 'rich':
-            out.append(s)
+            out.append([s, {}])
             continue
         head, html = s[1], s[2]
         fixed = s[3] if len(s) > 3 else None
         if 'why choose' in head.lower():
-            out.append(('why', head, html, eyebrow))
+            out.append([('why', head, html, eyebrow), {}])
             continue
         ic = _icon_for(head, m['icon'])
         if fixed == hero and pool:  # never show the hero photo twice on one page
             fixed = pool.pop(0)
+        prev = out[-1][0][0] if out else None
         if fixed:
-            out.append(('photo', head, html, fixed, ic, eyebrow, left))
-            left = not left
-        elif n % 2 == 0 and pool and '<table' not in html:
-            out.append(('photo', head, html, pool.pop(0), ic, eyebrow, left))
-            left = not left
+            out.append([('photo', head, html, fixed, ic, eyebrow), {}])
+        elif (n % 2 == 0 or prev == 'feature') and pool and '<table' not in html:
+            out.append([('photo', head, html, pool.pop(0), ic, eyebrow), {}])
         else:
-            out.append(('feature', head, html, ic, eyebrow))
+            out.append([('feature', head, html, ic, eyebrow), {'tint': feats % 2 == 1}])
+            feats += 1
         n += 1
-    return out
+    # card blocks → layouts
+    card_items = [o for o in out if o[0][0] == 'cards']
+    for o, lay in zip(card_items, L.pick_layouts([o[0][3] for o in card_items])):
+        o[1]['layout'] = lay
+        if lay == 'accordion' and pool:
+            o[1]['photo'] = pool.pop(0)
+    # heading side alternation over every two-column section
+    side_right = False
+    for o in out:
+        k = o[0][0]
+        two = k in ('photo', 'feature', 'signs', 'text') or (k == 'cards' and o[1].get('layout') in L.TWO_COL)
+        if not two:
+            continue
+        o[1]['flip'] = side_right
+        side_right = not side_right
+    return [tuple(o) for o in out]
+
+
+def render_cards(s, opts, label, ic):
+    _, head, intro, cards, *rest = s
+    outro = rest[1] if len(rest) > 1 else None
+    return L.CARD_LAYOUTS[opts['layout']](head, intro, cards, outro, label, L.icon_for(head, 0, ic), flip=opts.get('flip', False),
+                                          photo=opts.get('photo'))
 
 
 def sec_cards(head, intro, cards, numbered=True, outro=None, cols=3):
@@ -267,17 +288,26 @@ def faq_heading(c):
     if not h:
         return 'Questions?<br><em>Clear answers.</em>'
     lead, _, topic = h.partition(' About ')
-    return f'<span class="bb-faq-long">{lead} about <em>{topic}</em></span>' if topic else f'<span class="bb-faq-long">{h}</span>'
+    if not topic:
+        return f'<span class="bb-faq-long">{h}</span>'
+    import h2_highlight
+    w = h2_highlight.pick(topic)
+    import re
+    topic = re.sub(rf'\b({re.escape(w)})\b', r'<span class="bb-hl">\1</span>', topic, count=1, flags=re.I) if w else topic
+    return f'<span class="bb-faq-long">{lead} about {topic}</span>'
 
 
 def build(key):
     c, m = PAGES[key], META[key]
     el.seed('svc-' + key)
-    kinds = {'list': lambda s: sec_list(*s[1:]), 'signs': lambda s: sec_signs(s[1], s[2], c['photos'][-1], *s[3:]),
-             'steps': lambda s: sec_steps(*s[1:]), 'text': lambda s: sec_text(*s[1:]), 'callout': lambda s: sec_callout(*s[1:]),
-             'prices': lambda s: sec_prices(*s[1:]), 'rich': lambda s: sec_rich(*s[1:]),
-             'cards': lambda s: sec_cards(*s[1:]), 'feature': lambda s: sec_feature(*s[1:]),
-             'photo': lambda s: sec_photo(*s[1:]), 'why': lambda s: sec_why(*s[1:])}
+    label = m['label'].upper().replace('&', '&amp;')
+    kinds = {'list': lambda s, o: sec_list(*s[1:]),
+             'signs': lambda s, o: sec_signs(s[1], s[2], c['photos'][-1], *s[3:], flip=o.get('flip', False)),
+             'steps': lambda s, o: sec_steps(*s[1:]), 'text': lambda s, o: sec_text(*s[1:], flip=o.get('flip', False)),
+             'callout': lambda s, o: sec_callout(*s[1:]), 'prices': lambda s, o: sec_prices(*s[1:]),
+             'rich': lambda s, o: sec_rich(*s[1:]), 'cards': lambda s, o: render_cards(s, o, label, m['icon']),
+             'feature': lambda s, o: sec_feature(*s[1:], flip=o.get('flip', False), tint=o.get('tint', False)),
+             'photo': lambda s, o: sec_photo(*s[1:], left=o.get('flip', False)), 'why': lambda s, o: sec_why(*s[1:])}
     hero = svc.hero(h1=c['h1'], intro=c['intro'], eyebrow=c['eyebrow'], slides=[(p, '') for p in c['photos'][:1]],
                     actions=[svc.yellow_btn(c['cta'], '#book', name='Primary CTA'),
                              BTN('Call ' + PHONE, TEL, S(13, 800, 19.5), color=PAPER, bg='rgba(0,0,0,0)', ic='phone', ic_pos='before',
@@ -285,7 +315,7 @@ def build(key):
                                  name='Call')],
                     aside=aside(c['offer']), select=False)
     body = [hero, C('Spacer', [], minh=24)]
-    body += [kinds[s[0]](s) for s in dress(key, c['sections'])]
+    body += [kinds[s[0]](s, o) for s, o in dress(key, c['sections'])]
     body += [tpl('reasons'), tpl('booking'),
              svc.faq(c['faqs'], eyebrow=m['label'].upper().replace('&', '&amp;') + ' FAQS', heading=faq_heading(c)),
              related(c['related']), tpl('gallery'), tpl('location'), tpl('reviews')]

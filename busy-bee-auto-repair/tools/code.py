@@ -2,7 +2,8 @@
 import json, wp, cars, schema
 
 SNIPPETS = {
-    'snippet_css': ('Busy Bee – Styles', 'elementor_head', 'bb.css', lambda c: '<style id="bb-styles">\n' + c + '\n</style>'),
+    'snippet_css': ('Busy Bee – Styles', 'elementor_head', 'bb.css', lambda c: '<link rel="stylesheet" id="bb-nested-tabs-css" href="/wp-content/uploads/elementor/css/custom-widget-nested-tabs.min.css">\n'
+                  '<style id="bb-styles">\n' + c + '\n</style>'),  # Nested Tabs CSS site-wide (service pages use tabs too)
     # LocalBusiness schema now lives in Header Footer Code Manager ("head codes") – the client keeps tracking/schema snippets there.
     'snippet_js': ('Busy Bee – Scripts', 'elementor_body_end', 'bb.js', lambda c: '<script id="bb-scripts">\n' + c + '\n</script>'),
 }

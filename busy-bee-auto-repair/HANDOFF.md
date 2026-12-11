@@ -201,3 +201,13 @@ MCP-Protocol-Version header (wp.py). Still OPEN: Settings → Reading "Discourag
 - Linked from: header "Brands" mega menu (tools/build_inner.py brands_panel), homepage brand logos + group chips,
   Services page brand strip, footer Company column, and every brand page's "Explore other makes" grid.
 - Rebuild: python3 build_brand_pages.py [hub] [slug …]
+
+## Service-page layouts v3 (Dec 11 2026) – tools/svc_layouts.py
+- 'cards' blocks no longer render as equal-height boxed grids. Each picks tabs (vertical icon Nested Tabs) / accordion (sticky
+  heading + photo + numbered accordion) / rows (sticky heading + icon rows) / icons (soft icon tiles) from its content, never the
+  same layout twice in a row and preferring one not yet used on the page.
+- Every two-column section (photo, feature, signs, text, rows, accordion) alternates its heading side L/R/L/R down the page
+  (dress() in build_service_pages.py); on tablet/mobile the heading column always comes first.
+- Topic icons come from ICON_RULES (keyword → Lucide icon). Nested Tabs CSS now loads site-wide from the Styles snippet.
+- Brand logos: simple-icons (CC0) monochrome SVGs uploaded as icons "brand-<slug>"; Dodge/GMC use the library logo files;
+  Buick, Genesis, Lexus, Lincoln have no free logo and show their name only.

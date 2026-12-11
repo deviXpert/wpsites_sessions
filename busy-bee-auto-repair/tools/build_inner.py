@@ -39,11 +39,19 @@ def mega_panel():
 GROUP_ICON = {'European': 'car-front', 'Asian': 'car', 'Domestic': 'truck'}
 
 
+def brand_logo(b, size=20, box=34):
+    if b.get('logo_icon'):
+        return ICON(b['logo_icon'], size, color=DK2, bg='#F3F4F1', box=box, radius=8, name='Logo', w='auto', cls='bb-brand-mark')
+    if b.get('logo_img'):
+        return C('Logo', [IMG(b['logo_img'], w=box - 8, h=box - 12, fit='contain', alt=b['name'] + ' logo', name='Logo')],
+                 w=box, minh=box, ai='center', jc='center', bg='#F3F4F1', radius=8, cls='bb-brand-mark bb-brand-img')
+    return None
+
+
 def brand_link(b):
-    return C(b['name'], [ICON(GROUP_ICON[b['group']], 16, color=DK2, bg='#FFF5A8', box=32, radius=8, name='Icon', w='auto',
-                              cls='bb-sw16'),
-                         H(b['name'], 'span', DK2, S(13.5, 750, 18), name='Name')],
-             d='row', ai='center', gap=10, pad=(6, 8), radius=8, href=f"/brands/{b['slug']}/", cls='bb-mega-link bb-mega-brand')
+    logo = brand_logo(b)
+    return C(b['name'], ([logo] if logo else []) + [H(b['name'], 'span', DK2, S(13.5, 750, 18), name='Name')],
+             d='row', ai='center', gap=10, pad=(6, 8), radius=8, href=f"/brands/{b['slug']}/", cls='bb-mega-link bb-mega-brand' + ('' if logo else ' bb-nologo'))
 
 
 def brands_panel():

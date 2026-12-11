@@ -523,7 +523,7 @@ def form_field(fid, ftype, label, ph='', width='100', required=False, **extra):
 def checker():
     head = C('Heading', [
         C('Left', [H('BUSY BEE / SYMPTOM CHECKER', 'p', DK, S(10, 800, 15, 1.6), mar=(0, 0, 22, 0), name='Eyebrow'),
-                   H('Know your car.<br><span class="bb-muted">Understand the signs.</span>', 'h2', DK,
+                   H('Know your <span class="bb-hl">car</span>.<br><span class="bb-muted">Understand the signs.</span>', 'h2', DK,
                      S(48, 700, 1.12, -2.16, size_m=36, ls_m=-1.62), name='Title')], w='auto'),
         T('<p>Tell us what’s happening. We’ll help you understand the possible causes and your next step.</p>', '#717779',
           S(14, 400, 25.2), w=315, mar_mobile=(20, 0, 0, 0), name='Intro'),
