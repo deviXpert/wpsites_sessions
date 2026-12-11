@@ -157,7 +157,7 @@ def hero_desktop():
           pad=(40, 0), minh=490, minh_tablet=470),
         vehicle_buttons([s[1] for s in HERO_SLIDES]),
         diag_block(),
-    ], w=cu('min(1152px, 100%)'), mar=(0, 'auto'), pad=(0, 24, 24, 24), z=20)
+    ], w=cu('min(1440px, 100vw - 64px)'), mar=(0, 'auto'), pad=(0, 20, 24, 20), z=20)  # same width as the header nav pill
     return C('01 · Hero', slides + [content], tag='section', cls='bb-hero bb-hero-real', ov=True, pad=(126, 0, 0, 0), bg=PITCH, hide='m',
              id_='top')
 
@@ -183,12 +183,26 @@ def hero_mobile():
 
 
 def intro_band():
-    """Hero paragraphs 2–3 of the doc, in the old two-column heading/aside style, right under the hero."""
-    return C('01b · Hero – how we work', [C('Wrap', [
-        T(f'<p>{HERO_P2}</p>', DK, S(cu('clamp(18px, 1.6vw, 22px)'), 600, 1.5, cu('-0.01em')), name='Paragraph 2', w=700, w_tablet='full', cls='bb-intro-p2'),
-        T(f'<p>{HERO_P3}</p>', '#5A6569', S(14, 400, 25.2), w=340, w_mobile='full', name='Paragraph 3', cls='bb-side-col'),
-    ], d='row', d_mobile='column', jc='space-between', ai='flex-end', ai_mobile='flex-start', gap=56, gap_mobile=16, w=W1152,
-        mar=(0, 'auto'))], tag='section', pad=(48, 32, 40, 32), pad_mobile=(32, 20), bg=PAPER, cls='bb-intro-band')
+    """Hero paragraphs 2–3 of the doc: lead statement with a yellow rule on the left, a dark 'promise' card on the right
+    with three icon steps (diagnose → estimate → your approval) that echo the paragraph."""
+    steps = [('scan-search', 'Find the real problem'), ('clipboard-check', 'Clear estimate first'), ('badge-check', 'Work starts on your OK')]
+    left = C('Lead statement', [
+        eyebrow_dot('How we work'),
+        T(f'<p>{HERO_P2}</p>', DK, S(cu('clamp(18px, 1.55vw, 22px)'), 600, 1.55, cu('-0.01em')), name='Paragraph 2',
+          mar=(16, 0, 0, 0), cls='bb-intro-p2'),
+    ], w=cu('min(660px, 100%)'), pad=(0, 0, 0, 28), pad_mobile=(0, 0, 0, 18), cls='bb-intro-lead')
+    card = C('Promise card', [
+        C('Card top', [ICON('shield-check', 24, color=INK, bg=BEE, box=48, radius=14, name='Icon', w='auto'),
+                       H('No surprises', 'span', BEE, M(12, 800, 16, 0.6, 'uppercase'), name='Label')], d='row', ai='center', gap=12),
+        T(f'<p>{HERO_P3}</p>', '#DDE3E4', S(15, 400, 25), mar=(16, 0, 18, 0), name='Paragraph 3'),
+        C('Steps', [C(f'Step {n}', [ICON(ic, 16, color=BEE, name='Icon', w='auto'),
+                                     H(lbl, 'span', PAPER, M(13, 700, 18), name='Label')], d='row', ai='center', gap=10,
+                      pad=(10, 14), radius=12, bg='rgba(255,255,255,0.06)', border=(1, 'rgba(255,255,255,0.10)'))
+                    for n, (ic, lbl) in enumerate(steps, 1)], gap=8),
+    ], w=cu('min(400px, 100%)'), pad=28, pad_mobile=22, radius=24, bg='#192024', sh=SH_SM, cls='bb-intro-card')
+    return C('01b · Hero – how we work', [C('Wrap', [left, card], d='row', d_tablet='column', jc='space-between', ai='center',
+                                             ai_tablet='stretch', gap=56, gap_tablet=28, w=W1152, mar=(0, 'auto'))],
+             tag='section', pad=(64, 32, 64, 32), pad_mobile=(40, 20), bg='#F5F6F4', cls='bb-intro-band')
 
 
 # ================================================================ SERVICES (old grid: tires feature card + dark photo cards)
@@ -262,6 +276,10 @@ TIRES = dict(
     after=['We also help identify uneven tire wear, pressure issues and alignment concerns that may affect tire life.',
            "Tire repairs are available from $84 for eligible tires up to 16 inches. Final suitability depends on the tire's condition "
            'and damage.'])
+LEADIN = {  # doc lead-in line shown above each service's list
+    'brakes': 'Our brake services include:', 'engine': 'Our engine-related services include:',
+    'diagnostics': 'Our diagnostic services help investigate:', 'suspension': 'Our suspension and steering services cover:',
+    'cooling': 'Our cooling system services include:', 'maintenance': 'Our car maintenance services can include:'}
 SERVICE_CTA_URL = {'diagnostics': BOOK, 'transmission': '/contact-us/'}
 
 
@@ -295,6 +313,7 @@ def feature_card():
         H('3 · ' + TIRES['title'] if False else TIRES['title'], 'h3', PAPER, M(36, 800, 45, tt='uppercase', size_m=26, lh_m=32),
           mar=(28, 0, 0, 0), name='Title'),
         T(P(*TIRES['paras']), '#E3E7E8', M(16, 400, 28, size_m=14), mar=(14, 0, 0, 0), w=760, w_mobile='full', name='Text'),
+        T(P('Our tire services include:'), PAPER, M(14, 700, 22), mar=(20, 0, 0, 0), name='List intro'),
         lst,
         T(P(*TIRES['after']), '#E3E7E8', M(14, 400, 24), mar=(0, 0, 20, 0), w=760, w_mobile='full', name='Text – after list'),
         btns,
@@ -309,6 +328,8 @@ def service_card(key, slug, cat, ic, eyebrow, title, paras, bullets, closing, pr
         T(P(*paras), '#E0E5E6', M(14, 400, 23), mar=(12, 0, 0, 0), name='Text', cls='bb-svc-text'),
     ]
     if bullets:
+        if slug in LEADIN:
+            body.append(T(P(LEADIN[slug]), PAPER, M(13, 700, 20), mar=(14, 0, 0, 0), name='List intro', cls='bb-svc-leadin'))
         body.append(chips(bullets))
     if closing:
         body.append(T(P(closing), '#C9D0D2', M(13, 400, 21), mar=(14, 0, 0, 0), name='Text – after list', cls='bb-svc-text'))

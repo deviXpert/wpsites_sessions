@@ -1007,3 +1007,12 @@ body,html{overflow-x:hidden;overflow-x:clip;max-width:100%}
   .bb-checker h2.elementor-heading-title{font-size:34px!important;line-height:1.12!important;letter-spacing:-1px!important}
   .bb-checker h3.elementor-heading-title{font-size:24px!important;line-height:1.3!important;letter-spacing:-.5px!important}
 }
+/* Home services: doc lead-in line ("Our brake services include:") sits tight above its chip list */
+.bb-svc-leadin + .bb-svc-chips{margin-top:8px!important}
+.bb-svc-leadin p{margin:0}
+/* Home intro band ("How we work"): yellow rule beside the lead statement, subtle bee-yellow glow on the dark promise card */
+.bb-intro-lead{position:relative}
+.bb-intro-lead::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:4px;border-radius:4px;background:linear-gradient(#F7D710,rgba(247,215,16,.25))}
+.bb-intro-card{position:relative;overflow:hidden}
+.bb-intro-card::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(rgba(247,215,16,.22),rgba(247,215,16,0) 70%);pointer-events:none}
+.bb-intro-p2 p{margin:0}

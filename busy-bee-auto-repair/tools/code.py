@@ -3,7 +3,7 @@ import json, wp, cars, schema
 
 SNIPPETS = {
     'snippet_css': ('Busy Bee – Styles', 'elementor_head', 'bb.css', lambda c: '<style id="bb-styles">\n' + c + '\n</style>'),
-    'snippet_schema': ('Busy Bee – LocalBusiness schema', 'elementor_head', None, lambda c: c),
+    # LocalBusiness schema now lives in Header Footer Code Manager ("head codes") – the client keeps tracking/schema snippets there.
     'snippet_js': ('Busy Bee – Scripts', 'elementor_body_end', 'bb.js', lambda c: '<script id="bb-scripts">\n' + c + '\n</script>'),
 }
 
