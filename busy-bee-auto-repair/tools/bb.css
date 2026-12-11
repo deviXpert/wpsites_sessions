@@ -954,3 +954,56 @@ body,html{overflow-x:hidden;overflow-x:clip;max-width:100%}
 .bb-work-gallery .e-gallery-item{border-radius:14px;overflow:hidden}
 .bb-work-gallery .elementor-gallery-item__overlay{background:linear-gradient(180deg,rgba(26,32,36,0) 50%,rgba(26,32,36,.55))}
 @media (max-width:767px){.bb-work-gallery .elementor-gallery__titles-container{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:6px;-webkit-overflow-scrolling:touch}.bb-work-gallery .elementor-gallery-title{white-space:nowrap}}
+
+/* ===== Home v3 (Dec 2026): old home design + doc copy + real photos ===== */
+/* hero: real photos sit under the dark gradient so the white copy stays readable */
+.bb-hero-real .bb-real-slide>.elementor-widget-image{position:absolute!important;inset:0;z-index:0!important;margin:0!important;width:100%!important;height:100%!important;max-width:none!important}
+.bb-hero-real .bb-real-slide .elementor-widget-image .elementor-widget-container,.bb-hero-real .bb-real-slide .elementor-widget-image img{width:100%!important;height:100%!important;object-fit:cover!important;max-width:none!important}
+.bb-hero-real .bb-real-slide:after{z-index:1!important}
+.bb-hero-real.bb-hero .bb-slide-n:after{background:linear-gradient(180deg,rgb(1 1 1/.85) 0%,rgb(1 1 1/.62) 40%,rgb(1 1 1/.5) 64%,rgb(1 1 1/.92) 100%),linear-gradient(90deg,rgb(1 1 1/.7) 0%,rgb(1 1 1/.3) 45%,transparent 75%)}
+.bb-mhero.bb-hero-real .bb-mov-2{background:linear-gradient(180deg,rgb(1 1 1/.85) 0%,rgb(1 1 1/.66) 40%,rgb(1 1 1/.4) 66%,rgb(1 1 1/.92) 100%)}
+.bb-mhero.bb-hero-real .bb-mslide-photo img{object-fit:cover!important;width:100%!important;height:100%!important}
+/* services: tire card spans the full grid; cards grow with their copy */
+.bb-svc-grid-v3 .bb-svc-feature-wide{grid-column:1/-1}
+.bb-svc-card-v3{min-height:0!important}
+.bb-svc-card-v3 .bb-svc-photo img{object-fit:cover!important;width:100%!important;height:200px!important}
+.bb-svc-card-v3 .bb-svc-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgb(25 32 36/0) 35%,#192024 100%);pointer-events:none}
+.bb-svc-card-v3 .bb-svc-text p{margin:0 0 10px}
+.bb-svc-card-v3 .bb-svc-text p:last-child{margin-bottom:0}
+@media (max-width:767px){.bb-svc-card-v3{padding:165px 20px 22px!important}}
+.bb-chiplist{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.bb-chiplist li{padding:5px 10px;border-radius:999px;background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.14);line-height:1.35}
+.bb-chiplist-light li{background:#F6F7F3;border-color:rgb(26 32 36/.1);color:#1B2225;font-size:13px;font-weight:600}
+.bb-chiplist-light{margin:6px 0 14px}
+/* image crops */
+.bb-group-photo img,.bb-winter-photo img,.bb-visit-photo img{object-fit:cover!important;width:100%!important}
+.bb-winter-photo img,.bb-visit-photo img{border-radius:18px}
+.bb-group-card{transition:transform .2s}@media (min-width:1024px){.bb-group-card:hover{transform:translateY(-4px)}}
+.bb-group-brands{column-count:2;column-gap:12px}
+.bb-sign-card,.bb-sign-cta{height:100%}
+.bb-sign-cta .bb-related a{color:#1B2225;font-weight:800;text-decoration:underline;margin-right:6px}
+.bb-dark-links a{color:#141615;font-weight:800;text-decoration:underline}
+.bb-intro-band p{margin:0}
+@media (min-width:1024px){.bb-compare .bb-vs{margin:0 -8px}}
+@media (max-width:1023px){.bb-compare .bb-vs{margin:-6px auto}}
+.bb-intro-band .bb-intro-p2{flex:1 1 auto;min-width:0}
+.bb-services .bb-svc-head p+p,.bb-svc-feature p+p,.bb-sys p+p,.bb-pricing p+p,.bb-visit-text p+p,.bb-book p+p{margin-top:12px}
+.bb-side-col{flex-shrink:0!important}
+@media (max-width:767px){.bb-side-col{width:100%!important;max-width:100%!important}}
+.bb-svc-card-v3>.bb-svc-photo{left:0!important;right:0!important;width:100%!important;max-width:none!important}
+.bb-svc-card-v3>.bb-svc-photo .elementor-widget-container,.bb-svc-card-v3>.bb-svc-photo img{width:100%!important;max-width:none!important}
+.elementor-208 .elementor-widget-text-editor p+p,.elementor-1614 .elementor-widget-text-editor p+p{margin-top:10px!important}
+.elementor-208 .elementor-widget-text-editor ul+p,.elementor-1614 .elementor-widget-text-editor ul+p{margin-top:10px!important}
+.bb-compare .bb-vs{width:52px!important;min-width:52px;height:52px;min-height:52px!important;flex:none;justify-self:center}
+.bb-svc-card-v3{padding-top:206px!important}
+@media (max-width:767px){.bb-svc-card-v3{padding:206px 20px 22px!important}}
+.bb-svc-card-v3 .bb-svc-foot{margin-top:28px!important}
+.bb-svc-card-v3{isolation:isolate;transition:transform .2s}
+@media (min-width:1024px){.bb-svc-card-v3:hover{transform:translateY(-4px)}}
+.bb-svc-card-v3 .bb-svc-photo:after{height:201px}
+@media (max-width:767px){
+  .bb-mhero .bb-badge{max-width:100%}
+  .bb-mhero .bb-badge .elementor-heading-title{white-space:normal!important}
+  .bb-checker h2.elementor-heading-title{font-size:34px!important;line-height:1.12!important;letter-spacing:-1px!important}
+  .bb-checker h3.elementor-heading-title{font-size:24px!important;line-height:1.3!important;letter-spacing:-.5px!important}
+}

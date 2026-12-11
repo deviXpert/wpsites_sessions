@@ -471,3 +471,14 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* Work gallery: each tile is an image link with no text – name it from the photo title so screen readers announce it. */
+(function () {
+  function label() {
+    document.querySelectorAll('a.e-gallery-item:not([aria-label])').forEach(function (a) {
+      var t = a.getAttribute('data-elementor-lightbox-title') || 'Busy Bee workshop photo';
+      a.setAttribute('aria-label', 'Open photo: ' + t);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', label); else label();
+})();
