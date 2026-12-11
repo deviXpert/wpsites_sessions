@@ -963,7 +963,7 @@ REASONS = ['Scheduled maintenance', 'Oil change', 'Tire change', 'Brake issue', 
 def booking_card(**kw):
     left = C('Promo', [
         C('Top', [
-            IMG('busy-bee-auto-repair-logo', w=101, h=36, fit='contain', alt='Busy Bee Auto Repair', name='Logo', align='left'),
+            IMG('busy-bee-auto-repair-logo', w=150, h=54, fit='contain', alt='Busy Bee Auto Repair', name='Logo', align='left'),
             C('Calls', [
                 BTN(PHONE, TEL, M(12, 600, 16), color=PAPER, bg=INK, ic='phone', ic_pos='before', ic_size=14, pad=(8, 16), radius=8,
                     name='Phone', cls='bb-ic-bee'),

@@ -824,6 +824,10 @@ def faq():
         if e.get('widgetType') == 'heading' and s.get('header_size') == 'h2':
             s['title'] = 'Frequently Asked Questions About Busy Bee Auto Repair'
             s['typography_font_size'] = px(40)
+    for e in walk([sec]):   # the column holding the H2 stays in view while the questions scroll (desktop)
+        if e.get('elType') == 'container' and any(c.get('widgetType') == 'heading' and c['settings'].get('header_size') == 'h2'
+                                                  for c in e.get('elements', [])):
+            e['settings']['css_classes'] = (e['settings'].get('css_classes', '') + ' bb-sticky-col').strip()
     sec['settings']['_title'] = '10 · FAQ (15 questions, FAQ schema on)'
     return sec
 
@@ -839,15 +843,24 @@ def visit():
                     'Renfrew', 'Bridgeland', 'Mayland Heights', 'Marlborough', 'Downtown Calgary', 'Airdrie')) + '</ul>'
                 + P('If you are travelling from outside NE Calgary, contact us before your visit to confirm the service you need and '
                     'arrange a suitable time.'), INK, M(15, 400, 26, size_m=15), mar=(20, 0, 0, 0), name='Text', cls='bb-visit-text')
+    def tile(ic, label, html, wide=False):
+        return C(label, [ICON(ic, 18, color=INK, bg=BEE, box=40, radius=12, name='Icon', w='auto'),
+                         C('Text', [H(label, 'p', '#9AA5A8', M(11, 800, 14, 0.8, 'uppercase'), name='Label'),
+                                    T(html, PAPER, M(14, 600, 22), mar=(4, 0, 0, 0), name='Details', cls='bb-contact-val')],
+                           cls='bb-shrink', grow=True, w='auto')],
+                 d='row', ai='flex-start', gap=14, pad=16, radius=14, bg='rgba(255,255,255,0.05)', border=(1, 'rgba(255,255,255,0.08)'),
+                 cls='bb-tile-wide' if wide else '')
     contact = C('Contact details', [
-        H('Contact Busy Bee Auto Repair', 'h3', INK, M(16, 800, 22, 0.6, 'uppercase'), name='Title'),
-        T(f'<p><strong>Busy Bee Auto Repair &amp; Tire Shop</strong><br>'
-          f'{A("324 41 Ave NE, Calgary, AB T2E 2N3, Canada", MAPS, True)}<br>'
-          f'Phone: {A(PHONE, TEL)}<br>Additional phone: {A(PHONE2, TEL2)}<br>'
-          f'Email: {A(EMAIL, "mailto:" + EMAIL)}</p>'
-          '<p><strong>Opening hours</strong><br>Monday to Friday: 9 AM – 6 PM<br>Saturday: Closed<br>Sunday: Closed</p>',
-          INK, M(14, 400, 24), mar=(10, 0, 0, 0), name='Details', cls='bb-visit-text'),
-    ], pad=(22, 24), mar=(24, 0, 0, 0), bg='#F6F7F3', radius=18)
+        C('Card head', [H('Contact Busy Bee Auto Repair', 'h3', PAPER, M(16, 800, 22, 0.6, 'uppercase'), name='Title'),
+                        H('Busy Bee Auto Repair &amp; Tire Shop', 'p', '#C9D0D2', M(13, 500, 20), name='Business name')],
+          gap=4),
+        C('Tiles', [
+            tile('map-pin', 'Address', P(A('324 41 Ave NE, Calgary, AB T2E 2N3, Canada', MAPS, True))),
+            tile('phone', 'Phone', P(f'{A(PHONE, TEL)}<br><span class="bb-muted">Additional:</span> {A(PHONE2, TEL2)}')),
+            tile('mail', 'Email', P(A(EMAIL, 'mailto:' + EMAIL)), wide=True),
+            tile('clock-3', 'Opening hours', P('Monday to Friday: 9 AM – 6 PM<br>Saturday: Closed<br>Sunday: Closed'), wide=True),
+        ], grid='1fr 1fr', grid_mobile='1fr', rows='auto', rows_mobile='auto', gap=10, mar=(18, 0, 0, 0)),
+    ], pad=(26, 26), pad_mobile=(22, 18), mar=(28, 0, 0, 0), bg='#192024', radius=22, ov=True, cls='bb-contact-card')
     btns = C('Buttons', [
         BTN('Get Directions', MAPS, M(14, 700, 20), color=INK, bg=BEE, ic='navigation', ic_pos='before', ic_size=16, pad=(14, 22),
             radius=PILL, border=(1, ink(0.2)), name='Get Directions'),

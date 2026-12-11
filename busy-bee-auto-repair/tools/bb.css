@@ -1033,3 +1033,15 @@ body,html{overflow-x:hidden;overflow-x:clip;max-width:100%}
 .bb-cta-bar > .bb-cta-btn,.bb-cta-bar > .bb-cta-ic{flex:0 0 auto!important;position:relative;z-index:1}
 .bb-cta-bar .bb-cta-text a{color:#F7D710}
 @media (max-width:1023px){.bb-cta-bar > .bb-cta-text{flex:none!important;width:100%}.bb-cta-bar > .bb-cta-btn{width:100%}}
+/* Sticky left column (e.g. home "Preparing your vehicle for Calgary winter"): stays in view while the checklist scrolls. Desktop only. */
+@media (min-width:1025px){.bb-sticky-col{position:sticky!important;top:120px;align-self:start!important}}
+/* Home "Visit" contact card: dark tiles, yellow links, no underline clutter */
+.bb-contact-card{position:relative}
+.bb-contact-card::after{content:"";position:absolute;right:-50px;top:-50px;width:160px;height:160px;border-radius:50%;background:radial-gradient(rgba(247,215,16,.18),rgba(247,215,16,0) 70%);pointer-events:none}
+.bb-contact-val p{margin:0}
+.bb-contact-val a{color:#F7D710!important;text-decoration:none!important;background:none!important;word-break:break-word}
+.bb-contact-val a:hover{text-decoration:underline!important}
+.bb-contact-val .bb-muted{color:#9AA5A8;font-weight:500}
+.bb-contact-card .bb-tile-wide{grid-column:1/-1}
+.bb-contact-val a{word-break:normal!important;overflow-wrap:anywhere}
+.bb-contact-val a[href^="tel"]{white-space:nowrap;overflow-wrap:normal}
