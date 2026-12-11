@@ -66,9 +66,9 @@ def hero(h1='Car repair &amp; maintenance services in <em>Calgary.</em>',
          intro='From routine oil changes to complex engine and electrical repairs, Busy Bee Auto Repair handles it all at one NE '
                'Calgary shop. Choose a service below to see what’s included, common warning signs, and how we work.',
          eyebrow='YOUR LOCAL WORKSHOP · NE CALGARY', slides=HERO_SLIDES, actions=None, aside=None, trust=TRUST, select=True,
-         labels=('Workshop', 'Service bays')):
+         labels=('Workshop', 'Service bays'), posn='center 40%'):
     """Dark photo hero shared by every inner page.  The global inner header (pill + mega menu) floats over its top."""
-    slides_ = [IMG(k, w=pct(100), h=cu('100%'), fit='cover', posn='center 40%', alt=alt, name='Slide ' + str(i + 1),
+    slides_ = [IMG(k, w=pct(100), h=cu('100%'), fit='cover', posn=posn, alt=alt, name='Slide ' + str(i + 1),
                    cls='bb-sm-slide' + (' is-active' if i == 0 else ''))
                for i, (k, alt) in enumerate(slides)]
     intro_ = C('Intro', [

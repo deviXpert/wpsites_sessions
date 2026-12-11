@@ -6,17 +6,30 @@ call_first for makes where we confirm equipment before booking (EV-only, rare or
 EU, AS, DO = 'European', 'Asian', 'Domestic'
 
 # real Busy Bee photos of that make (hero, intro); everything else falls back to the shop photo pool below
-REAL = {
-    'audi': ('audi-q7-engine-bay-calgary', 'engine-cylinder-head-repair-calgary'),
-    'bmw': ('bmw-x7-service-calgary', 'bmw-engine-service-calgary'),
-    'mercedes-benz': ('mercedes-on-lift-calgary', 'mercedes-glk-service-calgary'),
+REAL = {  # hero = customer vehicle of that make at the shop; intro = second photo of that make (or a shop photo)
+    'acura': ('acura-rdx-busy-bee-calgary', 'acura-rdx-service-calgary'),
+    'audi': ('audi-q5-busy-bee-calgary', 'audi-q7-engine-bay-calgary'),
+    'bmw': ('bmw-x7-busy-bee-calgary', 'bmw-x5-busy-bee-calgary'),
+    'chevrolet': ('chevrolet-malibu-busy-bee-calgary', 'chevrolet-blazer-service-calgary'),
+    'dodge': ('dodge-journey-service-calgary', 'dodge-grand-caravan-repair-calgary'),
+    'ford': ('ford-f150-busy-bee-calgary', 'ford-escape-busy-bee-calgary'),
+    'gmc': ('gmc-sierra-busy-bee-calgary', 'busy-bee-shop-gmc-calgary'),
+    'honda': ('honda-civic-busy-bee-calgary', 'honda-pilot-service-calgary'),
+    'hyundai': ('hyundai-kona-service-calgary', 'hyundai-santa-fe-service-calgary'),
+    'jeep': ('jeep-compass-busy-bee-calgary', 'jeep-compass-trailhawk-calgary'),
+    'kia': ('kia-sportage-busy-bee-calgary', 'kia-forte-busy-bee-calgary'),
+    'land-rover': ('range-rover-sport-busy-bee-calgary', 'range-rover-sport-on-lift-calgary'),
+    'lexus': ('lexus-is-busy-bee-calgary', 'lexus-nx-service-calgary'),
+    'lincoln': ('lincoln-service-calgary', 'busy-bee-service-bays-wide-calgary'),
+    'mazda': ('mazda3-service-calgary', 'mazda-cx5-engine-service-calgary'),
+    'mercedes-benz': ('mercedes-e-class-busy-bee-calgary', 'mercedes-glk-service-calgary'),
+    'mitsubishi': ('mitsubishi-service-calgary', 'radiator-access-calgary'),
+    'nissan': ('nissan-rogue-busy-bee-calgary', 'nissan-rogue-white-busy-bee-calgary'),
+    'ram': ('ram-1500-busy-bee-calgary', 'ram-1500-classic-busy-bee-calgary'),
+    'subaru': ('subaru-engine-service-calgary', 'busy-bee-technician-workshop-calgary'),
+    'toyota': ('toyota-4runner-busy-bee-calgary', 'toyota-rav4-busy-bee-calgary'),
+    'volkswagen': ('volkswagen-jetta-busy-bee-calgary', 'volkswagen-tiguan-on-lift-calgary'),
     'volvo': ('volvo-xc40-service-calgary', 'computer-diagnostics-scan-tool-calgary'),
-    'ford': ('ford-super-duty-repair-calgary', 'ford-f150-service-calgary'),
-    'gmc': ('busy-bee-shop-gmc-calgary', 'truck-brake-rotor-calgary'),
-    'honda': ('mechanic-honda-on-lift-calgary', 'oil-change-underbody-calgary'),
-    'toyota': ('wheel-alignment-clamps-calgary', 'vehicle-on-lift-alignment-calgary'),
-    'chevrolet': ('vehicle-inspection-calgary', 'busy-bee-service-bays-interior-calgary'),
-    'mitsubishi': ('radiator-access-calgary', 'cooling-system-repair-calgary'),
 }
 # generic real shop photos per group (hero, intro) – rotated so neighbouring pages differ
 POOL = {

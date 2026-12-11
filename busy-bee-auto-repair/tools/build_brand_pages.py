@@ -16,6 +16,7 @@ from brands import BRANDS, BY_SLUG, URL, EU, AS, DO
 
 DK2 = svc.DK2
 MUTED = '#4B5558'
+MEDIA = json.load(open('media.json'))
 ALT = {k: v[1] for k, v in real_photos.REAL.items()}
 LOGOS = {n: k for k, n in home.BRAND_LOGOS}
 
@@ -52,7 +53,13 @@ def hero(b):
     return svc.hero(h1=f'{n} repair.<br><em>Calgary confidence.</em>', intro=intro, eyebrow='INDEPENDENT AUTO REPAIR · NE CALGARY',
                     slides=[(b['hero'], ALT.get(b['hero'], ''))],
                     actions=[svc.yellow_btn(f'Request {n} service', '#service-book', name='Request service'), call_btn()],
-                    select=False)
+                    select=False, posn=hero_posn(b['hero']))
+
+
+def hero_posn(key):
+    # portrait phone photos: the car sits in the lower half of the frame, so crop towards it
+    m = MEDIA.get(key, {})
+    return 'center 72%' if m.get('h', 0) > m.get('w', 1) else 'center 55%'
 
 
 def intro(b):
@@ -191,10 +198,10 @@ def build_brand(b):
 
 # ------------------------------------------------------------------------------------------------ hub page
 GROUP_INTRO = {
-    EU: ('European makes', 'German, Swedish, Italian and British engineering, from sport sedans to luxury SUVs.', 'audi-q7-engine-bay-calgary'),
-    AS: ('Asian makes', 'Japanese and Korean cars, SUVs and hybrids that Calgary drivers rely on every day.', 'mechanic-honda-on-lift-calgary'),
+    EU: ('European makes', 'German, Swedish, Italian and British engineering, from sport sedans to luxury SUVs.', 'mercedes-e-class-busy-bee-calgary'),
+    AS: ('Asian makes', 'Japanese and Korean cars, SUVs and hybrids that Calgary drivers rely on every day.', 'toyota-4runner-busy-bee-calgary'),
     DO: ('Domestic makes', 'North American trucks, SUVs, vans and family cars, including work trucks and towing rigs.',
-         'ford-super-duty-repair-calgary'),
+         'ram-1500-busy-bee-calgary'),
 }
 
 

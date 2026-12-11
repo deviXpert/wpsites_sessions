@@ -599,5 +599,233 @@
   "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/busy-bee-auto-repair-logo-light.webp",
   "w": 600,
   "h": 214
+ },
+ "acura-rdx-busy-bee-calgary": {
+  "id": 2107,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/acura-rdx-busy-bee-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "acura-rdx-service-calgary": {
+  "id": 2108,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/acura-rdx-service-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "audi-q5-busy-bee-calgary": {
+  "id": 2109,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/audi-q5-busy-bee-calgary.webp",
+  "w": 1600,
+  "h": 900
+ },
+ "bmw-x7-busy-bee-calgary": {
+  "id": 2110,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/bmw-x7-busy-bee-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "bmw-x5-busy-bee-calgary": {
+  "id": 2111,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/bmw-x5-busy-bee-calgary.webp",
+  "w": 900,
+  "h": 1600
+ },
+ "chevrolet-malibu-busy-bee-calgary": {
+  "id": 2112,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/chevrolet-malibu-busy-bee-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "chevrolet-blazer-service-calgary": {
+  "id": 2113,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/chevrolet-blazer-service-calgary.webp",
+  "w": 1329,
+  "h": 1600
+ },
+ "dodge-journey-service-calgary": {
+  "id": 2114,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/dodge-journey-service-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "dodge-grand-caravan-repair-calgary": {
+  "id": 2115,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/dodge-grand-caravan-repair-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "ford-f150-busy-bee-calgary": {
+  "id": 2116,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/ford-f150-busy-bee-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "ford-escape-busy-bee-calgary": {
+  "id": 2117,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/ford-escape-busy-bee-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "gmc-sierra-busy-bee-calgary": {
+  "id": 2118,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/gmc-sierra-busy-bee-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "honda-civic-busy-bee-calgary": {
+  "id": 2119,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/honda-civic-busy-bee-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "honda-pilot-service-calgary": {
+  "id": 2120,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/honda-pilot-service-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "hyundai-kona-service-calgary": {
+  "id": 2121,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/hyundai-kona-service-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "hyundai-santa-fe-service-calgary": {
+  "id": 2122,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/hyundai-santa-fe-service-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "jeep-compass-busy-bee-calgary": {
+  "id": 2123,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/jeep-compass-busy-bee-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "jeep-compass-trailhawk-calgary": {
+  "id": 2124,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/jeep-compass-trailhawk-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "kia-sportage-busy-bee-calgary": {
+  "id": 2125,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/kia-sportage-busy-bee-calgary.webp",
+  "w": 1600,
+  "h": 900
+ },
+ "kia-forte-busy-bee-calgary": {
+  "id": 2126,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/kia-forte-busy-bee-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "range-rover-sport-busy-bee-calgary": {
+  "id": 2127,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/range-rover-sport-busy-bee-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "range-rover-sport-on-lift-calgary": {
+  "id": 2128,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/range-rover-sport-on-lift-calgary.webp",
+  "w": 1600,
+  "h": 1200
+ },
+ "lexus-is-busy-bee-calgary": {
+  "id": 2129,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lexus-is-busy-bee-calgary.webp",
+  "w": 1600,
+  "h": 900
+ },
+ "lexus-nx-service-calgary": {
+  "id": 2130,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lexus-nx-service-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "lincoln-service-calgary": {
+  "id": 2131,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/lincoln-service-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "mazda3-service-calgary": {
+  "id": 2132,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/mazda3-service-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "mazda-cx5-engine-service-calgary": {
+  "id": 2133,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/mazda-cx5-engine-service-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "mercedes-e-class-busy-bee-calgary": {
+  "id": 2134,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/mercedes-e-class-busy-bee-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "mitsubishi-service-calgary": {
+  "id": 2135,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/mitsubishi-service-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "nissan-rogue-busy-bee-calgary": {
+  "id": 2136,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/nissan-rogue-busy-bee-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "nissan-rogue-white-busy-bee-calgary": {
+  "id": 2137,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/nissan-rogue-white-busy-bee-calgary.webp",
+  "w": 1600,
+  "h": 900
+ },
+ "ram-1500-busy-bee-calgary": {
+  "id": 2138,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/ram-1500-busy-bee-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "ram-1500-classic-busy-bee-calgary": {
+  "id": 2139,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/ram-1500-classic-busy-bee-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "subaru-engine-service-calgary": {
+  "id": 2140,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/subaru-engine-service-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "toyota-4runner-busy-bee-calgary": {
+  "id": 2141,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/toyota-4runner-busy-bee-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "toyota-rav4-busy-bee-calgary": {
+  "id": 2142,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/toyota-rav4-busy-bee-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "volkswagen-jetta-busy-bee-calgary": {
+  "id": 2143,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/volkswagen-jetta-busy-bee-calgary.webp",
+  "w": 1200,
+  "h": 1600
+ },
+ "volkswagen-tiguan-on-lift-calgary": {
+  "id": 2144,
+  "url": "https://busybeeautorepair.ca/wp-content/uploads/2026/12/volkswagen-tiguan-on-lift-calgary.webp",
+  "w": 1600,
+  "h": 1200
  }
 }
