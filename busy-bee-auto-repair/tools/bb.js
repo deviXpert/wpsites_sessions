@@ -482,3 +482,27 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', label); else label();
 })();
+
+/* H2 key-word highlight: choose the variant from the real background behind each heading (light / dark / yellow). */
+(function () {
+  function bgOf(el) {
+    for (var n = el; n && n !== document.documentElement; n = n.parentElement) {
+      var cs = getComputedStyle(n);
+      if (cs.backgroundImage && cs.backgroundImage !== 'none' && !/gradient/.test(cs.backgroundImage)) return 'dark'; // photo backgrounds carry dark overlays
+      var m = cs.backgroundColor.match(/[\d.]+/g);
+      if (m && (m[3] === undefined || +m[3] > 0.5)) {
+        var r = +m[0], g = +m[1], b = +m[2];
+        if (r > 200 && g > 170 && b < 90) return 'yellow';
+        return (0.2126 * r + 0.7152 * g + 0.0722 * b) > 140 ? 'light' : 'dark';
+      }
+    }
+    return 'light';
+  }
+  function run() {
+    document.querySelectorAll('.bb-hl').forEach(function (s) {
+      var v = bgOf(s.parentElement);
+      if (v !== 'dark') s.classList.add('bb-hl--' + v);
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();

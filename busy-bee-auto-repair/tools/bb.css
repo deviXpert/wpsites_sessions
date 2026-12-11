@@ -1016,3 +1016,20 @@ body,html{overflow-x:hidden;overflow-x:clip;max-width:100%}
 .bb-intro-card{position:relative;overflow:hidden}
 .bb-intro-card::after{content:"";position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(rgba(247,215,16,.22),rgba(247,215,16,0) 70%);pointer-events:none}
 .bb-intro-p2 p{margin:0}
+/* H2 key-word highlight (<span class="bb-hl">word</span>, see tools/h2_highlight.py).
+   Dark backgrounds: theme-yellow text. Light backgrounds: a deeper shade of the theme yellow text
+   (pure #F7D710 on white is close to invisible). Yellow backgrounds: dark text with a thick dark underline. bb.js picks the variant. */
+.bb-hl{color:#F7D710}
+.bb-hl.bb-hl--light{color:#DDA800}  /* deeper shade of the theme yellow so the word stays legible on white */
+.bb-hl.bb-hl--yellow{color:inherit;text-decoration:underline;text-decoration-thickness:.12em;text-underline-offset:.12em}
+/* Home pricing – "What determines the cost": yellow panel with a faint wrench drawn behind the list */
+.bb-cost-panel{position:relative;overflow:hidden}
+.bb-cost-panel > .elementor-element:not(.bb-cost-deco){position:relative;z-index:1}
+.bb-cost-deco{pointer-events:none}
+.bb-cost-deco svg{transform:rotate(-20deg)}
+/* Home services – closing CTA bar: dark card, text column flexes so the Call button always stays inside the card */
+.bb-cta-bar{position:relative;overflow:hidden}
+.bb-cta-bar > .bb-cta-text{flex:1 1 0!important;min-width:0!important;position:relative;z-index:1}
+.bb-cta-bar > .bb-cta-btn,.bb-cta-bar > .bb-cta-ic{flex:0 0 auto!important;position:relative;z-index:1}
+.bb-cta-bar .bb-cta-text a{color:#F7D710}
+@media (max-width:1023px){.bb-cta-bar > .bb-cta-text{flex:none!important;width:100%}.bb-cta-bar > .bb-cta-btn{width:100%}}

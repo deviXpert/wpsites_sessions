@@ -539,6 +539,7 @@ def save(kind, post_id, elements, page_settings=None, extra=None):
     """kind: 'pages' or 'elementor_library'."""
     _fix_inner(elements)
     harden_forms(elements)
+    import h2_highlight; h2_highlight.apply(elements)   # one theme-yellow key word in every H2
     meta = {'_elementor_data': json.dumps(elements), '_elementor_edit_mode': 'builder'}
     if kind == 'pages':  # Astra: full-width, no title, no sidebar
         meta.update({'ast-site-content-layout': 'full-width-container', 'site-content-style': 'unboxed',

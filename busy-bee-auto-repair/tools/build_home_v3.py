@@ -371,14 +371,18 @@ def services():
              grid='repeat(3, minmax(0, 1fr))', grid_tablet='repeat(2, minmax(0, 1fr))', grid_mobile='1fr', gap=20, rows='auto',
              rows_tablet='auto', rows_mobile='auto', mar=(32, 0, 0, 0), cls='bb-svc-grid bb-svc-grid-v3')
     closing = C('Closing CTA', [
-        C('Text', [H('Not sure which service your vehicle needs?', 'p', INK, M(18, 800, 26), name='Title'),
+        ICON('wrench', 180, color='rgba(247,215,16,0.08)', name='Decorative wrench', pos={'x': -30, 'y': -50, 'h': 'end', 'v': 'end'},
+             w='auto', z=0, cls='bb-cost-deco', hide='m'),
+        ICON('scan-search', 24, color=INK, bg=BEE, box=56, radius=18, name='Icon', w='auto', cls='bb-cta-ic'),
+        C('Text', [H('Not sure which service your vehicle needs?', 'p', PAPER, M(19, 800, 26), name='Title'),
                    T(P('Tell us what you are experiencing. Our mechanics can inspect the issue, explain the findings and provide a '
                        f'repair estimate before work begins. Call {A(PHONE, TEL)} to speak with Busy Bee Auto Repair.'),
-                     ink(0.7), M(14, 400, 24), mar=(6, 0, 0, 0), name='Text')], w='auto', grow=True, cls='bb-shrink'),
-        BTN('Call ' + PHONE, TEL, M(14, 700, 20), color=INK, bg=BEE, ic='phone', ic_pos='before', ic_size=18, pad=(12, 20),
-            radius=PILL, border=(1, ink(0.2)), sh=SH_BEE, name='Call', w_tablet=pct(100), align_tablet='justify', cls='bb-nowrap'),
-    ], d='row', d_tablet='column', jc='space-between', ai='center', ai_tablet='stretch', gap=24, pad=(24, 32), mar=(32, 0, 0, 0),
-        bg=PAPER, radius=22, border=(1, ink(0.1)))
+                     '#C9D0D2', M(14, 400, 24), mar=(6, 0, 0, 0), name='Text')], cls='bb-cta-text'),
+        BTN('Call ' + PHONE, TEL, M(14, 700, 20), color=INK, bg=BEE, ic='phone', ic_pos='before', ic_size=18, pad=(14, 22),
+            radius=PILL, border=(1, BEE), sh=SH_BEE, name='Call', w='auto', w_tablet=pct(100), align_tablet='justify',
+            cls='bb-nowrap bb-cta-btn'),
+    ], d='row', d_tablet='column', jc='space-between', ai='center', ai_tablet='flex-start', gap=24, pad=(28, 32), pad_mobile=(24, 20),
+        mar=(32, 0, 0, 0), bg='#192024', radius=24, ov=True, cls='bb-cta-bar')
     return C('02 · Services', [C('Inner', [head, grid, closing], w=W1152, mar=(0, 'auto'))],
              tag='section', id_='services', pad=(96, 32), pad_mobile=(40, 20), bg='#FCFCFD', cls='bb-services')
 
@@ -583,21 +587,33 @@ def pricing():
             e['settings']['text'] = 'Request a Repair Estimate'
             e['settings']['link'] = link(BOOK)
     foot['settings']['editor'] = P('Prices supplied by Busy Bee, last checked November 2026.')
+    def example(ic, text):
+        return C('Example', [ICON(ic, 18, color=INK, bg=BEE, box=40, radius=12, name='Icon', w='auto'),
+                             T(P(text), ink(0.72), M(15, 400, 25), name='Text', w=cu('calc(100% - 56px)'))],
+                 d='row', ai='flex-start', gap=16)
     factors = C('What determines the cost', [
-        C('Left', [H('What Determines the Cost of a Repair?', 'h3', INK, M(26, 800, 1.15, tt='uppercase', size_m=22), name='Title'),
-                   T(P('Several factors influence the final repair estimate:'), ink(0.68), M(15, 400, 26), mar=(12, 0, 0, 0), name='Lead'),
-                   ILIST([('check', c, None) for c in COST_FACTORS], t=M(14, 500, 22), color=INK, ic_color=INK, ic_size=16, gap_=10,
-                         space=12, mar=(18, 0, 0, 0), name='Factors', cls='bb-price-list')]),
-        C('Right', [T(P('For example, a brake pad replacement may have a different cost from a complete brake service involving rotors '
-                        'and calipers.',
-                        'Similarly, a check engine light does not automatically mean an engine component needs replacing. The underlying '
-                        'fault must be investigated first.',
-                        'Our team explains the recommended work and estimated cost before you approve the repair.'),
-                      ink(0.7), M(15, 400, 26), name='Text'),
-                    BTN('Request a Repair Estimate', BOOK, M(14, 700, 20), color=PAPER, bg=INK, ic='arrow-right', ic_size=16, pad=(14, 22),
-                        radius=PILL, border=(1, INK), sh=SH_INK, mar=(8, 0, 0, 0), name='CTA')]),
-    ], grid='1fr 1fr', grid_tablet='1fr', grid_mobile='1fr', rows='auto', rows_tablet='auto', rows_mobile='auto', gap=40, gap_tablet=24,
-        pad=(36, 40), pad_mobile=(24, 20), mar=(48, 0, 0, 0), bg='#F6F7F3', radius=22)
+        C('Left – yellow panel', [
+            ICON('wrench', 220, color='rgba(18,22,25,0.07)', name='Decorative wrench', pos={'x': -40, 'y': -40, 'h': 'end', 'v': 'end'},
+                 w='auto', z=0, cls='bb-cost-deco'),
+            ICON('clipboard-check', 24, color=BEE, bg=INK, box=52, radius=16, name='Icon', w='auto'),
+            H('What Determines the Cost of a Repair?', 'h3', INK, M(26, 800, 1.15, tt='uppercase', size_m=22), mar=(18, 0, 0, 0),
+              name='Title'),
+            T(P('Several factors influence the final repair estimate:'), ink(0.78), M(15, 500, 26), mar=(10, 0, 0, 0), name='Lead'),
+            ILIST([('check', c, None) for c in COST_FACTORS], t=M(14, 600, 22), color=INK, ic_color=INK, ic_size=16, gap_=10,
+                  space=12, mar=(18, 0, 0, 0), name='Factors', cls='bb-price-list'),
+        ], pad=(36, 36), pad_mobile=(26, 22), bg=BEE, radius=22, ov=True, cls='bb-cost-panel'),
+        C('Right', [
+            example('disc-3', 'For example, a brake pad replacement may have a different cost from a complete brake service involving '
+                              'rotors and calipers.'),
+            example('circle-gauge', 'Similarly, a check engine light does not automatically mean an engine component needs replacing. '
+                                    'The underlying fault must be investigated first.'),
+            T(P('Our team explains the recommended work and estimated cost before you approve the repair.'), INK, M(15, 600, 25),
+              pad=(16, 0, 0, 0), border=(dims(1, 0, 0, 0), ink(0.1)), name='Promise'),
+            BTN('Request a Repair Estimate', BOOK, M(14, 700, 20), color=PAPER, bg=INK, ic='arrow-right', ic_size=16, pad=(14, 22),
+                radius=PILL, border=(1, INK), sh=SH_INK, name='CTA', w='auto'),
+        ], gap=20, jc='center', pad=(28, 32, 28, 8), pad_tablet=(4, 8, 8, 8)),
+    ], grid='1fr 1fr', grid_tablet='1fr', grid_mobile='1fr', rows='auto', rows_tablet='auto', rows_mobile='auto', gap=24,
+        pad=12, pad_mobile=10, mar=(48, 0, 0, 0), bg=PAPER, radius=30, border=(1, ink(0.08)), sh=SH_SM)
     wrap['elements'] = [head, toggle, sub, SPACER(20), cards, foot, factors]
     wrap['settings']['width'] = cu('min(1100px, 100%)')
     sec['settings']['_title'] = '06 · Pricing'
