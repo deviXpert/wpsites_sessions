@@ -120,7 +120,7 @@ def tag(name, settings=None):
 def single():
     el.seed('single-post')
     hero = C('Post hero', [C('Inner', [
-        W('post-info', 'Category', icon_list=[{'_id': el.uid(), 'type': 'terms', 'taxonomy': 'category', 'selected_icon': {'value': '',
+        W('post-info', 'Category', icon_list=[{'_id': el.uid(), 'type': 'terms', 'taxonomy': 'category', 'link': '', 'selected_icon': {'value': '',
                                                                                                                              'library': ''}}],
           text_color=YEL, **{('icon_typography_' + k[11:]): v for k, v in S(11, 800, 16.5, 1.76, 'uppercase').items()},
           cls='bb-post-cat'),
