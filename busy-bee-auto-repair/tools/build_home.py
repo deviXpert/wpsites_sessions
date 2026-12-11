@@ -535,7 +535,7 @@ def checker():
         H('<span class="bb-veh-year">Year</span><span class="bb-sep"> / </span><span class="bb-veh-km">Mileage</span>', 'p', '#5B6366',
           S(12, 400, 18), mar=(8, 0, 0, 0), name='Spec', cls='bb-veh-spec'),
         IMG('busy-bee-shop-gmc-calgary', w=pct(100), fit='cover', alt='Customer GMC Sierra parked outside Busy Bee Auto Repair in NE Calgary',
-            name='Vehicle photo (real, swaps by make)', mar=(18, 0, 0, 0), cls='bb-veh-img', size='large'),
+            name='Vehicle photo', mar=(18, 0, 0, 0), cls='bb-veh-img', size='large'),
         C('Caption', [H('REAL BUSY BEE CUSTOMER VEHICLE', 'span', '#5F676A', S(8, 400, 12, 0.32), name='Caption', cls='bb-veh-cap'),
                       H('Photographed at our NE Calgary shop', 'span', '#5F676A', S(8, 400, 12, 0.32), name='Note',
                         cls='bb-veh-note')],
