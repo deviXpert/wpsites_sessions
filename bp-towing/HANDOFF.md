@@ -60,3 +60,9 @@ After saving Elementor data through REST, its CSS cache must be cleared, or back
 The firewall starts a browser challenge after bursts of requests; pace writes (a few seconds apart) and retry on an HTML response.
 
 Not replaced (stock photos, not AI; no real photos exist for these services): flat tire, jump start, fuel delivery, warning triangle, winch-in-mud images on the roadside service pages. The AI media files are still in the library but no longer used anywhere.
+
+## Lead webhook on all forms (2026-12-14)
+
+All 28 Elementor forms (17 pages/templates, including the "form global" widget 3358 and the single post template 4527) now have the **Webhook** action added after their existing actions (save to database, email, redirect are unchanged), posting to `https://hub.devixpert.com/api/public/leads/5t-hYkLNwuFCP79izbOM647_AeuPSz1q`.
+Forms that had no actions saved (defaulting to email) now explicitly have `email` + `webhook`. Elementor sends the simple payload (field labels → values, form-encoded); "advanced data" is off.
+Script: `tools/apply_wh.py`; backups: `backup/webhooks/`.
