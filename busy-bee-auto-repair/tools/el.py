@@ -505,6 +505,11 @@ def _fix_inner(els, inner=False):
             _fix_inner(e['elements'], True)
 
 
+def _lead_webhook():
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lead_webhook.txt')
+    return open(p).read().strip() if os.path.exists(p) else ''
+
+
 def harden_forms(elements):
     """Every Elementor form: email both shop addresses, keep a native honeypot field (checked server-side by Elementor Pro) and
     the bb-guard class that bb.js uses for the anti-solicitation / bot timing check."""
@@ -533,6 +538,14 @@ def harden_forms(elements):
             hp = 'hp_' + re.sub(r'[^a-z0-9]+', '_', st.get('form_name', 'form').lower()).strip('_')[:20]
             st['form_fields'] = [f for f in st.get('form_fields', []) if f.get('field_type') != 'honeypot']
             st['form_fields'].append({'_id': hp, 'custom_id': hp, 'field_type': 'honeypot', 'field_label': '', 'width': '100'})
+            # lead webhook (devixpert hub): every form also POSTs its fields there. URL lives in the git-ignored
+            # tools/lead_webhook.txt; without that file an existing webhook on the form is left as it is.
+            hook = _lead_webhook()
+            if hook:
+                if 'webhook' not in acts:
+                    acts.append('webhook')
+                st['webhooks'] = hook
+                st['webhooks_advanced_data'] = 'yes'
             if 'bb-guard' not in st.get('_css_classes', ''):
                 st['_css_classes'] = (st.get('_css_classes', '') + ' bb-guard').strip()
         harden_forms(x.get('elements', []))

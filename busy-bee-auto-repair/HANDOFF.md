@@ -211,3 +211,9 @@ MCP-Protocol-Version header (wp.py). Still OPEN: Settings → Reading "Discourag
 - Topic icons come from ICON_RULES (keyword → Lucide icon). Nested Tabs CSS now loads site-wide from the Styles snippet.
 - Brand logos: simple-icons (CC0) monochrome SVGs uploaded as icons "brand-<slug>"; Dodge/GMC use the library logo files;
   Buick, Genesis, Lexus and Lincoln come from car-makes-icons (MIT).
+
+## Lead webhook on every form (Dec 14 2026)
+- All Elementor forms also send each submission to the devixpert lead hub (Elementor Pro "Webhook" action, advanced data on),
+  alongside the email to the three shop addresses. `el.harden_forms()` adds it on every build.
+- The webhook URL is kept out of git: `tools/lead_webhook.txt` (git-ignored). In a fresh checkout, recreate that file with the
+  URL from the client before rebuilding, or rebuilt forms will keep email only.
