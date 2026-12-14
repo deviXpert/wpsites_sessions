@@ -46,7 +46,7 @@ Original-site backup (pages, posts, templates, media list, menus, settings) is i
 - Still open: contact forms send to `ahsanhashmi1925@gmail.com` (switch to the client's inbox?); default "Hello world!" post is published and in the sitemap; Elementor → Tools → Clear Files & Data + LiteSpeed purge-all recommended so generated CSS/cache rebuilds.
 
 ## Form recipients (2026-10-12)
-- All 19 Elementor forms (13 service pages, Towing/Flatbed/Emergency, Contact, Home 1208, old Home template 21) now email `ahsanhashmi1925@gmail.com, info@aadrecovery.co.uk` (Email + Email 2 "To"). Script: `tools/form_recipients.py ADDRESS [--apply]`; backups in `tools/wp-backup/pre-form-recipients/`.
+- All 19 Elementor forms (13 service pages, Towing/Flatbed/Emergency, Contact, Home 1208, old Home template 21) now email `ahsanhashmi1925@gmail.com, info@aadrecovery.co.uk, general@aadtransportrecovery.co.uk` (Email + Email 2 "To"; general@ added 2026-12-14). Script: `tools/form_recipients.py ADDRESS [--apply]`; backups in `tools/wp-backup/pre-form-recipients/`.
 
 ## Forms: one shared template + spam protection (2026-10-15)
 - **One form for the whole site:** Elementor template **"AAD – Quote Form (shared)" (ID 1449, type container, form id `aadqf01`)**. All 18 page forms (16 service pages, Contact 1216, Home 1208) were replaced by a Template widget pointing at it (`tools/form_template.py`; backups in `tools/wp-backup/pre-form-template/`). Edit the form once in Templates → Saved Templates. The old unused library template 21 still has its own form.
