@@ -1,10 +1,10 @@
-"""Google Tag Manager (GTM-MSPTD7SX → GA4 G-FRP6S09Y9B) as Elementor Pro Custom Code, Google's standard two-part snippet.
+"""Google Tag Manager (GTM-PDJMBB3X: GA4 G-FRP6S09Y9B + Google Ads conversions) as Elementor Pro Custom Code, Google's standard two-part snippet.
 Replaces the non-standard Header Footer Code Manager snippet (no gtm.start push, no <noscript>, stray gtag('js') line).
 Usage: python3 gtm.py   (snippet ids kept in ids.json)"""
 import json
 import wp
 
-GTM_ID = 'GTM-MSPTD7SX'
+GTM_ID = 'GTM-PDJMBB3X'
 
 HEAD = f"""<!-- Busy Bee – Google Tag Manager (head). Loads GA4 (G-FRP6S09Y9B) and any other tags configured in GTM.
      Standard snippet from Google: pushes the gtm.start / gtm.js event, then loads the container asynchronously. -->

@@ -217,3 +217,12 @@ MCP-Protocol-Version header (wp.py). Still OPEN: Settings → Reading "Discourag
   alongside the email to the three shop addresses. `el.harden_forms()` adds it on every build.
 - The webhook URL is kept out of git: `tools/lead_webhook.txt` (git-ignored). In a fresh checkout, recreate that file with the
   URL from the client before rebuilding, or rebuilt forms will keep email only.
+
+## GTM container switched to GTM-PDJMBB3X (Dec 14 2026) – supersedes the Dec 11 HFCM note above
+- Per the developer manual from devixpert: the site must load ONLY GTM-PDJMBB3X (GA4 G-FRP6S09Y9B and the Google Ads
+  conversion tags live inside it). GTM-MSPTD7SX is the old container and must not appear anywhere.
+- GTM now lives in Elementor → Custom Code: "Busy Bee – Google Tag Manager (head)" and "(body)", created by tools/gtm.py.
+- HFCM keeps the JSON-LD schema ("head codes", GTM part removed by hand), and "calls / forms tracking" (hub lead-tracking.js).
+  HFCM snippet "gtm body" (old MSPTD7SX noscript) must stay deleted. HFCM has no API, so those edits are manual.
+- Cause of the old container coming back: on Dec 11 we replaced the Elementor GTM snippets with the GTM-MSPTD7SX code in HFCM
+  (MSPTD7SX was the ID in the original HFCM snippet) and deleted the Elementor copies, one of which had GTM-PDJMBB3X.
