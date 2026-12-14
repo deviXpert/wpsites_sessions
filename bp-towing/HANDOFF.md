@@ -34,3 +34,29 @@ Not changed (tell user):
 - Header widget CSS: added `<style id="bp-v9">` (4-column timeline, `.bp-note-c`, `.bp-list-1`, `.bp-areas-txt h3`).
 - Not done yet: the new page isn't linked from menus (header mega menu 4486, mobile nav menu, footer services list 4487) or from the home "Cash for Junk Cars" card / junk-car blog post.
 - **Junk Car Removal linked site-wide**: home "Cash for Junk Cars" card (now links; photo swapped to media 2434), Services hub card (page 32), header mega menu (new icon-box after Long Distance), mobile/WP menu "Menu 1" (id 34, child of Services, order 13; About/FAQ/Contact/Blog moved to 14 to 17), footer services list (also added the missing Special Vehicle Towing), blog post 4425 ("Cash for junk cars and scrap vehicles" bullet). Backups in `backup/*-before-junk-links.*`.
+
+## AI images replaced with real photos (2026-12-14)
+
+Every AI-generated image on the site was swapped for a real BP Towing job photo from the media library. Backups of the edited Elementor data and post bodies: `backup/ai-images/`. Script: `tools/apply_ai.py`. Re-crawl check: `tools/imgs.js`.
+
+**Elementor elements**
+| Where | Element | Was (AI) | Now (real) |
+|---|---|---|---|
+| Home 4478, "Best Price / Guaranteed / 24/7" section | image 681e2bb | 4333 Flatbed-Towing-to-Calgary-1.webp | 4542 Mercedes SUV on flatbed |
+| Home hero slideshow | 827e761 | 4333 | 4603 Porsche |
+| Home gallery carousel | 16753a7 | 4097, 4096 | 4567 Corvette, 4599 van |
+| Header 4486 mega menu card bg | 430b227 | 4333 | 4598 van |
+| Auto Towing 1075 | image ecb6f60 | 4333 | 4604 Porsche |
+| Winch Out 1069 hero slideshow | db9aa8d | 2269 (AI off-road) | 3153, 3152, 3151 real snow winch-outs |
+| Junk 4580 hero slideshow | 76fdd28 | 4418 | 2434, 2867, 2866 |
+| Junk 4580 worth section | image 8686a82 | 4418 | 2281 Cash for Junk Cars |
+
+**Blog featured images** (post → media): 4332→4334, 4425→2281, 4088→4439, 4390→4392, 4280→4284, 4417→4366, 4402→4373, 4622→4370, 4617→4619, 4590→4593, 4430→4433, 4437→4439, 4447→4452, 4465→4365.
+
+**In-article images**: 4088 (4097→4568), 4447 (4450→4367), 4402 (4403→4365).
+
+After saving Elementor data through REST, its CSS cache must be cleared, or background images stay old: `DELETE /wp-json/elementor/v1/cache`.
+
+The firewall starts a browser challenge after bursts of requests; pace writes (a few seconds apart) and retry on an HTML response.
+
+Not replaced (stock photos, not AI; no real photos exist for these services): flat tire, jump start, fuel delivery, warning triangle, winch-in-mud images on the roadside service pages. The AI media files are still in the library but no longer used anywhere.
