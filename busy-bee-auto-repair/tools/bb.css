@@ -1128,3 +1128,5 @@ a.bb-brand-cell:hover,.bb-brand-cell:hover{background:#FFF8C7!important}
 .bb-veh-img img{width:100%!important;max-width:100%!important;aspect-ratio:4/3;height:auto!important;object-fit:cover!important;object-position:center 60%;mix-blend-mode:normal!important;display:block}
 .bb-veh-img .elementor-widget-container{border-radius:14px;overflow:hidden;box-shadow:0 12px 28px rgba(18,22,25,.14);background:#DDE1E2}
 @media (max-width:767px){.bb-veh-img img{aspect-ratio:16/11}}
+/* hidden server-required token field (filled by bb.js form guard) */
+.elementor-field-group-bb_check{display:none!important}

@@ -310,8 +310,15 @@
   }
   function formGuard() {
     var started = new WeakMap();
-    document.addEventListener('input', function (e) { var f = e.target.closest && e.target.closest('.bb-guard form'); if (f && !started.has(f)) started.set(f, Date.now()); }, true);
-    document.addEventListener('change', function (e) { var f = e.target.closest && e.target.closest('.bb-guard form'); if (f && !started.has(f)) started.set(f, Date.now()); }, true);
+    // first real typing/selection starts the clock and fills the hidden server-required token (bb_check), so the browser's
+    // own required-field check passes; scripts that post straight to the server never get it
+    function touch(e) {
+      var f = e.target.closest && e.target.closest('.bb-guard form'); if (!f || started.has(f)) return;
+      started.set(f, Date.now());
+      var c = f.querySelector('[name="form_fields[bb_check]"]'); if (c) c.value = 'v1';
+    }
+    document.addEventListener('input', touch, true);
+    document.addEventListener('change', touch, true);
     function say(form, msg) {
       var box = form.querySelector('.bb-guard-msg');
       if (!box) { box = document.createElement('div'); box.className = 'bb-guard-msg'; box.setAttribute('role', 'alert'); form.appendChild(box); }
@@ -319,7 +326,7 @@
     }
     document.addEventListener('submit', function (e) {
       var form = e.target; if (!form.closest || !form.closest('.bb-guard')) return;
-      var text = Array.prototype.map.call(form.querySelectorAll('input[type=text],input[type=email],input:not([type]),textarea'),
+      var text = Array.prototype.map.call(form.querySelectorAll('input[type=text]:not([name*="bb_check"]),input[type=email],input:not([type]),textarea'),
         function (i) { return i.value; }).join(' ');
       var t0 = started.get(form), why = '';
       if (!t0 || Date.now() - t0 < 3000) why = 'Please take a moment to fill in the form, then send it again.';
@@ -327,7 +334,10 @@
         why = 'Please remove website links – we only need your vehicle details.';
       else if (BB_SPAM.test(bbNorm(text))) why = 'This form is for vehicle service requests only. For anything else, please call (403) 930-5888.';
       if (why) { e.preventDefault(); e.stopImmediatePropagation(); say(form, why); }
-      else { var b = form.querySelector('.bb-guard-msg'); if (b) b.remove(); }
+      else {
+        var b = form.querySelector('.bb-guard-msg'); if (b) b.remove();
+        var c = form.querySelector('[name="form_fields[bb_check]"]'); if (c) c.value = 'v1.' + (Date.now() - t0);  // server-required token
+      }
     }, true);
   }
 

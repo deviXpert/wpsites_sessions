@@ -538,6 +538,12 @@ def harden_forms(elements):
             hp = 'hp_' + re.sub(r'[^a-z0-9]+', '_', st.get('form_name', 'form').lower()).strip('_')[:20]
             st['form_fields'] = [f for f in st.get('form_fields', []) if f.get('field_type') != 'honeypot']
             st['form_fields'].append({'_id': hp, 'custom_id': hp, 'field_type': 'honeypot', 'field_label': '', 'width': '100'})
+            # server-enforced JS check: a hidden REQUIRED field that only bb.js fills (after its bot/link/pitch checks pass).
+            # Scripts that POST straight to admin-ajax.php skip the browser, leave it empty, and Elementor rejects the
+            # submission server-side (no email, no webhook). Hidden by CSS (.elementor-field-group-bb_check).
+            st['form_fields'] = [f for f in st['form_fields'] if f.get('custom_id') != 'bb_check']
+            st['form_fields'].append({'_id': 'bb_check', 'custom_id': 'bb_check', 'field_type': 'text', 'field_label': '',
+                                      'placeholder': '', 'required': 'true', 'width': '100', 'width_tablet': '100', 'width_mobile': '100'})
             # lead webhook (devixpert hub): every form also POSTs its fields there. URL lives in the git-ignored
             # tools/lead_webhook.txt; without that file an existing webhook on the form is left as it is.
             hook = _lead_webhook()
