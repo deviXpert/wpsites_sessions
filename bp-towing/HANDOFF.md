@@ -66,3 +66,18 @@ Not replaced (stock photos, not AI; no real photos exist for these services): fl
 All 28 Elementor forms (17 pages/templates, including the "form global" widget 3358 and the single post template 4527) now have the **Webhook** action added after their existing actions (save to database, email, redirect are unchanged), posting to `https://hub.devixpert.com/api/public/leads/5t-hYkLNwuFCP79izbOM647_AeuPSz1q`.
 Forms that had no actions saved (defaulting to email) now explicitly have `email` + `webhook`. Elementor sends the simple payload (field labels → values, form-encoded); "advanced data" is off.
 Script: `tools/apply_wh.py`; backups: `backup/webhooks/`.
+
+## Roadside collage + home page rebuild (2026-12-24)
+
+**Roadside Assistance (573):** the "Roadside Assistance Calgary Real-Life Situations" image (f0d82fc) is now the client's collage, media 4643 `2026/12/roadside-assistance-calgary-bp-towing.jpg`. Backup: `backup/roadside-573-before-collage.json`.
+
+**Review count:** the "80 Google reviews" text comes from the Trustindex plugin. It can only be refreshed by the site owner in wp-admin (Trustindex → My Reviews → download new reviews). The user did this; it now shows 151.
+
+**Home (4478)** was rebuilt from the Google Doc (tab t.98h4gngezhzp, the "H1: Towing Calgary…" version). Builder: `tools/build_home.py` (reads the current page JSON and writes new Elementor data). Before/after backups: `backup/home-4478-before-doc-rebuild.json`, `backup/home-4478-after-doc-rebuild.json`.
+- Only native widgets: Heading, Text Editor, Button, Image, Icon Box, Icon List, Counter, Nested Accordion (FAQ schema on, h3 titles), Image Carousel, Video, Form, Shortcode. There are no HTML widgets and no custom CSS classes on the page body; all styles are widget settings (Archivo headings, Manrope body, navy #0A1430 / red #E5222D).
+- Heading order: 1 H1 → 12 H2 (one per section) → H3 for items. Eyebrow labels and card numbers are `div`.
+- Kept: header/footer templates, both forms (same element ids 3819be1 / 00365e6, so the webhook and submissions history carry on), the work gallery carousel, the video, the Trustindex reviews shortcode, and two call-to-action banners.
+- Marquee: a row of Heading widgets with Motion Effects → Scrolling → Horizontal Scroll (no code). Add or rename items like any heading.
+- The hero is a background slideshow of real job photos with a dark overlay at 100% opacity.
+- Removed: the vehicle-brand logo strip (its images were hotlinked from a theme demo site) and the old stats template; counters replace it.
+- The Yoast title and description were not touched (verified the same before and after).
