@@ -55,7 +55,7 @@ def C(children, inner=True, **s):
     return {'id': nid(), 'elType': 'container', 'isInner': inner, 'settings': st, 'elements': children}
 
 def section(children, bg=None, pad=(96, 24, 96, 24), mpad=(64, 16, 64, 16), tag='section', **s):
-    st = {'content_width': 'boxed', 'boxed_width': px(1240), 'flex_direction': 'column',
+    st = {'content_width': 'boxed', 'boxed_width': px(1440), 'flex_direction': 'column',
           'flex_gap': {'unit': 'px', 'size': 48, 'column': '48', 'row': '48'},
           'padding': box(*pad), 'padding_mobile': box(*mpad), 'html_tag': tag}
     if bg: st.update({'background_background': 'classic', 'background_color': bg})
@@ -206,12 +206,53 @@ IM = {
 }
 def I(k, alt, **kw): return img(IM[k][0], IM[k][1], alt, **kw)
 
-def head_block(eb, h2, intro_html=None, dark=False, align='left', h2size=42):
-    out = [eyebrow(eb, RED, align), H(h2, 'h2', WHITE if dark else HEAD, h2size, 28, align)]
+def head_block(eb, h2, intro_html=None, dark=False, align='left', h2size=42, width=820):
+    out = [eyebrow(eb, '#FF6B72' if dark else RED, align), H(h2, 'h2', WHITE if dark else HEAD, h2size, 28, align)]
     if intro_html: out.append(T(intro_html, '#C6CCDD' if dark else TEXT, 17, align))
-    return C(out, flex_gap={'unit': 'px', 'size': 14, 'column': '14', 'row': '14'},
-             **({'width': {'unit': 'px', 'size': 820, 'sizes': []}, 'width_mobile': {'unit': '%', 'size': 100, 'sizes': []},
-                 'flex_align_items': 'center', 'margin': {'unit': 'px', 'top': '0', 'right': 'auto', 'bottom': '0', 'left': 'auto', 'isLinked': False}} if align == 'center' else {}))
+    st = {'flex_gap': {'unit': 'px', 'size': 14, 'column': '14', 'row': '14'}}
+    if align == 'center':
+        st.update({'content_width': 'boxed', 'boxed_width': px(width), 'padding': box(0)})
+    return C(out, **st)
+
+def centred(children, width=820, gap=16):
+    """Centred narrow column (boxed inner container = real centring, editable as 'Boxed width')."""
+    return C(children, content_width='boxed', boxed_width=px(width), padding=box(0), flex_align_items='center',
+             flex_gap={'unit': 'px', 'size': gap, 'column': str(gap), 'row': str(gap)})
+
+def pill(text, bg=RED, fg=WHITE, size=13):
+    return H(text, 'div', fg, size, size, weight=700, lh=1.2, _background_background='classic', _background_color=bg,
+             _border_radius=box(999), _padding=box(7, 14), _element_width='auto', _flex_size='none')
+
+def link_btn(text, url, color=RED):
+    return W('button', {'text': text, 'link': {'url': url, 'is_external': '', 'nofollow': ''},
+                        'background_color': 'rgba(255,255,255,0)', 'button_text_color': color, 'hover_color': HEAD,
+                        'button_background_hover_color': 'rgba(255,255,255,0)', 'text_padding': box(0),
+                        'selected_icon': {'value': 'fas fa-arrow-right', 'library': 'fa-solid'}, 'icon_align': 'row-reverse',
+                        'icon_indent': px(8), **typo('', FH, 15, 700, 1.2)})
+
+def tabs(items, icons):
+    """Native Nested Tabs, vertical on desktop, accordion on mobile. items = [(tab title, container)]"""
+    return {'id': nid(), 'elType': 'widget', 'widgetType': 'nested-tabs', 'isInner': False,
+            'settings': {'tabs': [{'_id': nid(), 'tab_title': t, 'tab_icon': {'value': ic, 'library': 'fa-solid'},
+                                   'tab_icon_active': {'value': ic, 'library': 'fa-solid'}} for (t, _), ic in zip(items, icons)],
+                         'tabs_direction': 'inline-start', 'tabs_justify_vertical': 'start', 'tabs_width': {'unit': '%', 'size': 27, 'sizes': []},
+                         'title_alignment': 'start', 'breakpoint_selector': 'mobile',
+                         'tabs_title_space_between': px(10), 'tabs_title_spacing': px(28),
+                         'tabs_title_background_color_background': 'classic', 'tabs_title_background_color_color': WHITE,
+                         'tabs_title_background_color_hover_background': 'classic', 'tabs_title_background_color_hover_color': WHITE,
+                         'tabs_title_background_color_active_background': 'classic', 'tabs_title_background_color_active_color': NAVY,
+                         'tabs_title_border_border': 'solid', 'tabs_title_border_width': box(1), 'tabs_title_border_color': 'rgba(10,20,48,0.10)',
+                         'tabs_title_border_hover_border': 'solid', 'tabs_title_border_hover_width': box(1), 'tabs_title_border_hover_color': RED,
+                         'tabs_title_border_active_border': 'solid', 'tabs_title_border_active_width': box(1), 'tabs_title_border_active_color': NAVY,
+                         'tabs_title_border_radius': box(14), 'padding': box(18, 20),
+                         **typo('title_typography', FH, 17, 700, 1.3),
+                         'title_text_color': HEAD, 'title_text_color_hover': RED, 'title_text_color_active': WHITE,
+                         'icon_position': 'inline-start', 'icon_size': px(18), 'icon_spacing': px(12),
+                         'icon_color': RED, 'icon_color_hover': RED, 'icon_color_active': '#FF6B72',
+                         'box_background_color_background': 'classic', 'box_background_color_color': WHITE,
+                         'box_border_border': 'solid', 'box_border_width': box(1), 'box_border_color': 'rgba(10,20,48,0.08)',
+                         'box_border_radius': box(24), 'box_padding': box(28), 'box_padding_mobile': box(18)},
+            'elements': [dict(c, settings={**c['settings'], '_title': t}) for t, c in items]}
 
 # ---------------------------------------------------------------------------
 def build(old):
@@ -325,46 +366,48 @@ def build(old):
         ], gap=64),
     ], bg=WHITE))
 
-    # 4. TOWING SERVICES -----------------------------------------------------
-    def svc_card(k, alt, title, html, link, label='Learn more'):
-        return card([I(k, alt, h=220, mh=200, radius=16),
-                     H(title, 'h3', HEAD, 22, 20, weight=800),
-                     T(html, TEXT, 15.5, msize=15, lh=1.65),
-                     btn(label, link, 'outline', 'fas fa-arrow-right', after=True, size=14)],
-                    pad=18, flex_justify_content='flex-start')
-    tow_cards = [
-        svc_card('emerg', 'BP Towing flatbed loading an SUV at night in Calgary', 'Emergency Towing Calgary',
+    # 4. TOWING SERVICES (vertical tabs: list of services left, photo + details right) ------
+    def svc_pane(k, alt, title, html, link, label='Learn more'):
+        return C([row([col([I(k, alt, h=460, mh=220, radius=18)], w=44),
+                       col([H(title, 'h3', HEAD, 28, 22, weight=800, lh=1.2),
+                            T(html, TEXT, 16, msize=15, lh=1.7),
+                            row([btn(label, link, 'red', 'fas fa-arrow-right', after=True, size=15),
+                                 link_btn('Call (403) 991-2265', PHONE_URL, NAVY)],
+                                gap=22, mobile_col=False, flex_wrap='wrap')], w=56, gap=16)],
+                      gap=36, align='flex-start')])
+    tow_items = [
+        svc_pane('emerg', 'BP Towing flatbed loading an SUV at night in Calgary', 'Emergency Towing Calgary',
                  P('Vehicle breakdowns rarely happen at convenient times. Your engine might stop during a commute, your vehicle may overheat on a busy road, or a mechanical problem may leave you unable to continue.',
                    'BP Towing Service provides 24-hour emergency towing for breakdowns, accident-related transportation, and other situations where a vehicle needs to be moved.',
                    'When you call, give your exact location, vehicle make and model, and a description of the problem. On a highway or busy road, mention the direction of travel and nearest exit.'),
-                 PHONE_URL, 'Call for emergency towing'),
-        svc_card('car', 'Grey Hyundai sedan on a BP Towing flatbed', 'Car Towing and Auto Towing',
+                 PHONE_URL, 'Call for a tow'),
+        svc_pane('car', 'Grey Hyundai sedan on a BP Towing flatbed', 'Car Towing and Auto Towing',
                  P('Car towing is commonly required when a vehicle develops a mechanical problem, stops starting, or becomes unsafe to drive. We provide auto towing for suitable passenger cars, SUVs, and light-duty vehicles to a mechanic, dealership, home, or another agreed destination.',
                    'Common reasons for requesting car towing include:') +
                  ul(['Engine failure or overheating.', 'Transmission and drivetrain problems.', 'Electrical faults and starting issues.',
                      'Damaged wheels or suspension.', 'Collision-related vehicle damage.', 'Vehicles that have been sitting unused and cannot be driven.']) +
                  P('An AWD vehicle, a lowered car, or a vehicle with damaged wheels may need a particular towing method, so share these details in advance.'),
                  U + '/auto-towing-calgary/'),
-        svc_card('flat', 'Yellow Corvette secured on a BP Towing flatbed', 'Flatbed Towing',
+        svc_pane('flat', 'Yellow Corvette secured on a BP Towing flatbed', 'Flatbed Towing',
                  P('Flatbed towing loads a vehicle onto a platform attached to the tow truck, so it travels with all four wheels off the road. It is useful when the vehicle should not be moved with its wheels rotating.',
                    'Flatbed towing is commonly considered for:') +
                  ul(['All-wheel-drive (AWD) vehicles.', 'Luxury and specialty cars.', 'Lowered vehicles with limited ground clearance.',
                      'Accident-damaged vehicles.', 'Vehicles with certain drivetrain or transmission concerns.', 'Cars that require additional care during transportation.']) +
                  P("The correct towing method should always follow the manufacturer's recommendations. BP Towing Service offers flatbed transportation for vehicles that require this method."),
                  U + '/special-vehicle-towing/'),
-        svc_card('acc', 'Accident-damaged pickup truck on a BP Towing flatbed', 'Accident and Collision Towing',
+        svc_pane('acc', 'Accident-damaged pickup truck on a BP Towing flatbed', 'Accident and Collision Towing',
                  P('A vehicle involved in an accident may be unsafe to drive even if the engine still starts. Problems with the steering, suspension, brakes, wheels, or underbody affect how it handles.',
                    'Accident towing moves damaged vehicles from collision locations to repair facilities, dealerships, or other agreed destinations. When requesting it, tell us:') +
                  ul(['The location of the vehicle.', 'The make and model.', 'Visible body or mechanical damage.',
                      'Whether the wheels can move freely.', 'Any steering or access restrictions.', 'The intended delivery location.']) +
                  P('<strong>If an accident involves injuries or immediate danger, contact emergency services before arranging vehicle transportation.</strong>'),
                  U + '/auto-towing-calgary/'),
-        svc_card('moto', 'Motorcycle strapped onto a BP Towing flatbed in Calgary', 'Motorcycle and Specialty Vehicle Towing',
+        svc_pane('moto', 'Motorcycle strapped onto a BP Towing flatbed in Calgary', 'Motorcycle and Specialty Vehicle Towing',
                  P('Motorcycles and specialty vehicles need different handling from standard passenger cars. Their weight distribution, dimensions, bodywork, and ground clearance affect how they should be loaded and secured.',
                    'Motorcycle towing may be needed after a breakdown, mechanical failure, accident, or when a motorcycle needs transportation without being ridden. BP Towing Service provides motorcycle and suitable specialty vehicle transportation using appropriate equipment and securing methods.',
                    "Share the motorcycle's make and model, its condition, and any special handling requirements so we can confirm the equipment is suitable."),
                  U + '/motorcycle-towing/'),
-        svc_card('long', 'BP Towing wrecker towing an Audi from Calgary to Cochrane', 'Long-Distance Towing',
+        svc_pane('long', 'BP Towing wrecker towing an Audi from Calgary to Cochrane', 'Long-Distance Towing',
                  P('Sometimes a breakdown happens outside the city, a vehicle needs to reach a particular dealership, or an owner needs transportation between communities. Long-distance towing moves a vehicle over an extended route without it being driven.',
                    'Before arranging transportation, consider:') +
                  ul(['Pickup and delivery addresses.', 'Total travel distance.', 'Vehicle dimensions and condition.',
@@ -372,17 +415,29 @@ def build(old):
                  P('We accept long-distance requests for selected destinations in Alberta and neighbouring provinces. Contact us with both addresses to discuss availability and estimated charges.'),
                  U + '/long-distance-towing/'),
     ]
+    tow_titles = ['Emergency Towing', 'Car & Auto Towing', 'Flatbed Towing', 'Accident Towing', 'Motorcycle & Specialty', 'Long-Distance Towing']
+    tow_icons = ['fas fa-bolt', 'fas fa-car', 'fas fa-truck-moving', 'fas fa-car-crash', 'fas fa-motorcycle', 'fas fa-route']
+    def extra_card(k_id, k_url, alt, title, text, link):
+        return card([img(k_id, k_url, alt, h=210, mh=200, radius=16),
+                     C([H(title, 'h3', HEAD, 21, 20, weight=800), T(P(text), TEXT, 15.5, msize=15, lh=1.6),
+                        link_btn('Learn more', link)], padding=box(4, 8, 8, 8),
+                       flex_gap={'unit': 'px', 'size': 10, 'column': '10', 'row': '10'})], pad=14)
     E.append(section([
         head_block('What We Tow', '24/7 Towing Services Calgary',
                    P('A vehicle may become unsafe to drive because of mechanical failure, overheating, transmission problems, electrical faults, or collision damage. Continuing to drive can cause additional damage or put you and other road users at risk.',
                      "Towing moves a disabled vehicle without relying on its own engine or drivetrain. The right method depends on the vehicle's condition, size, drivetrain, and pickup location. BP Towing Service offers different towing options to transport vehicles to repair facilities, dealerships, homes, and other agreed destinations."),
-                   align='center'),
-        grid(tow_cards, 3, 2, 1, 26),
-        row([T(P('<strong>Also available:</strong>'), HEAD, 16),
-             btn('Junk Car Removal', U + '/junk-car-removal-calgary/', 'outline', 'fas fa-recycle', size=14),
-             btn('Local Hauling', U + '/local-hauling/', 'outline', 'fas fa-truck-loading', size=14),
-             btn('Special Vehicle Towing', U + '/special-vehicle-towing/', 'outline', 'fas fa-car-side', size=14)],
-            gap=12, mobile_col=False, flex_wrap='wrap', flex_justify_content='center'),
+                   align='center', width=900),
+        tabs(list(zip(tow_titles, tow_items)), tow_icons),
+        C([row([H('Also available from BP Towing', 'div', HEAD, 24, 21, weight=800), pill('More services', BG, RED)],
+               gap=14, mobile_col=False, align='center', flex_wrap='wrap'),
+           grid([extra_card(2281, U + '/wp-content/uploads/2026/02/photo_2026-02-14_11-20-37.webp', 'Damaged pickup on a BP Towing flatbed for junk car removal',
+                            'Junk Car Removal', 'Cash for junk, scrap and damaged cars, running or not, with free towing in Calgary.', U + '/junk-car-removal-calgary/'),
+                 extra_card(4415, U + '/wp-content/uploads/2026/08/scissor-lift-flatbed-blog.png', 'Scissor lift secured on a BP Towing flatbed',
+                            'Local Hauling', 'Scissor lifts, small machinery and other equipment moved safely across Calgary.', U + '/local-hauling/'),
+                 extra_card(4604, U + '/wp-content/uploads/2026/11/towing-Porsche-1-1.jpeg', 'Porsche loaded on a BP Towing flatbed',
+                            'Special Vehicle Towing', 'Careful flatbed transport for exotic, luxury, classic and lowered vehicles.', U + '/special-vehicle-towing/')],
+                3, 3, 1, 24)],
+          flex_gap={'unit': 'px', 'size': 22, 'column': '22', 'row': '22'}, padding=box(16, 0, 0, 0)),
     ], bg=BG))
 
     # 5. ROADSIDE ASSISTANCE (dark) ----------------------------------------
@@ -419,6 +474,31 @@ def build(old):
                 P('If the vehicle is damaged or cannot be recovered safely in place, towing may be needed.'),
                 U + '/winch-out-service-calgary/'),
     ]
+    rs_titles = ['Car Battery Boost and Jump Start', 'Flat Tire Change and Roadside Tire Assistance', 'Emergency Fuel Delivery',
+                 'Car Lockout and Vehicle Unlock Service', 'Winch-Out and Vehicle Recovery']
+    rs_acc = {'id': nid(), 'elType': 'widget', 'widgetType': 'nested-accordion', 'isInner': False,
+              'settings': {'items': [{'item_title': t, '_id': nid()} for t in rs_titles],
+                           'title_tag': 'h3', 'faq_schema': '', 'default_state': 'expanded', 'max_items_expended': 'one',
+                           'accordion_item_title_icon': {'value': 'fas fa-plus', 'library': 'fa-solid'},
+                           'accordion_item_title_icon_active': {'value': 'fas fa-minus', 'library': 'fa-solid'},
+                           'accordion_item_title_space_between': px(12), 'accordion_item_title_distance_from_content': px(0),
+                           'accordion_item_title_position_horizontal': 'stretch', 'accordion_item_title_icon_position': 'end',
+                           'accordion_background_normal_background': 'classic', 'accordion_background_normal_color': WHITE,
+                           'accordion_background_hover_background': 'classic', 'accordion_background_hover_color': WHITE,
+                           'accordion_background_active_background': 'classic', 'accordion_background_active_color': WHITE,
+                           'accordion_border_normal_border': 'solid', 'accordion_border_normal_width': box(0, 0, 0, 4), 'accordion_border_normal_color': WHITE,
+                           'accordion_border_hover_border': 'solid', 'accordion_border_hover_width': box(0, 0, 0, 4), 'accordion_border_hover_color': RED,
+                           'accordion_border_active_border': 'solid', 'accordion_border_active_width': box(0, 0, 0, 4), 'accordion_border_active_color': RED,
+                           'accordion_border_radius': box(16, 16, 0, 0), 'accordion_padding': box(22, 26),
+                           **typo('title_typography', FH, 19, 700, 1.3, msize=17),
+                           'icon_size': px(15), 'normal_icon_color': RED, 'hover_icon_color': RED, 'active_icon_color': RED,
+                           'content_background_background': 'classic', 'content_background_color': WHITE,
+                           'content_border_border': 'solid', 'content_border_width': box(0, 0, 0, 4), 'content_border_color': RED,
+                           'content_border_radius': box(0, 0, 16, 16)},
+              'elements': [C([dict(c['elements'][1], settings={**c['elements'][1]['settings'], 'text_color': TEXT}),
+                              link_btn('Learn more', c['elements'][2]['settings']['link']['url'], RED)],
+                             padding=box(0, 26, 24, 26), flex_gap={'unit': 'px', 'size': 6, 'column': '6', 'row': '6'})
+                           for c in rs_cards]}
     E.append(section([
         row([
             col([eyebrow('No Tow Needed?', '#FF6B72'),
@@ -427,10 +507,10 @@ def build(old):
                      'Roadside assistance is designed for common problems such as discharged batteries, flat tires, empty fuel tanks, and vehicle lockouts.',
                      "BP Towing Service provides 24/7 roadside assistance for suitable situations. The right service depends on the vehicle's condition, the problem, and whether it can safely return to the road."),
                    '#C6CCDD'),
-                 btn('Call for Roadside Help', PHONE_URL, 'red')], w=48),
-            col([I('collage', 'BP Towing roadside assistance in Calgary: lockout, battery boost, winch-out and tire changes', radius=22)], w=52),
-        ], gap=56),
-        grid(rs_cards, 3, 2, 1, 24),
+                 I('collage', 'BP Towing roadside assistance in Calgary: lockout, battery boost, winch-out and tire changes', radius=22),
+                 btn('Call for Roadside Help', PHONE_URL, 'red')], w=46, gap=20),
+            col([rs_acc], w=54),
+        ], gap=56, align='flex-start'),
     ], bg=INK, background_background='gradient', background_color=INK, background_color_b=NAVY,
        background_gradient_angle={'unit': 'deg', 'size': 160, 'sizes': []}))
 
@@ -443,14 +523,35 @@ def build(old):
              ('fas fa-cogs', 'Engine or transmission failure', 'Vehicle towing'),
              ('fas fa-car-crash', 'Collision-related damage', 'Accident towing'),
              ('fas fa-exclamation-triangle', 'Vehicle cannot be driven safely', 'Appropriate towing and recovery')]
+    def vs_row(icon, prob, sol, dark):
+        return row([icon_list([(icon, prob)], WHITE if dark else HEAD, '#FF6B72' if dark else RED, 16, gap=0),
+                    pill(sol, RED if dark else NAVY, WHITE, 13)],
+                   gap=12, mobile_col=False, align='center', flex_justify_content='space-between',
+                   flex_direction_mobile='column', flex_align_items_mobile='flex-start', flex_gap_mobile={'unit': 'px', 'size': 8, 'column': '8', 'row': '8'},
+                   padding=box(14, 0), border_border='solid', border_width=box(0, 0, 1, 0),
+                   border_color='rgba(255,255,255,0.12)' if dark else 'rgba(10,20,48,0.08)')
+    def vs_card(dark, icon, title, sub, rows):
+        return C([icon_box(icon, title, sub, tag='h3', dark=dark, pos='left', isize=22, tsize=23),
+                  C([vs_row(i, p, s2, dark) for i, p, s2 in rows], flex_gap={'unit': 'px', 'size': 0, 'column': '0', 'row': '0'})],
+                 background_background='classic', background_color=NAVY if dark else WHITE,
+                 border_radius=box(24), padding=box(34), padding_mobile=box(22),
+                 border_border='solid', border_width=box(1), border_color='rgba(10,20,48,0.08)',
+                 flex_gap={'unit': 'px', 'size': 18, 'column': '18', 'row': '18'},
+                 width={'unit': '%', 'size': 50, 'sizes': []}, width_tablet={'unit': '%', 'size': 100, 'sizes': []},
+                 **shadow(24, 50, -26, 'rgba(10,20,48,0.30)'))
     E.append(section([
         head_block('Quick Guide', 'Roadside Assistance or Towing: Which One Do You Need?',
                    P('The right service depends on what has happened to your vehicle and whether it can safely return to the road.'),
                    align='center'),
-        grid([card([icon_box(i, p, '→ ' + s, tag='p', isize=20, tsize=17)], pad=22) for i, p, s in pairs], 4, 2, 1, 18),
-        row([col([T(P('For example, a vehicle that refuses to start because of a discharged battery may only need a jump start. However, if the engine has seized or the transmission has failed, towing to a repair facility is generally more appropriate.',
-                 'If you are unsure which service is needed, explain the symptoms to our team. We can discuss the available options before arranging assistance.'))], w=72),
-             col([btn('Not sure? Call (403) 991-2265', PHONE_URL, 'red')], w=28, flex_align_items='flex-end', flex_align_items_mobile='flex-start')], gap=40, align='center'),
+        row([vs_card(False, 'fas fa-tools', 'Usually Fixed at the Roadside', 'You can often drive away once we are done.', pairs[:4]),
+             vs_card(True, 'fas fa-truck-pickup', 'Usually Needs a Tow', 'The vehicle should be moved, not driven.', pairs[4:])],
+            gap=28, align='stretch'),
+        row([col([T(P('<strong>Example:</strong> a vehicle that refuses to start because of a discharged battery may only need a jump start. However, if the engine has seized or the transmission has failed, towing to a repair facility is generally more appropriate.',
+                     'If you are unsure which service is needed, explain the symptoms to our team. We can discuss the available options before arranging assistance.'), TEXT, 16)], w=70),
+             col([btn('Not sure? Call us', PHONE_URL, 'red')], w=30, flex_align_items='flex-end', flex_align_items_tablet='flex-start')],
+            gap=32, align='center', background_background='classic', background_color=BG, border_radius=box(20),
+            padding=box(28, 32), padding_mobile=box(22),
+            border_border='solid', border_width=box(0, 0, 0, 4), border_color=RED),
     ], bg=WHITE))
 
     # 7. CTA BANNER 1 ---------------------------------------------------------
@@ -476,9 +577,13 @@ def build(old):
              ('Explain the Vehicle Problem', "Give the vehicle's make, model, and a brief description of what happened. Mention any collision damage, leaking fluids, locked wheels, or unusual noises."),
              ('Arrange the Appropriate Assistance', 'Depending on the problem, you may need a battery boost, tire change, fuel delivery, vehicle recovery, or towing to a repair facility.')]
     def num_card(n, title, text, dark=False):
-        return card([H(f'{n:02d}', 'div', RED, 40, 32, weight=800, lh=1),
-                     H(title, 'h3', WHITE if dark else HEAD, 19, 18, weight=800, lh=1.3),
-                     T(P(text), '#C6CCDD' if dark else TEXT, 15, msize=15, lh=1.65)], dark=dark, pad=24)
+        return row([H(f'{n:02d}', 'div', WHITE, 18, 16, weight=800, lh=1, align='center',
+                      _background_background='classic', _background_color=RED, _border_radius=box(14),
+                      _padding=box(15, 0), _element_width='initial', _element_custom_width=px(52), _flex_size='none'),
+                    C([H(title, 'h3', HEAD, 19, 18, weight=800, lh=1.3), T(P(text), TEXT, 15.5, msize=15, lh=1.65)],
+                      flex_gap={'unit': 'px', 'size': 8, 'column': '8', 'row': '8'})],
+                   gap=18, mobile_col=False, align='flex-start', padding=box(22, 0), border_border='solid',
+                   border_width=box(0, 0, 1, 0), border_color='rgba(10,20,48,0.10)')
     E.append(section([
         row([
             col([eyebrow('Breakdown Safety'), H('What to Do When Your Vehicle Breaks Down', 'h2', HEAD, 42, 28),
@@ -486,7 +591,7 @@ def build(old):
                      'For official Alberta highway and travel information, drivers can also consult <a href="https://511.alberta.ca/" target="_blank" rel="noopener">Alberta 511</a>.')),
                  I('snow', 'Car stuck in a snowy ditch in Calgary waiting for BP Towing', h=380, mh=260)], w=38, gap=18,
                 ),
-            col([grid([num_card(i + 1, t, x) for i, (t, x) in enumerate(steps)], 2, 2, 1, 18)], w=62),
+            col([grid([num_card(i + 1, t, x) for i, (t, x) in enumerate(steps)], 2, 2, 1, 0, grid_gaps={'column': '36', 'row': '0', 'isLinked': False, 'unit': 'px'})], w=62),
         ], gap=48, align='flex-start'),
     ], bg=BG))
 
@@ -496,32 +601,50 @@ def build(old):
            ('Describe Your Vehicle', "Tell us the vehicle's year, make, model, and condition, and any visible damage, locked wheels, steering issues, or other details that may affect the service."),
            ('Confirm the Quote and Arrival Estimate', 'Ask about the service charge, distance-related costs, additional recovery requirements, and estimated arrival time. Confirm the arrangements before dispatch.'),
            ('Confirm the Destination and Service', 'If towing is required, confirm where the vehicle will be transported. For roadside help, explain any access restrictions or special requirements before the work begins.')]
-    def req_card(n, title, text):
-        return card([row([H(str(n), 'div', WHITE, 22, 20, weight=800, lh=1, align='center',
-                            _background_background='classic', _background_color=RED,
-                            _border_radius=box(999), _padding=box(14, 0), _element_width='initial',
-                            _element_custom_width={'unit': 'px', 'size': 52, 'sizes': []}),
-                          H(f'Step {n}', 'div', '#FF6B72', 13, 13, weight=700)], gap=12, mobile_col=False),
-                     H(title, 'h3', WHITE, 18, 18, weight=800, lh=1.3),
-                     T(P(text), '#C6CCDD', 14.5, msize=15, lh=1.6)], dark=True, pad=22)
+    def req_row(n, title, text):
+        return row([H(f'{n:02d}', 'div', RED, 56, 40, weight=800, lh=1, _element_width='initial',
+                      _element_custom_width=px(84), _element_custom_width_mobile=px(56), _flex_size='none'),
+                    C([H(title, 'h3', WHITE, 22, 19, weight=800, lh=1.3), T(P(text), '#C6CCDD', 16, msize=15, lh=1.65)],
+                      flex_gap={'unit': 'px', 'size': 8, 'column': '8', 'row': '8'})],
+                   gap=22, mobile_col=False, align='flex-start', padding=box(26, 0), border_border='solid',
+                   border_width=box(1, 0, 0, 0) if n > 1 else box(0), border_color='rgba(255,255,255,0.12)')
     E.append(section([
-        head_block('Fast Dispatch', 'How to Request Towing or Roadside Assistance',
-                   P('Providing accurate information when requesting help makes it easier to understand your situation and arrange suitable equipment.'),
-                   dark=True, align='center'),
-        grid([req_card(i + 1, t, x) for i, (t, x) in enumerate(req)], 5, 2, 1, 18),
-        C([btn('Call (403) 991-2265', PHONE_URL, 'red', size=17)], flex_align_items='center'),
-    ], bg=NAVY))
+        row([
+            col([eyebrow('Fast Dispatch', '#FF6B72'), H('How to Request Towing or Roadside Assistance', 'h2', WHITE, 42, 28),
+                 T(P('Providing accurate information when requesting help makes it easier to understand your situation and arrange suitable equipment.'), '#C6CCDD'),
+                 I('hero3', 'BP Towing flatbed carrying a Lamborghini at night in Calgary', h=300, mh=220),
+                 btn('Call (403) 991-2265', PHONE_URL, 'red', size=17)], w=40, gap=20),
+            col([C([req_row(i + 1, t, x) for i, (t, x) in enumerate(req)],
+                   flex_gap={'unit': 'px', 'size': 0, 'column': '0', 'row': '0'})], w=60),
+        ], gap=72, align='flex-start'),
+    ], bg=NAVY, background_background='gradient', background_color=NAVY, background_color_b=INK,
+       background_gradient_angle={'unit': 'deg', 'size': 180, 'sizes': []}))
 
     # 10. OUR WORK GALLERY ----------------------------------------------------
-    gal = keep['16753a7']
-    gal['settings'].update({'image_border_radius': box(18), 'arrows_color': WHITE, 'dots_color': RED,
-                            'arrows_size': px(28), 'image_spacing_custom': px(18)})
+    gal_imgs = [{'id': c['id'], 'url': c['url']} for c in keep['16753a7']['settings']['carousel']]
+    def tile(g):
+        return W('image', {'image': {'id': g['id'], 'url': g['url'], 'source': 'library', 'size': ''}, 'image_size': 'medium_large',
+                           'width': px(340), 'width_mobile': px(240), 'height': px(250), 'height_mobile': px(180),
+                           'object-fit': 'cover', 'image_border_radius': box(16),
+                           'link_to': 'file', 'open_lightbox': 'yes', '_flex_size': 'none',
+                           'opacity_hover': {'unit': 'px', 'size': 0.85, 'sizes': []}})
+    def strip(imgs, direction, offset=0):
+        return C([tile(g) for g in imgs], flex_direction='row', flex_direction_mobile='row', flex_wrap='nowrap',
+                 flex_wrap_mobile='nowrap', flex_gap={'unit': 'px', 'size': 14, 'column': '14', 'row': '14'},
+                 margin={'unit': 'px', 'top': '0', 'right': '0', 'bottom': '0', 'left': str(-offset), 'isLinked': False},
+                 motion_fx_motion_fx_scrolling='yes', motion_fx_translateX_effect='yes', motion_fx_translateX_direction=direction,
+                 motion_fx_translateX_speed={'unit': 'px', 'size': 3, 'sizes': []},
+                 motion_fx_translateX_affectedRange={'unit': '%', 'size': '', 'sizes': {'start': 0, 'end': 100}},
+                 motion_fx_devices=['desktop', 'tablet', 'mobile'])
+    half = (len(gal_imgs) + 1) // 2
+    gal = C([strip(gal_imgs[:half] + gal_imgs[:2], 'negative', 0), strip(gal_imgs[half:] + gal_imgs[half:half + 3], 'positive', 900)],
+            overflow='hidden', flex_gap={'unit': 'px', 'size': 14, 'column': '14', 'row': '14'})
     E.append(section([
         head_block('Real Jobs, Real Photos', 'Our Recent Towing Work in Calgary',
                    P('Every photo here is a real BP Towing Service job: cars, SUVs, sports cars, motorcycles and equipment moved safely across Calgary and Alberta.'),
                    align='center'),
         gal,
-    ], bg=WHITE))
+    ], bg=WHITE, content_width='full', pad=(96, 0, 96, 0), mpad=(64, 0, 64, 0), overflow='hidden'))
 
     # 11. SERVICE AREAS ---------------------------------------------------------
     areas = [('Northwest Calgary', 'Residential neighbourhoods, shopping areas, and connecting roads throughout the northwest.'),
@@ -563,12 +686,9 @@ def build(old):
                    P('The cost of towing depends on more than the distance travelled. Different vehicle types and service situations require different equipment, time, and work. The following factors can influence the total price:'),
                    align='center'),
         grid([card([icon_box(i, t, d, tag='h3', isize=20, tsize=18)], pad=22) for i, t, d in cost], 5, 2, 1, 16),
-        C([T(P('Before confirming a service, ask about the applicable charges and any potential additional costs. This helps you understand the expected price before the work begins.',
-               '<strong>BP Towing Service can discuss a quote based on your vehicle, location, and requested assistance.</strong>'), align='center'),
-           btn('Get a Quote: (403) 991-2265', PHONE_URL, 'red')],
-          flex_align_items='center', flex_gap={'unit': 'px', 'size': 16, 'column': '16', 'row': '16'},
-          width={'unit': 'px', 'size': 820, 'sizes': []}, width_mobile={'unit': '%', 'size': 100, 'sizes': []},
-          margin={'unit': 'px', 'top': '0', 'right': 'auto', 'bottom': '0', 'left': 'auto', 'isLinked': False}),
+        centred([T(P('Before confirming a service, ask about the applicable charges and any potential additional costs. This helps you understand the expected price before the work begins.',
+                     '<strong>BP Towing Service can discuss a quote based on your vehicle, location, and requested assistance.</strong>'), align='center'),
+                 btn('Get a Quote: (403) 991-2265', PHONE_URL, 'red')]),
     ], bg=WHITE))
 
     # 13. WHY CHOOSE -------------------------------------------------------------
@@ -616,22 +736,18 @@ def build(old):
                         'title_tag': 'h3', 'faq_schema': 'yes', 'default_state': 'expanded', 'max_items_expended': 'one',
                         'accordion_item_title_icon': {'value': 'fas fa-plus', 'library': 'fa-solid'},
                         'accordion_item_title_icon_active': {'value': 'fas fa-minus', 'library': 'fa-solid'},
-                        'accordion_item_title_space_between': px(12),
-                        'accordion_item_title_distance_from_content': px(0),
-                        'accordion_background_normal_background': 'classic', 'accordion_background_normal_color': WHITE,
-                        'accordion_background_hover_background': 'classic', 'accordion_background_hover_color': WHITE,
-                        'accordion_background_active_background': 'classic', 'accordion_background_active_color': WHITE,
-                        'accordion_border_normal_border': 'solid', 'accordion_border_normal_width': box(1),
-                        'accordion_border_normal_color': 'rgba(10,20,48,0.10)',
-                        'accordion_border_active_border': 'solid', 'accordion_border_active_width': box(1),
-                        'accordion_border_active_color': RED,
-                        'accordion_border_radius': box(16), 'accordion_padding': box(20, 24),
-                        **typo('title_typography', FH, 17, 700, 1.35),
-                        'normal_title_color': HEAD, 'hover_title_color': RED, 'active_title_color': RED,
-                        'icon_size': px(16), 'normal_icon_color': RED, 'hover_icon_color': RED, 'active_icon_color': RED,
-                        'content_background_background': 'classic', 'content_background_color': WHITE,
-                        'content_padding': box(0, 24, 20, 24), 'content_border_radius': box(0, 0, 16, 16)},
-           'elements': [C([T(P(a), TEXT, 16)], padding=box(0, 24, 20, 24)) for _, a in faqs]}
+                        'accordion_item_title_space_between': px(10), 'accordion_item_title_distance_from_content': px(0),
+                        'accordion_item_title_position_horizontal': 'stretch', 'accordion_item_title_icon_position': 'end',
+                        'accordion_background_normal_background': 'classic', 'accordion_background_normal_color': BG,
+                        'accordion_background_hover_background': 'classic', 'accordion_background_hover_color': '#E9EDF6',
+                        'accordion_background_active_background': 'classic', 'accordion_background_active_color': BG,
+                        'accordion_border_normal_border': 'none', 'accordion_border_hover_border': 'none', 'accordion_border_active_border': 'none',
+                        'accordion_border_radius': box(14), 'accordion_padding': box(20, 24),
+                        **typo('title_typography', FH, 17, 700, 1.35, msize=16),
+                        'icon_size': px(14), 'normal_icon_color': RED, 'hover_icon_color': RED, 'active_icon_color': RED,
+                        'content_background_background': 'classic', 'content_background_color': BG,
+                        'content_border_border': 'none', 'content_border_radius': box(0, 0, 14, 14)},
+           'elements': [C([T(P(a), TEXT, 16)], padding=box(0, 24, 22, 24)) for _, a in faqs]}
     E.append(section([
         row([
             col([eyebrow('FAQs'), H('Frequently Asked Questions About Towing and Roadside Assistance', 'h2', HEAD, 32, 26),

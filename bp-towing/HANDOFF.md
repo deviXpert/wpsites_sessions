@@ -81,3 +81,13 @@ Script: `tools/apply_wh.py`; backups: `backup/webhooks/`.
 - The hero is a background slideshow of real job photos with a dark overlay at 100% opacity.
 - Removed: the vehicle-brand logo strip (its images were hotlinked from a theme demo site) and the old stats template; counters replace it.
 - The Yoast title and description were not touched (verified the same before and after).
+
+### Home redesign v2 (2026-12-24, after client review)
+- All sections use a 1440px boxed width, matching the header. Centred heading blocks are boxed containers (820/900px), so they really centre.
+- Towing services: native **Nested Tabs**, vertical on desktop and an accordion on mobile. Each tab has a photo, an H3, the text and a button. "Also available" is 3 photo cards (Junk Car Removal, Local Hauling, Special Vehicle Towing).
+- Roadside: the collage photo on the left and a white **Nested Accordion** on the right (H3 titles). The theme forces a dark H3 colour, so accordion titles must sit on light backgrounds.
+- Quick guide: two comparison cards, "Usually Fixed at the Roadside" and "Usually Needs a Tow", with solution pills.
+- Breakdown: a numbered 2-column list. Request steps: a large-number process list beside the intro and a photo.
+- Gallery: two edge-to-edge rows of equal 340×250 cover photos that glide with Scrolling Effects, and open in a lightbox. The Pro Media Carousel does not start on this site (its script never runs), so do not use it.
+- FAQ: borderless tinted items.
+- Backup: `backup/home-4478-after-redesign-v2.json` (the previous version is `home-4478-after-doc-rebuild.json`).
