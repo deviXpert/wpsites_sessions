@@ -50,11 +50,13 @@ def W(wtype, settings, **extra):
             'settings': {**settings, **extra}, 'elements': []}
 
 def C(children, inner=True, **s):
-    st = {'content_width': 'full', 'flex_direction': 'column'}
+    # padding 0 by default: Elementor's 10px default container padding stacks up on mobile
+    st = {'content_width': 'full', 'flex_direction': 'column', 'padding': box(0)}
+    if 'padding' not in s: st['padding_mobile'] = box(0)
     st.update(s)
     return {'id': nid(), 'elType': 'container', 'isInner': inner, 'settings': st, 'elements': children}
 
-def section(children, bg=None, pad=(96, 24, 96, 24), mpad=(64, 16, 64, 16), tag='section', **s):
+def section(children, bg=None, pad=(96, 24, 96, 24), mpad=(56, 12, 56, 12), tag='section', **s):
     st = {'content_width': 'boxed', 'boxed_width': px(1440), 'flex_direction': 'column',
           'flex_gap': {'unit': 'px', 'size': 48, 'column': '48', 'row': '48'},
           'padding': box(*pad), 'padding_mobile': box(*mpad), 'html_tag': tag}
@@ -63,7 +65,7 @@ def section(children, bg=None, pad=(96, 24, 96, 24), mpad=(64, 16, 64, 16), tag=
     return {'id': nid(), 'elType': 'container', 'isInner': False, 'settings': st, 'elements': children}
 
 def grid(children, cols, tcols=2, mcols=1, gap=24, **s):
-    st = {'content_width': 'full', 'container_type': 'grid',
+    st = {'content_width': 'full', 'container_type': 'grid', 'padding': box(0), 'padding_mobile': box(0),
           'grid_columns_grid': {'unit': 'fr', 'size': cols, 'sizes': []},
           'grid_columns_grid_tablet': {'unit': 'fr', 'size': tcols, 'sizes': []},
           'grid_columns_grid_mobile': {'unit': 'fr', 'size': mcols, 'sizes': []},
@@ -140,7 +142,7 @@ def icon_box(icon, title, desc, tag='h3', dark=False, pos='top', link=None, isiz
 
 def card(children, dark=False, pad=28, hover=True, **s):
     st = {'background_background': 'classic', 'background_color': NAVY2 if dark else WHITE,
-          'border_radius': box(22), 'padding': box(pad), 'padding_mobile': box(22),
+          'border_radius': box(22), 'padding': box(pad), 'padding_mobile': box(16),
           'flex_gap': {'unit': 'px', 'size': 14, 'column': '14', 'row': '14'},
           'border_border': 'solid', 'border_width': box(1),
           'border_color': 'rgba(255,255,255,0.10)' if dark else 'rgba(10,20,48,0.08)'}
@@ -251,7 +253,7 @@ def tabs(items, icons):
                          'icon_color': RED, 'icon_color_hover': RED, 'icon_color_active': '#FF6B72',
                          'box_background_color_background': 'classic', 'box_background_color_color': WHITE,
                          'box_border_border': 'solid', 'box_border_width': box(1), 'box_border_color': 'rgba(10,20,48,0.08)',
-                         'box_border_radius': box(24), 'box_padding': box(28), 'box_padding_mobile': box(18)},
+                         'box_border_radius': box(24), 'box_padding': box(28), 'box_padding_mobile': box(12)},
             'elements': [dict(c, settings={**c['settings'], '_title': t}) for t, c in items]}
 
 # ---------------------------------------------------------------------------
@@ -317,7 +319,7 @@ def build(old):
                   **shadow(40, 80, -30, 'rgba(5,9,19,0.6)'), _element_id='quote'),
             ], w=44),
         ], gap=56),
-    ], pad=(150, 24, 110, 24), mpad=(120, 16, 64, 16),
+    ], pad=(150, 24, 110, 24), mpad=(110, 12, 56, 12),
        background_background='slideshow',
        background_slideshow_gallery=[{'id': IM[k][0], 'url': IM[k][1]} for k in ('hero1', 'hero2', 'hero3', 'hero4')],
        background_slideshow_ken_burns='yes', background_slideshow_slide_duration=6000,
@@ -339,7 +341,7 @@ def build(old):
         grid([counter(24, '/7', 'Service availability'), counter(5, '.0 ★', 'Google rating'),
               counter(149, '+', 'Google reviews'), counter(7, '+', 'Nearby communities served')],
              4, 2, 2, 24),
-    ], bg=NAVY, pad=(56, 24, 56, 24), mpad=(40, 16, 40, 16), tag='div'))
+    ], bg=NAVY, pad=(56, 24, 56, 24), mpad=(36, 12, 36, 12), tag='div'))
 
     # 3. INTRO (rest of the doc intro, no new heading) ----------------------
     E.append(section([
@@ -374,7 +376,7 @@ def build(old):
                             row([btn(label, link, 'red', 'fas fa-arrow-right', after=True, size=15),
                                  link_btn('Call (403) 991-2265', PHONE_URL, NAVY)],
                                 gap=22, mobile_col=False, flex_wrap='wrap')], w=56, gap=16)],
-                      gap=36, align='flex-start')])
+                      gap=36, align='flex-start')], padding=box(26), padding_mobile=box(14))
     tow_items = [
         svc_pane('emerg', 'BP Towing flatbed loading an SUV at night in Calgary', 'Emergency Towing Calgary',
                  P('Vehicle breakdowns rarely happen at convenient times. Your engine might stop during a commute, your vehicle may overheat on a busy road, or a mechanical problem may leave you unable to continue.',
@@ -489,7 +491,7 @@ def build(old):
                            'accordion_border_normal_border': 'solid', 'accordion_border_normal_width': box(0, 0, 0, 4), 'accordion_border_normal_color': WHITE,
                            'accordion_border_hover_border': 'solid', 'accordion_border_hover_width': box(0, 0, 0, 4), 'accordion_border_hover_color': RED,
                            'accordion_border_active_border': 'solid', 'accordion_border_active_width': box(0, 0, 0, 4), 'accordion_border_active_color': RED,
-                           'accordion_border_radius': box(16, 16, 0, 0), 'accordion_padding': box(22, 26),
+                           'accordion_border_radius': box(16), 'accordion_padding': box(22, 26),
                            **typo('title_typography', FH, 19, 700, 1.3, msize=17),
                            'icon_size': px(15), 'normal_icon_color': RED, 'hover_icon_color': RED, 'active_icon_color': RED,
                            'content_background_background': 'classic', 'content_background_color': WHITE,
@@ -509,7 +511,7 @@ def build(old):
                    '#C6CCDD'),
                  I('collage', 'BP Towing roadside assistance in Calgary: lockout, battery boost, winch-out and tire changes', radius=22),
                  btn('Call for Roadside Help', PHONE_URL, 'red')], w=46, gap=20),
-            col([rs_acc], w=54),
+            col([rs_acc], w=54, sticky='top', sticky_on=['desktop'], sticky_offset=110, sticky_parent='yes'),
         ], gap=56, align='flex-start'),
     ], bg=INK, background_background='gradient', background_color=INK, background_color_b=NAVY,
        background_gradient_angle={'unit': 'deg', 'size': 160, 'sizes': []}))
@@ -534,7 +536,7 @@ def build(old):
         return C([icon_box(icon, title, sub, tag='h3', dark=dark, pos='left', isize=22, tsize=23),
                   C([vs_row(i, p, s2, dark) for i, p, s2 in rows], flex_gap={'unit': 'px', 'size': 0, 'column': '0', 'row': '0'})],
                  background_background='classic', background_color=NAVY if dark else WHITE,
-                 border_radius=box(24), padding=box(34), padding_mobile=box(22),
+                 border_radius=box(24), padding=box(34), padding_mobile=box(16),
                  border_border='solid', border_width=box(1), border_color='rgba(10,20,48,0.08)',
                  flex_gap={'unit': 'px', 'size': 18, 'column': '18', 'row': '18'},
                  width={'unit': '%', 'size': 50, 'sizes': []}, width_tablet={'unit': '%', 'size': 100, 'sizes': []},
@@ -550,7 +552,7 @@ def build(old):
                      'If you are unsure which service is needed, explain the symptoms to our team. We can discuss the available options before arranging assistance.'), TEXT, 16)], w=70),
              col([btn('Not sure? Call us', PHONE_URL, 'red')], w=30, flex_align_items='flex-end', flex_align_items_tablet='flex-start')],
             gap=32, align='center', background_background='classic', background_color=BG, border_radius=box(20),
-            padding=box(28, 32), padding_mobile=box(22),
+            padding=box(28, 32), padding_mobile=box(16),
             border_border='solid', border_width=box(0, 0, 0, 4), border_color=RED),
     ], bg=WHITE))
 
@@ -560,7 +562,7 @@ def build(old):
             row([col([eyebrow(eb, '#FFD2D4'), H(h, 'div', WHITE, 38, 26), T(P(text), '#FFE9EA', 17)], w=65, gap=12),
                  col([btn('Call (403) 991-2265', PHONE_URL, 'white', size=18)], w=35, flex_align_items='flex-end',
                      flex_align_items_mobile='flex-start')], gap=32),
-        ], pad=(72, 24, 72, 24), mpad=(56, 16, 56, 16), tag='div',
+        ], pad=(72, 24, 72, 24), mpad=(48, 12, 48, 12), tag='div',
            background_background='classic', background_image={'id': IM[k][0], 'url': IM[k][1]},
            background_position='center center', background_size='cover', background_attachment='fixed',
            background_overlay_background='gradient', background_overlay_color='rgba(229,34,45,0.96)',
@@ -589,7 +591,7 @@ def build(old):
             col([eyebrow('Breakdown Safety'), H('What to Do When Your Vehicle Breaks Down', 'h2', HEAD, 42, 28),
                  T(P('Knowing how to respond to a breakdown can help protect you and other road users while you wait for assistance.',
                      'For official Alberta highway and travel information, drivers can also consult <a href="https://511.alberta.ca/" target="_blank" rel="noopener">Alberta 511</a>.')),
-                 I('snow', 'Car stuck in a snowy ditch in Calgary waiting for BP Towing', h=380, mh=260)], w=38, gap=18,
+                 I('snow', 'Car stuck in a snowy ditch in Calgary waiting for BP Towing', h=380, mh=260)], w=38, gap=18, sticky='top', sticky_on=['desktop'], sticky_offset=110, sticky_parent='yes',
                 ),
             col([grid([num_card(i + 1, t, x) for i, (t, x) in enumerate(steps)], 2, 2, 1, 0, grid_gaps={'column': '36', 'row': '0', 'isLinked': False, 'unit': 'px'})], w=62),
         ], gap=48, align='flex-start'),
@@ -613,7 +615,7 @@ def build(old):
             col([eyebrow('Fast Dispatch', '#FF6B72'), H('How to Request Towing or Roadside Assistance', 'h2', WHITE, 42, 28),
                  T(P('Providing accurate information when requesting help makes it easier to understand your situation and arrange suitable equipment.'), '#C6CCDD'),
                  I('hero3', 'BP Towing flatbed carrying a Lamborghini at night in Calgary', h=300, mh=220),
-                 btn('Call (403) 991-2265', PHONE_URL, 'red', size=17)], w=40, gap=20),
+                 btn('Call (403) 991-2265', PHONE_URL, 'red', size=17)], w=40, gap=20, sticky='top', sticky_on=['desktop'], sticky_offset=110, sticky_parent='yes'),
             col([C([req_row(i + 1, t, x) for i, (t, x) in enumerate(req)],
                    flex_gap={'unit': 'px', 'size': 0, 'column': '0', 'row': '0'})], w=60),
         ], gap=72, align='flex-start'),
@@ -628,16 +630,17 @@ def build(old):
                            'object-fit': 'cover', 'image_border_radius': box(16),
                            'link_to': 'file', 'open_lightbox': 'yes', '_flex_size': 'none',
                            'opacity_hover': {'unit': 'px', 'size': 0.85, 'sizes': []}})
-    def strip(imgs, direction, offset=0):
-        return C([tile(g) for g in imgs], flex_direction='row', flex_direction_mobile='row', flex_wrap='nowrap',
+    MQ_CSS = ("selector{width:max-content!important;max-width:none!important;padding-right:14px;"
+              "animation:bpGalleryMarquee %ss linear infinite;%s}\n"
+              "selector:hover{animation-play-state:paused}\n"
+              "@keyframes bpGalleryMarquee{from{transform:translateX(0)}to{transform:translateX(-50%%)}}")
+    def strip(imgs, reverse=False, secs=70):
+        # images listed twice so the loop is seamless; speed/direction live in Advanced > Custom CSS
+        return C([tile(g) for g in imgs + imgs], flex_direction='row', flex_direction_mobile='row', flex_wrap='nowrap',
                  flex_wrap_mobile='nowrap', flex_gap={'unit': 'px', 'size': 14, 'column': '14', 'row': '14'},
-                 margin={'unit': 'px', 'top': '0', 'right': '0', 'bottom': '0', 'left': str(-offset), 'isLinked': False},
-                 motion_fx_motion_fx_scrolling='yes', motion_fx_translateX_effect='yes', motion_fx_translateX_direction=direction,
-                 motion_fx_translateX_speed={'unit': 'px', 'size': 3, 'sizes': []},
-                 motion_fx_translateX_affectedRange={'unit': '%', 'size': '', 'sizes': {'start': 0, 'end': 100}},
-                 motion_fx_devices=['desktop', 'tablet', 'mobile'])
+                 custom_css=MQ_CSS % (secs, 'animation-direction:reverse;' if reverse else ''))
     half = (len(gal_imgs) + 1) // 2
-    gal = C([strip(gal_imgs[:half] + gal_imgs[:2], 'negative', 0), strip(gal_imgs[half:] + gal_imgs[half:half + 3], 'positive', 900)],
+    gal = C([strip(gal_imgs[:half], False, 70), strip(gal_imgs[half:], True, 64)],
             overflow='hidden', flex_gap={'unit': 'px', 'size': 14, 'column': '14', 'row': '14'})
     E.append(section([
         head_block('Real Jobs, Real Photos', 'Our Recent Towing Work in Calgary',
@@ -653,26 +656,40 @@ def build(old):
              ('Southeast Calgary', 'Commercial districts, residential streets, and industrial locations.'),
              ('Central Calgary', 'Downtown, Beltline, and surrounding urban areas.')]
     video = keep['19f0551']
-    video['settings'].update({'css_filters_css_filter': '', '_border_radius': box(22)})
+    video['settings'].update({'css_filters_css_filter': '', '_border_radius': box(20)})
+    routes = ['Deerfoot Trail', 'Stoney Trail', 'Crowchild Trail', 'Glenmore Trail', 'Macleod Trail', 'Sarcee Trail', 'Country Hills Blvd']
+    towns = ['Airdrie', 'Chestermere', 'Cochrane', 'Okotoks', 'Balzac', 'Canmore', 'Banff']
+    def pills(items, bg, fg):
+        return C([pill(t, bg, fg, 14) for t in items], flex_direction='row', flex_direction_mobile='row', flex_wrap='wrap',
+                 flex_gap={'unit': 'px', 'size': 8, 'column': '8', 'row': '8'})
+    def area_card(a, d):
+        return card([icon_box('fas fa-map-marker-alt', a, d, tag='h3', pos='left', isize=18, tsize=18)], pad=20, padding_mobile=box(16))
     E.append(section([
         head_block('Where We Work', 'Towing and Roadside Assistance Service Areas',
                    P("BP Towing Service operates from 324 41 Ave NE, Unit B, Calgary, Alberta, and accepts towing and roadside assistance requests across the city's residential and commercial areas. Our service coverage includes:"),
-                   align='center'),
-        grid([card([icon_box('fas fa-map-marker-alt', a, d, tag='h3', isize=20, tsize=19)], pad=22) for a, d in areas], 5, 2, 1, 16),
+                   align='center', width=900),
         row([
-            col([
-                C([H('Major routes we cover', 'div', HEAD, 22, 20, weight=800),
-                   T(P('We also handle requests along major routes, including:')),
-                   icon_list([('fas fa-road', r) for r in ['Deerfoot Trail', 'Stoney Trail', 'Crowchild Trail', 'Glenmore Trail',
-                                                         'Macleod Trail', 'Sarcee Trail', 'Country Hills Boulevard']], HEAD, size=15, gap=8)],
-                  flex_gap={'unit': 'px', 'size': 12, 'column': '12', 'row': '12'}),
-                C([H('Outside Calgary: pickup on request', 'div', HEAD, 22, 20, weight=800),
-                   T(P('Selected service requests may also be available in <strong>Airdrie, Chestermere, Cochrane, Okotoks, Balzac, Canmore, and Banff</strong>.',
-                       'Availability outside the main service area depends on the pickup location, distance, vehicle condition, and service requirements. Contact us to confirm coverage and any additional travel charges.'))],
-                  flex_gap={'unit': 'px', 'size': 12, 'column': '12', 'row': '12'}),
-            ], w=50, gap=28),
-            col([video], w=50),
-        ], gap=48, align='center'),
+            col([grid([area_card(a, d) for a, d in areas] +
+                      [card([H('Not sure we cover your area?', 'div', WHITE, 18, 18, weight=800),
+                             link_btn('Call (403) 991-2265', PHONE_URL, WHITE)],
+                            pad=20, padding_mobile=box(16), background_color=RED, border_color=RED,
+                            flex_justify_content='center', flex_gap={'unit': 'px', 'size': 10, 'column': '10', 'row': '10'})],
+                      2, 2, 1, 16),
+                 card([H('Major routes we cover', 'div', WHITE, 18, 18, weight=800),
+                       T(P('We also handle requests along major routes, including:'), '#C6CCDD', 14.5, msize=14, lh=1.5),
+                       pills(routes, 'rgba(255,255,255,0.10)', WHITE)], dark=True, pad=22, padding_mobile=box(16), hover=False)],
+                w=56, gap=16),
+            col([video,
+                 C([icon_box('fas fa-truck-pickup', 'Outside Calgary: Pickup on Request',
+                             'Selected service requests may also be available in these communities:', tag='h3', dark=True, pos='left', isize=20, tsize=20),
+                    pills(towns, RED, WHITE),
+                    T(P('Availability outside the main service area depends on the pickup location, distance, vehicle condition, and service requirements. Contact us to confirm coverage and any additional travel charges.'), '#C6CCDD', 15, msize=14, lh=1.6),
+                    btn('Confirm coverage: (403) 991-2265', PHONE_URL, 'red', size=15)],
+                   background_background='classic', background_color=NAVY, border_radius=box(20),
+                   padding=box(26), padding_mobile=box(18), flex_gap={'unit': 'px', 'size': 16, 'column': '16', 'row': '16'},
+                   **shadow(24, 50, -26, 'rgba(10,20,48,0.35)'))],
+                w=44, gap=20, sticky='top', sticky_on=['desktop'], sticky_offset=110, sticky_parent='yes'),
+        ], gap=32, align='flex-start'),
     ], bg=BG))
 
     # 12. COST ------------------------------------------------------------------
@@ -752,7 +769,7 @@ def build(old):
         row([
             col([eyebrow('FAQs'), H('Frequently Asked Questions About Towing and Roadside Assistance', 'h2', HEAD, 32, 26),
                  T(P("Can't find your answer? Call our dispatch team and we will help you work out the next step.")),
-                 btn('Call (403) 991-2265', PHONE_URL, 'red')], w=36, gap=18),
+                 btn('Call (403) 991-2265', PHONE_URL, 'red')], w=36, gap=18, sticky='top', sticky_on=['desktop'], sticky_offset=110, sticky_parent='yes'),
             col([acc], w=64),
         ], gap=56, align='flex-start'),
     ], bg=WHITE))

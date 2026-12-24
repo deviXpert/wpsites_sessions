@@ -91,3 +91,12 @@ Script: `tools/apply_wh.py`; backups: `backup/webhooks/`.
 - Gallery: two edge-to-edge rows of equal 340×250 cover photos that glide with Scrolling Effects, and open in a lightbox. The Pro Media Carousel does not start on this site (its script never runs), so do not use it.
 - FAQ: borderless tinted items.
 - Backup: `backup/home-4478-after-redesign-v2.json` (the previous version is `home-4478-after-doc-rebuild.json`).
+
+### Home v3 + footer (2026-12-24)
+- Roadside accordion: all corners rounded (16px).
+- Service Areas: 5 area cards + a red "Not sure we cover your area?" card in a 2-column grid, a full-width "Major routes" card with route pills, and a sticky right column (video + "Outside Calgary" card with town pills).
+- Sticky columns (desktop only, Elementor Pro Sticky, offset 110px): roadside accordion, breakdown intro, request intro, service areas right column, FAQ intro.
+- Gallery: a continuous marquee (2 rows, opposite directions, pauses on hover). The animation is in each row container's **Advanced → Custom CSS** (speed in seconds there). Each row lists its photos twice for a seamless loop, so add new photos to both halves.
+- Mobile: the builder's inner containers use 0 padding (Elementor's default is 10px per level, which stacked up). Sections use 12px side padding on mobile, and cards use 16px.
+- Footer (template 4487): Services split into two icon lists (stacked on mobile). The footer columns row is now a native Elementor grid (`1.9fr 0.8fr 1.1fr 1.4fr`, 2 columns on tablet, 1 on mobile) instead of the `bp-fgrid` CSS class. Backups: `backup/footer-4487-before-2col.json`, `backup/footer-4487-before-native-grid.json`.
+- Home backup: `backup/home-4478-after-redesign-v3.json`.
