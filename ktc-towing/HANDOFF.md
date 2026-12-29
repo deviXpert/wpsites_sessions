@@ -61,6 +61,8 @@ node shot.js https://ktctowing.ca/ new   # desktop + mobile full-page screenshot
 - **Client videos (zip, Dec 29)**: section "Watch KTC Towing at work" (after the photo gallery). Two vertical clips re-encoded to 540px with sound: media 5212 (evening roadside call beside a highway, poster 5213) and 5214 (flatbed winter haul, poster 5215). They use `preload="none"`, so nothing loads until play, and carry VideoObject JSON-LD. Data: `tools/reel_videos.json`.
 - **Header logo**: an explicit size in the header CSS (110px desktop, 96 tablet, 88 phone; 78/66px once the bar sticks). A stale rule was shrinking it to 66px.
 
+- **Footer credit**: "Designed & developed by DeviXpert" (link to https://devixpert.com/, new tab) in the footer bottom bar (template 3713), orange link. The bar has 100px right padding on desktop so it clears the WhatsApp bubble. Backup: `wp-backup/tpl-3713-pre-credit.json`.
+
 ## Open / for the user
 1. Yoast social-share images on Accident Recovery and Underground Parkade are still the old stock/AI images (set by hand in Yoast, not editable over REST). Change them in each page's Yoast > Social tab.
 1. Claims the new doc dropped but that still appear: the "Stuck in Calgary" bottom form template 3953 (shared with other pages) shows "20-Min Average Response". The LocalBusiness schema in Header Footer Code Manager says "Tows start at $50 CAD and average arrival... about 20 minutes". Neither can be edited over REST.
