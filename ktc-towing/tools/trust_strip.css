@@ -1,0 +1,13 @@
+/* KTC trust strip at the very top of every page: 4 points scrolling right to left, pauses on hover */
+.ktc-trust-w{z-index:2}
+.ktc-trust{background:#FFA300;overflow:hidden;white-space:nowrap}
+.ktc-trust__track{display:inline-flex;margin:0;padding:0;list-style:none;animation:ktc-trust 38s linear infinite}
+.ktc-trust:hover .ktc-trust__track{animation-play-state:paused}
+.ktc-trust__i{display:inline-flex;align-items:center;gap:8px;padding:11px 28px;color:#111;font-weight:700;font-size:15px;line-height:1.2}
+.ktc-trust__i:after{content:"";width:6px;height:6px;border-radius:50%;background:#111;margin-left:48px;opacity:.55}
+.ktc-trust__i span[data-t]:before{content:attr(data-t)}
+.ktc-trust__i svg{flex:0 0 auto}
+@keyframes ktc-trust{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:767px){.ktc-trust__i{font-size:13.5px;padding:10px 18px}.ktc-trust__i:after{margin-left:36px}.ktc-trust__track{animation-duration:30s}}
+@media (prefers-reduced-motion:reduce){.ktc-trust__track{animation:none;flex-wrap:wrap;justify-content:center;display:flex}
+  .ktc-trust__i[aria-hidden]{display:none}.ktc-trust{white-space:normal}}

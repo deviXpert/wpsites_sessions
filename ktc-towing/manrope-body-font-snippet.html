@@ -1,0 +1,27 @@
+<!--
+  KTC Towing – Body text font: Manrope
+  Elementor > Custom Code > "KTC – Body font (Manrope)" (location: <head>)
+
+  Headings, buttons and the logo keep the brand display font (Generel Sans).
+  Everything that reads as body copy uses Manrope: paragraphs, lists, card and
+  flip-card descriptions, form labels and fields, FAQ answers, blog excerpts.
+  Many widgets set their font one by one in Elementor, so the rule uses !important
+  to win over those per-widget settings. Elementor's global "Text" typography is
+  also set to Manrope, so new widgets get it by default, and Elementor loads the
+  Manrope font files itself (no separate Google Fonts link needed here).
+-->
+<style>
+body,
+.elementor-widget-text-editor, .elementor-widget-text-editor p, .elementor-widget-text-editor li,
+.elementor-icon-box-description,
+.elementor-icon-list-text,
+.elementor-flip-box__layer__description,
+.elementor-counter-title,
+.elementor-field-group label, .elementor-field, .elementor-field-textual,
+input, textarea, select,
+.elementor-post__excerpt, .elementor-widget-theme-post-excerpt,
+.ktc-fix td, .ktc-safe-steps li, .ktc-qs li, .ktc-final p, .ktc-faq-card p, .ktc-sit-cta p.ktc-sit-cta__d,
+.ktc-mega-card__text, .ktc-drawer-cta__label {
+  font-family: 'Manrope', sans-serif !important;
+}
+</style>

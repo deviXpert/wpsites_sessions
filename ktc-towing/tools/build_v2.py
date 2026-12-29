@@ -145,6 +145,34 @@ S("07c219e")["editor"] = (
     "your estimated arrival time, and your price before we dispatch.</p>")
 S("2d5e6cf")["description_text"] = "Tell us where you are and what happened. We confirm the truck, the price and an arrival estimate before we dispatch."
 
+# Trust strip under the header (client request): the 4 points scroll in a thin orange band.
+# They are removed from the hero so the text appears once. The second, looping copy is drawn
+# from data attributes (CSS content), so it is not repeated page text.
+idx["4842ec7"]["elements"] = [e for e in idx["4842ec7"]["elements"] if e["id"] != "0bcd199"]
+TRUST = [
+    ("Price confirmed before we dispatch", '<path d="M6 2h9l5 5v15H6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 12h6M10 16h6M10 8h3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
+    ("Estimated arrival time given when you call", '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
+    ("Licensed and insured", '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'),
+    ("NE, NW, SE, SW and nearby towns", '<path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/>'),
+]
+svg = lambda p: f'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">{p}</svg>'
+real = "".join(f'<li class="ktc-trust__i">{svg(p)}<span>{t}</span></li>' for t, p in TRUST)
+loop = "".join(f'<li class="ktc-trust__i" aria-hidden="true">{svg(p)}<span data-t="{t}"></span></li>' for t, p in TRUST)
+trust = {"id": nid(), "elType": "container", "isInner": False, "elements": [html(
+    '<div class="ktc-trust" role="region" aria-label="Why call KTC Towing"><ul class="ktc-trust__track">' + real + loop + loop + loop + "</ul></div>")],
+    "settings": {"content_width": "full", "css_classes": "ktc-trust-w",
+                 "padding": {"unit": "px", "top": "0", "right": "0", "bottom": "0", "left": "0", "isLinked": True},
+                 "margin": {"unit": "px", "top": "0", "right": "0", "bottom": "0", "left": "0", "isLinked": True}}}
+
+# Hero background: looping video of a real KTC job (heavy-duty wrecker towing a semi).
+# 16 s, silent, 1280px, 3 MB. Desktop/tablet play it; phones get the poster image (saves data).
+HV = json.load(open("hero_video.json"))
+hero = data[0]["settings"]
+hero.update(background_background="video", background_video_link=HV["video"][1], background_video_start=0,
+            background_play_on_mobile="", background_play_once="", background_privacy_mode="",
+            background_video_fallback={"url": HV["poster"][1], "id": HV["poster"][0], "size": "", "alt": "", "source": "library"},
+            background_overlay_opacity={"unit": "px", "size": 0.72, "sizes": []})
+
 # =========================== ABOUT ===========================
 S("1876f8c")["header_size"] = "h2"
 S("1876f8c")["title"] = "About <span>KTC</span> Towing"
@@ -161,6 +189,7 @@ for i, t in (("e73a646", "Price and arrival estimate first"), ("f59caf0", "Right
              ("433eb77", "You choose where it goes"), ("c64c121", "Parkade, RV and heavy-duty jobs")):
     S(i)["icon_list"][0]["text"] = t
 S("e1f2f08")["image"] = IMG_PICKUP
+S("d21c473")["css_classes"] = "ktc-sticky-img"   # photo column stays in view while the text scrolls (desktop, CSS below)
 
 # Stats: all 5 kept at the client's request (incl. "25 min Average Arrival" and "25+ Years").
 
@@ -301,11 +330,13 @@ S("ac0963f")["editor"] = (
     "situation changes, for example your location becomes unsafe, call us again right away.</p>")
 S("e3177aa")["text"] = "Call for an Arrival Estimate: (587) 435-0770"
 idx["6b09d59"]["elements"].insert(0, eyebrow("Arrival Times", "start"))
+S("6b09d59")["css_classes"] = "ktc-sticky-img"   # the photo is taller here, so the text column sticks beside it (desktop)
 
 # =========================== COLLISION (image + text row, image right) ===========================
 collision = clone(idx["de236ac"])
 c_img_col, c_txt_col = collision["elements"]
 c_img_col["elements"][0]["settings"]["image"] = IMG_SUV
+c_img_col["settings"]["css_classes"] = "ktc-sticky-img"   # photo sticks beside the longer text (desktop)
 c_txt_col["elements"] = [
     eyebrow("After a Collision", "start"),
     h2("Had a collision? <span>You choose who tows you</span>", "start"),
@@ -345,6 +376,7 @@ S("b0d37ff")["editor"] = (
     "<p>If you are waiting in a running vehicle, make sure the exhaust pipe is clear of snow. Check "
     "<a href=\"https://511.alberta.ca/\" target=\"_blank\" rel=\"noopener\">511 Alberta</a> for highway conditions before longer drives.</p>")
 S("b0d37ff")["_css_classes"] = "ktc-check"
+S("46349c8")["css_classes"] = "ktc-sticky-img"   # winter photo sticks beside the text (desktop)
 winter_tips = section([grid([
     card("fas fa-car-battery", "When your car won’t start in the cold",
          "A clicking sound, slow cranking, or dim dash lights often point to a weak battery. Turn off the headlights, heater fan, and other accessories, "
@@ -365,6 +397,8 @@ winter_tips = section([grid([
 
 # =========================== WHERE WE TOW ===========================
 S("cc7e129")["title"] = "Service Area"
+for bp in ("", "_tablet", "_mobile"):   # card height follows its content (was a fixed 500px / 350px minimum)
+    S("1573c35")["min_height" + bp] = {"unit": "px", "size": "", "sizes": []}
 S("8fcc16d")["title_text"] = "Where we tow"
 S("8fcc16d")["description_text"] = "Our towing Calgary service covers all four quadrants, 24 hours a day."
 S("da66e82")["description_text"] = "Saddle Ridge, Martindale, Falconridge, Skyview, Marlborough and the airport area"
@@ -424,6 +458,19 @@ final = section([html(
 # =========================== PAGE CSS (appended to the page's existing CSS widget) ===========================
 V2_CSS = """
 /* ===== v2 (Dec 2026): sections added for the new home page content ===== */
+/* trust strip under the header: 4 points scrolling right to left, pauses on hover */
+.ktc-trust-w{z-index:2}
+.ktc-trust{background:#FFA300;overflow:hidden;white-space:nowrap}
+.ktc-trust__track{display:inline-flex;margin:0;padding:0;list-style:none;animation:ktc-trust 38s linear infinite}
+.ktc-trust:hover .ktc-trust__track{animation-play-state:paused}
+.ktc-trust__i{display:inline-flex;align-items:center;gap:8px;padding:11px 28px;color:#111;font-weight:700;font-size:15px;line-height:1.2}
+.ktc-trust__i:after{content:"";width:6px;height:6px;border-radius:50%;background:#111;margin-left:48px;opacity:.55}
+.ktc-trust__i span[data-t]:before{content:attr(data-t)}
+.ktc-trust__i svg{flex:0 0 auto}
+@keyframes ktc-trust{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (max-width:767px){.ktc-trust__i{font-size:13.5px;padding:10px 18px}.ktc-trust__i:after{margin-left:36px}.ktc-trust__track{animation-duration:30s}}
+@media (prefers-reduced-motion:reduce){.ktc-trust__track{animation:none;flex-wrap:wrap;justify-content:center;display:flex}
+  .ktc-trust__i[aria-hidden]{display:none}.ktc-trust{white-space:normal}}
 /* 5 roadside cards in one row on desktop */
 .ktc-flips-5 .elementor-widget-flip-box{flex-basis:calc(20% - 16px)!important}
 /* the step / factor rows hold 5 cards */
@@ -452,6 +499,8 @@ V2_CSS = """
 .ktc-fix td a:after{content:"→"}
 .ktc-fix tr:hover td a{background:#FFA300;color:#000!important}
 .ktc-sticky{position:sticky;top:110px;align-self:flex-start!important}
+/* About: photo column sticks beside the longer text (desktop only; columns stack below 1025px) */
+@media (min-width:1025px){.ktc-sticky-img{position:sticky!important;top:120px;align-self:flex-start!important;--align-self:flex-start}}
 /* checklists inside text */
 .ktc-check ul{list-style:none;padding:0;margin:0 0 14px}
 .ktc-check ul li{position:relative;padding:6px 0 6px 30px;line-height:1.55}
@@ -521,5 +570,13 @@ for e in new:
 S("69b0dd2")["background_color"] = "#F8F8F8"
 for e in (collision,):
     e["settings"]["margin"] = dict(ZERO)
+# ---- one content width for the whole page (client: "all sections 1440px", like header and footer) ----
+from widths import unify
+unify(new, skip={"447526f", "b7d5300", "5d18d64"})   # marquees + photo gallery stay edge to edge
+for bp in ("", "_tablet", "_mobile"):   # gallery: full width, no side padding (client: "full width as it was")
+    p = S("5d18d64").get("padding" + bp)
+    if p: p.update(left="0", right="0", isLinked=False)
+S("5d18d64")["content_width"] = "full"   # trust strip + the two scrolling marquees stay edge to edge
+json.dump(trust, open("built_trust_strip.json", "w"))   # used by build_header_strip.py
 json.dump(new, open("built_home_v2.json", "w"))
 print("sections", len(new))
