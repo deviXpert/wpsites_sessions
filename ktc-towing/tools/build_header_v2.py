@@ -70,7 +70,7 @@ m = S("e2ce504")
 m["css_classes"] = "ktc-hmain"
 m.update({"sticky": "top", "sticky_on": ["desktop", "tablet", "mobile"], "sticky_offset": 0, "sticky_effects_offset": 40,
           "background_color": "#FFFFFF"})
-S("ef0cedb")["width"] = {"unit": "%", "size": 50, "sizes": []}
+S("ef0cedb")["width"] = {"unit": "%", "size": 42, "sizes": []}   # original logo size (client: "as it was")
 S("ef0cedb")["image"]["alt"] = "KTC Towing logo"
 
 # 4. call block replaces the CALL NOW button
@@ -125,8 +125,8 @@ CSS = r"""<!--
 .ktc-hmain > .e-con-inner, .ktc-hmain { min-height: 96px; }
 .ktc-hmain.elementor-sticky--effects { box-shadow: 0 10px 30px rgba(0,0,0,.12); }
 .ktc-hmain.elementor-sticky--effects > .e-con-inner, .ktc-hmain.elementor-sticky--effects { min-height: 76px; }
-.ktc-hmain img { transition: max-height .3s; max-height: 86px; width: auto !important; }
-.ktc-hmain.elementor-sticky--effects img { max-height: 64px; }
+.ktc-hmain .elementor-widget-image img { width: 110px !important; max-width: 100%; height: auto !important; max-height: none; transition: width .3s; }   /* original logo size */
+.ktc-hmain.elementor-sticky--effects .elementor-widget-image img { width: 78px !important; }   /* slightly smaller once the bar sticks */
 
 @media (min-width: 1025px) {
   /* menu: dark text, orange underline that grows on hover; current page keeps the underline */
@@ -164,12 +164,14 @@ CSS = r"""<!--
 .ktc-hcall__short { display: none; font-weight: 800; font-size: 15px; }
 
 @media (max-width: 1024px) {
+  .ktc-hmain .elementor-widget-image img { width: 96px !important; }
   .ktc-hcall__txt small { font-size: 10.5px; }
   .ktc-hcall__txt strong { font-size: 18px; }
 }
 @media (max-width: 767px) {
   .ktc-hmain > .e-con-inner, .ktc-hmain { min-height: 74px; }
-  .ktc-hmain img { max-height: 60px; }
+  .ktc-hmain .elementor-widget-image img { width: 88px !important; }
+  .ktc-hmain.elementor-sticky--effects .elementor-widget-image img { width: 66px !important; }
   .ktc-hcall { padding: 6px 14px 6px 6px; gap: 8px; border-radius: 12px; }
   .ktc-hcall__ic { width: 36px; height: 36px; border-radius: 9px; }
   .ktc-hcall__txt { display: none; }

@@ -455,9 +455,44 @@ final = section([html(
     '<p class="ktc-final__addr">347 39 Ave SE, Calgary, AB T2G 1X5 · <a href="mailto:info@ktctowing.ca">info@ktctowing.ca</a></p></div>',
     "ktc-final-w")])
 
+# =========================== VIDEOS: "Watch KTC Towing at Work" (2 client clips, Dec 2026) ===========================
+RV = json.load(open("reel_videos.json"))
+REELS = [
+    ("a", "Evening roadside call beside a Calgary highway",
+     "A KTC tow truck working a roadside call on the shoulder of a busy Calgary highway at dusk.", "PT53S"),
+    ("b", "Flatbed hauling a secured load in winter",
+     "A KTC flatbed carrying a strapped-down load through a snowy Calgary industrial yard.", "PT52S"),
+]
+reel_cards = "".join(
+    f'<figure class="ktc-reel"><video controls playsinline preload="none" poster="{RV[k + "_poster"][1]}" '
+    f'aria-label="{t}"><source src="{RV[k + "_video"][1]}" type="video/mp4"></video>'
+    f'<figcaption><strong>{t}</strong><span>{d}</span></figcaption></figure>' for k, t, d, _ in REELS)
+reel_schema = json.dumps([{"@context": "https://schema.org", "@type": "VideoObject", "name": t, "description": d,
+    "thumbnailUrl": RV[k + "_poster"][1], "contentUrl": RV[k + "_video"][1], "uploadDate": "2026-12-29", "duration": dur,
+    "publisher": {"@type": "Organization", "name": "KTC Towing", "url": SITE + "/"}} for k, t, d, dur in REELS])
+videos = section([
+    col([
+        eyebrow("On the Job", "start"),
+        h2("Watch KTC Towing <span>at work</span>", "start"),
+        para("<p>Real calls from our Calgary drivers: roadside work beside a busy highway at dusk, and a flatbed haul through a snowy yard. "
+             "Tap a video to play it with sound.</p>", "start", None),
+        call_btn(width=270, align="flex-start"),
+    ], 40, cls="ktc-sticky-img"),
+    col([html('<div class="ktc-reels">' + reel_cards + '</div><script type="application/ld+json">' + reel_schema + '</script>')], 60),
+], row=True)
+
 # =========================== PAGE CSS (appended to the page's existing CSS widget) ===========================
 V2_CSS = """
 /* ===== v2 (Dec 2026): sections added for the new home page content ===== */
+/* "Watch KTC Towing at work": two vertical client videos */
+.ktc-reels{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ktc-reel{margin:0;background:#111;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.ktc-reel video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#000}
+.ktc-reel figcaption{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px}
+.ktc-reel figcaption strong{color:#fff;font-size:16px;line-height:1.3}
+.ktc-reel figcaption span{color:rgba(255,255,255,.7);font-size:13.5px;line-height:1.5}
+@media (max-width:767px){.ktc-reels{gap:12px}.ktc-reel figcaption{padding:10px 12px 12px}
+  .ktc-reel figcaption strong{font-size:14px}.ktc-reel figcaption span{display:none}}
 /* trust strip under the header: 4 points scrolling right to left, pauses on hover */
 .ktc-trust-w{z-index:2}
 .ktc-trust{background:#FFA300;overflow:hidden;white-space:nowrap}
@@ -545,7 +580,7 @@ S("7120fa2")["html"] = S("7120fa2")["html"].replace("</style>", V2_CSS + "</styl
 top = {e["id"]: e for e in data}
 order = ["678e4f8", "447526f", "c0c4479", "863aceb", stranded, towfix, "9e21e2a", roadside, "69b0dd2",
          "b3aae16", "0ab9485", collision, impound, "de236ac", winter_tips, "b7d5300", "e700e38", "93f3140", "f9c0150",
-         "a237377", "0ac5450", "5d18d64", "cc482fb", "c6b2cd9", "8427113", final, "b02de70"]
+         "a237377", "0ac5450", "5d18d64", videos, "cc482fb", "c6b2cd9", "8427113", final, "b02de70"]
 new = [top[x] if isinstance(x, str) else x for x in order]
 dropped = set(top) - {e["id"] for e in new}
 print("removed sections:", sorted(dropped))   # only the fleet section 116cc96

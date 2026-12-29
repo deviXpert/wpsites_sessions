@@ -58,6 +58,9 @@ node shot.js https://ktctowing.ca/ new   # desktop + mobile full-page screenshot
 - **Hero video**: media 5208 (16 s loop of the KTC heavy wrecker towing a semi, cut from media 3739, 3 MB) + poster 5209. Plays on desktop/tablet; phones show the poster.
 - **Real photos**: `tools/real_images.py` maps 13 stock/AI images to real KTC photos and drops 2 stock photos from the gallery. Applied to home (in build_v2), Services, Accident Recovery, Underground Parkade, Fuel Delivery, Winch-Out, the gallery and a saved template. Backups: `wp-backup/pre-real-images/`. Featured images: Accident Recovery -> 963, Underground Parkade -> 3768.
 
+- **Client videos (zip, Dec 29)**: section "Watch KTC Towing at work" (after the photo gallery). Two vertical clips re-encoded to 540px with sound: media 5212 (evening roadside call beside a highway, poster 5213) and 5214 (flatbed winter haul, poster 5215). They use `preload="none"`, so nothing loads until play, and carry VideoObject JSON-LD. Data: `tools/reel_videos.json`.
+- **Header logo**: an explicit size in the header CSS (110px desktop, 96 tablet, 88 phone; 78/66px once the bar sticks). A stale rule was shrinking it to 66px.
+
 ## Open / for the user
 1. Yoast social-share images on Accident Recovery and Underground Parkade are still the old stock/AI images (set by hand in Yoast, not editable over REST). Change them in each page's Yoast > Social tab.
 1. Claims the new doc dropped but that still appear: the "Stuck in Calgary" bottom form template 3953 (shared with other pages) shows "20-Min Average Response". The LocalBusiness schema in Header Footer Code Manager says "Tows start at $50 CAD and average arrival... about 20 minutes". Neither can be edited over REST.
