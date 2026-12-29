@@ -48,7 +48,18 @@ node shot.js https://ktctowing.ca/ new   # desktop + mobile full-page screenshot
 - New: "Stranded right now?" dark checklist (in place of the fleet section), "Tow or roadside fix" table, "Roadside assistance" flip cards, collision rights, impound steps, winter tips (H3 cards), closing CTA. New CSS was appended to the page CSS widget (`7120fa2`, "v2" block).
 - Client photos (zip, 2026-12-29): media 5197 (About), 5198 (Emergency card and dark section background), 5199 (Flatbed card), 5200 (Collision). All 4 were also added to the front of the gallery template 4661 (backup `wp-backup/tpl-4661-pre-v2.json`). The 2 videos in the zip are not used yet.
 
+## Dec 29 later: header, layout, fonts, video, real photos
+- **Header (3707, site-wide)**: `tools/build_header_v2.py` (from `wp-backup/tpl-3707-pre-redesign.json`) -> `built_tpl_3707_v2.json` + `header-design-snippet.html`. The script is the source of the snippet CSS: edit CSS there, not in the .html. Layout: orange trust strip at the very top, then the black bar (green "Dispatch open 24/7" pulse, address, email, WhatsApp; plain HTML widgets), then the white main bar. The main bar is sticky (Elementor sticky; shadow and smaller logo on scroll), with an orange-underline menu and a "24/7 Emergency Towing (587) 435-0770" call block. Snippet: Elementor > Custom Code > "KTC – Header design" (`tools/snippet_header_id`).
+- **Trust strip**: lives in the header (`build_header_strip.py`, uses `built_trust_strip.json` + `trust_strip.css` exported by build_v2). The looping copy uses data-attribute text, so the text isn't duplicated.
+- **Width**: every section on home, header and footer uses a 1440px box with 20px side padding (`tools/widths.py`). Edge-to-edge exceptions: the two marquees and the photo gallery (gallery template 4661 restored to full width). Plain inner columns have 0 padding so their edges line up.
+- **Body font**: Manrope (Elementor global "Text" typography + Custom Code "KTC – Body font (Manrope)", `manrope-body-font-snippet.html`). Headings, buttons and menu stay Generel Sans.
+- **Sticky columns (desktop)**: About, Collision and Winter photos; the Arrival text column (`.ktc-sticky-img`).
+- **Map card**: height follows its content.
+- **Hero video**: media 5208 (16 s loop of the KTC heavy wrecker towing a semi, cut from media 3739, 3 MB) + poster 5209. Plays on desktop/tablet; phones show the poster.
+- **Real photos**: `tools/real_images.py` maps 13 stock/AI images to real KTC photos and drops 2 stock photos from the gallery. Applied to home (in build_v2), Services, Accident Recovery, Underground Parkade, Fuel Delivery, Winch-Out, the gallery and a saved template. Backups: `wp-backup/pre-real-images/`. Featured images: Accident Recovery -> 963, Underground Parkade -> 3768.
+
 ## Open / for the user
+1. Yoast social-share images on Accident Recovery and Underground Parkade are still the old stock/AI images (set by hand in Yoast, not editable over REST). Change them in each page's Yoast > Social tab.
 1. Claims the new doc dropped but that still appear: the "Stuck in Calgary" bottom form template 3953 (shared with other pages) shows "20-Min Average Response". The LocalBusiness schema in Header Footer Code Manager says "Tows start at $50 CAD and average arrival... about 20 minutes". Neither can be edited over REST.
 1. Yoast meta description can't be set via REST. Paste the doc's version (adds "Call (587) 435-0770.") in Yoast on the home page.
 2. Conflicting facts: counter "25 min Average Arrival" vs "about 20 minutes" in the text. Counter "25+ Years of Experience" vs `foundingDate: 2023` in the LocalBusiness schema (HFCM). Confirm and fix one side.

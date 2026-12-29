@@ -577,6 +577,9 @@ for bp in ("", "_tablet", "_mobile"):   # gallery: full width, no side padding (
     p = S("5d18d64").get("padding" + bp)
     if p: p.update(left="0", right="0", isLinked=False)
 S("5d18d64")["content_width"] = "full"   # trust strip + the two scrolling marquees stay edge to edge
+# ---- real KTC photos instead of stock / AI images (client request, see real_images.py) ----
+import wp as _wp, real_images
+print("real-photo swaps on home:", real_images.apply(new, real_images.load_urls(_wp)))
 json.dump(trust, open("built_trust_strip.json", "w"))   # used by build_header_strip.py
 json.dump(new, open("built_home_v2.json", "w"))
 print("sections", len(new))
