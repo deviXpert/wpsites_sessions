@@ -1,7 +1,7 @@
 // usage: node megatest.js URL prefix [inject]  -> hover Services and screenshot (desktop 1440 + 1100) + mobile menu
 const {chromium}=require('playwright');const fs=require('fs');(async()=>{
 const [url,pre,inject]=process.argv.slice(2);
-const code=fs.readFileSync('mega-menu.html','utf8');
+const code=fs.readFileSync('../mega-menu-snippet.html','utf8');
 const css=code.match(/<style>([\s\S]*?)<\/style>/)[1], js=code.match(/<script>([\s\S]*?)<\/script>/)[1];
 const b=await chromium.launch({proxy:{server:process.env.HTTPS_PROXY},args:['--ignore-certificate-errors']});
 for(const [n,w,h] of [['d',1440,900],['s',1100,800]]){

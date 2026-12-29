@@ -4,7 +4,7 @@ const [pre,inject]=process.argv.slice(2);
 const b=await chromium.launch({proxy:{server:process.env.HTTPS_PROXY},args:['--ignore-certificate-errors']});
 const p=await b.newPage({ignoreHTTPSErrors:true,viewport:{width:390,height:844},isMobile:true,hasTouch:true});
 await p.goto('https://ktctowing.ca/about-us/?nc='+Date.now(),{waitUntil:'networkidle',timeout:120000}).catch(e=>{});
-if(inject){const code=fs.readFileSync('mega-menu.html','utf8');
+if(inject){const code=fs.readFileSync('../mega-menu-snippet.html','utf8');
   await p.evaluate(()=>document.querySelectorAll('style,script').forEach(n=>{if((n.textContent||'').includes('ktc-mega'))n.remove()}));
 
   const css=code.match(/<style>([\s\S]*?)<\/style>/)[1], js=code.match(/<script>([\s\S]*?)<\/script>/)[1];

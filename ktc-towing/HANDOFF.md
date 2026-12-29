@@ -35,13 +35,21 @@ node shot.js https://ktctowing.ca/ new   # desktop + mobile full-page screenshot
 - Push footer: `python3 -c "import wp;wp.post('wp/v2/elementor_library/3713',{'meta':{'_elementor_data':open('built_footer.json').read()}})"`, then clear the Elementor cache.
 
 ## Services mega menu (2026-10-21)
-- Elementor > Custom Code > **"KTC – Services mega menu"** (snippet ID in `tools/snippet_id`, location `<head>`). Source with comments: `tools/mega-menu.html`.
+- Elementor > Custom Code > **"KTC – Services mega menu"** (snippet ID in `tools/snippet_id`, location `<head>`). Source with comments: `mega-menu-snippet.html`.
 - The links still come from the WordPress menu "Main". Add or rename services in Appearance > Menus under one of the 3 groups and the panel updates automatically.
 - Desktop (at least 1025px): 3 columns plus a 24/7 dispatch card. Mobile/tablet drawer: dark theme, groups shown as labels with their links listed (no nested taps), visible close button, fixed Call/WhatsApp buttons, and the list scrolls between them. If the JS fails, the menu falls back to the normal dropdown.
 - Test mobile without publishing: `node mobmenu.js mob 1`.
 - Test without publishing: `node megatest.js https://ktctowing.ca/about-us/ mm 1` (injects the local file and hovers Services).
 
+## Home page v2 content (2026-12-29)
+- Source: Google Doc https://docs.google.com/document/d/1XAxFJ_HkDBvIhYaRmdoHbyOfZnhd36h1mrxul6LQUgs (the user's new home page copy).
+- `tools/build_v2.py` reads `tools/live_v1.json` (the live page before this change; backup `wp-backup/page-1729-pre-v2.json`) and writes `built_home_v2.json`. **This replaces `build.py` as the source of the home page.**
+- Removed: the dark "Why the right tow truck matters" fleet section (client asked to redo it), "Towing Calgary by situation", "Calgary's trusted towing team", and the "25 min average" and "25+ years" stats.
+- New: "Stranded right now?" dark checklist (in place of the fleet section), "Tow or roadside fix" table, "Roadside assistance" flip cards, collision rights, impound steps, winter tips (H3 cards), closing CTA. New CSS was appended to the page CSS widget (`7120fa2`, "v2" block).
+- Client photos (zip, 2026-12-29): media 5197 (About), 5198 (Emergency card and dark section background), 5199 (Flatbed card), 5200 (Collision). All 4 were also added to the front of the gallery template 4661 (backup `wp-backup/tpl-4661-pre-v2.json`). The 2 videos in the zip are not used yet.
+
 ## Open / for the user
+1. Claims the new doc dropped but that still appear: the "Stuck in Calgary" bottom form template 3953 (shared with other pages) shows "20-Min Average Response". The LocalBusiness schema in Header Footer Code Manager says "Tows start at $50 CAD and average arrival... about 20 minutes". Neither can be edited over REST.
 1. Yoast meta description can't be set via REST. Paste the doc's version (adds "Call (587) 435-0770.") in Yoast on the home page.
 2. Conflicting facts: counter "25 min Average Arrival" vs "about 20 minutes" in the text. Counter "25+ Years of Experience" vs `foundingDate: 2023` in the LocalBusiness schema (HFCM). Confirm and fix one side.
 3. Doc items marked [VERIFY] were used as already on the site ($50 start, 20 min, flat-rate long distance). The doc's "93 Google reviews" and review quotes were not added as static text; the Trustindex widget already shows the live count.
