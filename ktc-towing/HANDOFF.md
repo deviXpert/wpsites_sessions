@@ -44,7 +44,7 @@ node shot.js https://ktctowing.ca/ new   # desktop + mobile full-page screenshot
 ## Home page v2 content (2026-12-29)
 - Source: Google Doc https://docs.google.com/document/d/1XAxFJ_HkDBvIhYaRmdoHbyOfZnhd36h1mrxul6LQUgs (the user's new home page copy).
 - `tools/build_v2.py` reads `tools/live_v1.json` (the live page before this change; backup `wp-backup/page-1729-pre-v2.json`) and writes `built_home_v2.json`. **This replaces `build.py` as the source of the home page.**
-- Removed: the dark "Why the right tow truck matters" fleet section (client asked to redo it), "Towing Calgary by situation", "Calgary's trusted towing team", and the "25 min average" and "25+ years" stats.
+- Removed: only the dark "Why the right tow truck matters" fleet section (client asked to redo it). Kept at the client's request: "Towing Calgary by situation" (after Pricing), "Calgary's trusted towing team" (before the gallery), all 5 stats, and the "average arrival about 20 minutes" line in the FAQ and mega-menu cards.
 - New: "Stranded right now?" dark checklist (in place of the fleet section), "Tow or roadside fix" table, "Roadside assistance" flip cards, collision rights, impound steps, winter tips (H3 cards), closing CTA. New CSS was appended to the page CSS widget (`7120fa2`, "v2" block).
 - Client photos (zip, 2026-12-29): media 5197 (About), 5198 (Emergency card and dark section background), 5199 (Flatbed card), 5200 (Collision). All 4 were also added to the front of the gallery template 4661 (backup `wp-backup/tpl-4661-pre-v2.json`). The 2 videos in the zip are not used yet.
 

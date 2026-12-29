@@ -162,11 +162,7 @@ for i, t in (("e73a646", "Price and arrival estimate first"), ("f59caf0", "Right
     S(i)["icon_list"][0]["text"] = t
 S("e1f2f08")["image"] = IMG_PICKUP
 
-# Stats: drop "25 min Average Arrival" and "25+ Years" (the doc promises an estimate per call, not an average;
-# "25+ years" contradicts the 2023 founding date in the site's LocalBusiness schema).
-idx["d746a44"]["elements"] = [e for e in idx["d746a44"]["elements"] if e["id"] not in ("1036c33", "e9287c0")]
-S("d746a44")["grid_columns_grid"] = {"unit": "fr", "size": 3, "sizes": []}
-S("d746a44")["grid_columns_grid_tablet"] = {"unit": "fr", "size": 3, "sizes": []}
+# Stats: all 5 kept at the client's request (incl. "25 min Average Arrival" and "25+ Years").
 
 # =========================== STRANDED RIGHT NOW (replaces the dark fleet section) ===========================
 stranded_steps = [
@@ -396,8 +392,7 @@ S("f689281")["grid_columns_grid"] = {"unit": "fr", "size": 5, "sizes": []}
 # =========================== FAQ ===========================
 S("9cb21cb")["title"] = "Frequently asked questions"
 S("bd35d93")["editor"] = "<p>Quick answers to what Calgary drivers ask us most. Still not sure? Our dispatcher picks up 24/7.</p>"
-S("ff2b8b5")["html"] = S("ff2b8b5")["html"].replace("Quote and ETA before we dispatch. Average arrival about 20 minutes.",
-                                                    "Price and arrival estimate before we dispatch.")
+# FAQ dispatch card keeps "Average arrival about 20 minutes." (client's request)
 faqs = [
     ("Are you really open 24/7?", "Yes. Our dispatch takes calls day and night, including weekends and holidays."),
     ("Can you tow an all-wheel-drive or electric vehicle?", "Yes. We normally recommend a flatbed for these. Tell us the model when you call."),
@@ -500,14 +495,16 @@ S("7120fa2")["html"] = S("7120fa2")["html"].replace("</style>", V2_CSS + "</styl
 # =========================== ORDER ===========================
 top = {e["id"]: e for e in data}
 order = ["678e4f8", "447526f", "c0c4479", "863aceb", stranded, towfix, "9e21e2a", roadside, "69b0dd2",
-         "0ab9485", collision, impound, "de236ac", winter_tips, "b7d5300", "e700e38", "93f3140", "f9c0150",
-         "a237377", "5d18d64", "cc482fb", "c6b2cd9", "8427113", final, "b02de70"]
+         "b3aae16", "0ab9485", collision, impound, "de236ac", winter_tips, "b7d5300", "e700e38", "93f3140", "f9c0150",
+         "a237377", "0ac5450", "5d18d64", "cc482fb", "c6b2cd9", "8427113", final, "b02de70"]
 new = [top[x] if isinstance(x, str) else x for x in order]
 dropped = set(top) - {e["id"] for e in new}
-print("removed sections:", sorted(dropped))   # fleet 116cc96, situations b3aae16, trusted-team 0ac5450
+print("removed sections:", sorted(dropped))   # only the fleet section 116cc96
+# "Towing Calgary by situation" (kept) sits after the grey pricing section: give it a white band
+S("b3aae16")["background_color"] = "#FFFFFF"
 
 # ---- same vertical rhythm as before ----
-BG = {"9e21e2a", stranded["id"], roadside["id"], "69b0dd2", impound["id"], "a237377"}
+BG = {"9e21e2a", stranded["id"], roadside["id"], "69b0dd2", "b3aae16", impound["id"], "a237377"}
 KEEP = {"678e4f8", "447526f", "b7d5300", "e700e38", "93f3140"}
 PAD = {"": 50, "_tablet": 40, "_mobile": 32}
 PAD_BG = {"": 90, "_tablet": 64, "_mobile": 52}
