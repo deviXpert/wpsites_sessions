@@ -468,7 +468,8 @@ reel_cards = "".join(
     f'aria-label="{t}"><source src="{RV[k + "_video"][1]}" type="video/mp4"></video>'
     f'<figcaption><strong>{t}</strong><span>{d}</span></figcaption></figure>' for k, t, d, _ in REELS)
 reel_schema = json.dumps([{"@context": "https://schema.org", "@type": "VideoObject", "name": t, "description": d,
-    "thumbnailUrl": RV[k + "_poster"][1], "contentUrl": RV[k + "_video"][1], "uploadDate": "2026-12-29", "duration": dur,
+    "thumbnailUrl": RV[k + "_poster"][1], "contentUrl": RV[k + "_video"][1], "uploadDate": RV[k + "_video"][2],   # e.g. 2026-12-29T09:25:31+00:00 (date + time + time zone)
+    "duration": dur,
     "publisher": {"@type": "Organization", "name": "KTC Towing", "url": SITE + "/"}} for k, t, d, dur in REELS])
 videos = section([
     col([
